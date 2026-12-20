@@ -33,6 +33,8 @@ The [recorded report](experiments/qwen/two-host-report.json) is an unsigned off-
 | Topic | Guide |
 | --- | --- |
 | Node roles, automatic balancing, failover and a complete Helix event ledger | [Initial node architecture](docs/NODE_ARCHITECTURE.md) |
+| Architecture decisions, toolchain matrix (0.37.0 / ledger 9) and open ADRs | [Architecture decisions](docs/ARCHITECTURE_DECISIONS.md) |
+| Parallel Track A/B plan, exit criteria and TestWired definition of done | [TestWired plan](docs/TESTWIRED_PLAN.md) |
 | Model roles, harness options and permission boundaries | [Ember V_1](docs/EMBER_V_1.md) |
 | TestTown, twelve physical computers and acceptance tests | [Distributed compute plan](docs/TWELVE_NODE_COMPUTE.md) |
 | Exact measurements, model fingerprints and reruns | [Laboratory instructions](experiments/qwen/README.md) and [report](experiments/qwen/two-host-report.json) |
