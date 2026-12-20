@@ -1,0 +1,31 @@
+# Machine-local configuration, private state and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.skey
+*.vkey
+*.seed
+.mcp-credentials/
+.secrets/
+private/
+inbox/
+wallets/
+
+# Local model files, guest disks and generated libraries
+*.gguf
+*.safetensors
+*.bin
+*.onnx
+*.qcow2
+*.img
+*.iso
+*.so
+*.deb
+*.cpio
+models/
+__pycache__/
+.venv/
+*.pyc
+node_modules/

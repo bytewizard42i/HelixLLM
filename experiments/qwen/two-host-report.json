@@ -1,0 +1,326 @@
+{
+  "chain": "PLANNED",
+  "gguf": "0.19.0",
+  "libraries": {
+    "libggml-base.so.1": "9afe8f6478eb97ab612de182762c4b30754be05c8d413a56b5eeca39d1427732",
+    "libggml-cpu-haswell.so": "0d380ce6ab6290efe47bd8dcf292f66312d2d531a4d14f29236ee33ef56f9ecf"
+  },
+  "model": "qwen3:4b",
+  "numpy": "2.4.5",
+  "runs": {
+    "local_split": {
+      "end_to_end_tokens_per_second": 5.2812,
+      "hosts": 1,
+      "median_decode_tokens_per_second": 9.9612,
+      "median_first_seconds": 0.451041,
+      "peak_kibibytes": [
+        186740,
+        179000,
+        179004,
+        186564,
+        179016,
+        178292,
+        178992,
+        179024,
+        178988,
+        179024,
+        192876,
+        504940
+      ],
+      "remote_layers": [],
+      "score_digests_equal": true,
+      "setup_seconds": 0.028,
+      "tokens_equal": true,
+      "trials": {
+        "France": {
+          "decode_tokens_per_second": 9.9949,
+          "elapsed_seconds": 0.748599,
+          "first_seconds": 0.448446,
+          "score_digests": [
+            "b1b47ff5f0516b0c2e628eef0064fce002b7ad00feadce144f430ba2f80d971f",
+            "ef25d48f6ae63d96c3b475d1e0c24ce343ade30f686d9c5a7bc3e98c02ce0c27",
+            "e726f0a2de32bf550f2db4c8df086c52c8cef2a5f1e353c1a43bc0cd89a1d5b7",
+            "5647368a1df25e7b7474dcb0d5222e3b6aba287bb08e4940f21e9300039a1cd0"
+          ],
+          "tokens": [
+            12095,
+            11,
+            323,
+            279
+          ]
+        },
+        "Germany": {
+          "decode_tokens_per_second": 9.9612,
+          "elapsed_seconds": 0.75221,
+          "first_seconds": 0.451041,
+          "score_digests": [
+            "24fa5e50d3b4d19220e806aebbb721ca219ae5388bf20df3269b0812ab8207cb",
+            "e1c69869c40ccbd72dd5e5fb9bc56ff3e997065bb8a4d002d73648f61ac8e3a8",
+            "bfba1efd5a415338c582ff2ef9a5316889ef2c53943869538145594b3d788f78",
+            "858e882e646187da7a800b904565a2560bf2fc6f7a464a230153eee2d75c5e3a"
+          ],
+          "tokens": [
+            19846,
+            11,
+            323,
+            279
+          ]
+        },
+        "Italy": {
+          "decode_tokens_per_second": 9.9612,
+          "elapsed_seconds": 0.771385,
+          "first_seconds": 0.470216,
+          "score_digests": [
+            "7bdaea15cbe0f377a2b45bbf873f069ef105b08f09397cf9e5e39b066f0b4089",
+            "b8e06d38e412f296863c44d86573373b9167f7ae0430082ba0a35c4c5d763401",
+            "f65acf0ec27e72acb76640326c3c4e86399be443bf6d3c47084c56aaf503d082",
+            "87833c7ec6fb18bc69f799a710e10007c7b0242dd7379da6e03814f72e40d3d7"
+          ],
+          "tokens": [
+            21718,
+            11,
+            323,
+            279
+          ]
+        }
+      },
+      "workers": 12
+    },
+    "single": {
+      "end_to_end_tokens_per_second": 5.7412,
+      "hosts": 1,
+      "median_decode_tokens_per_second": 10.6847,
+      "median_first_seconds": 0.418384,
+      "peak_kibibytes": [
+        2441316
+      ],
+      "remote_layers": [],
+      "setup_seconds": 0.0047,
+      "trials": {
+        "France": {
+          "decode_tokens_per_second": 11.0363,
+          "elapsed_seconds": 0.690213,
+          "first_seconds": 0.418384,
+          "score_digests": [
+            "b1b47ff5f0516b0c2e628eef0064fce002b7ad00feadce144f430ba2f80d971f",
+            "ef25d48f6ae63d96c3b475d1e0c24ce343ade30f686d9c5a7bc3e98c02ce0c27",
+            "e726f0a2de32bf550f2db4c8df086c52c8cef2a5f1e353c1a43bc0cd89a1d5b7",
+            "5647368a1df25e7b7474dcb0d5222e3b6aba287bb08e4940f21e9300039a1cd0"
+          ],
+          "tokens": [
+            12095,
+            11,
+            323,
+            279
+          ]
+        },
+        "Germany": {
+          "decode_tokens_per_second": 10.6606,
+          "elapsed_seconds": 0.699714,
+          "first_seconds": 0.418305,
+          "score_digests": [
+            "24fa5e50d3b4d19220e806aebbb721ca219ae5388bf20df3269b0812ab8207cb",
+            "e1c69869c40ccbd72dd5e5fb9bc56ff3e997065bb8a4d002d73648f61ac8e3a8",
+            "bfba1efd5a415338c582ff2ef9a5316889ef2c53943869538145594b3d788f78",
+            "858e882e646187da7a800b904565a2560bf2fc6f7a464a230153eee2d75c5e3a"
+          ],
+          "tokens": [
+            19846,
+            11,
+            323,
+            279
+          ]
+        },
+        "Italy": {
+          "decode_tokens_per_second": 10.6847,
+          "elapsed_seconds": 0.700231,
+          "first_seconds": 0.419456,
+          "score_digests": [
+            "7bdaea15cbe0f377a2b45bbf873f069ef105b08f09397cf9e5e39b066f0b4089",
+            "b8e06d38e412f296863c44d86573373b9167f7ae0430082ba0a35c4c5d763401",
+            "f65acf0ec27e72acb76640326c3c4e86399be443bf6d3c47084c56aaf503d082",
+            "87833c7ec6fb18bc69f799a710e10007c7b0242dd7379da6e03814f72e40d3d7"
+          ],
+          "tokens": [
+            21718,
+            11,
+            323,
+            279
+          ]
+        }
+      },
+      "workers": 1
+    },
+    "two_hosts": {
+      "end_to_end_tokens_per_second": 4.4439,
+      "hosts": 2,
+      "median_decode_tokens_per_second": 8.6144,
+      "median_first_seconds": 0.530156,
+      "peak_kibibytes": [
+        186612,
+        179024,
+        179120,
+        186604,
+        179012,
+        178436,
+        179428,
+        179044,
+        179128,
+        179044,
+        192936,
+        504972
+      ],
+      "remote_layers": [
+        18,
+        19,
+        20
+      ],
+      "score_digests_equal": true,
+      "setup_seconds": 3.3154,
+      "tokens_equal": true,
+      "trials": {
+        "France": {
+          "decode_tokens_per_second": 8.5583,
+          "elapsed_seconds": 0.967753,
+          "first_seconds": 0.617217,
+          "score_digests": [
+            "b1b47ff5f0516b0c2e628eef0064fce002b7ad00feadce144f430ba2f80d971f",
+            "ef25d48f6ae63d96c3b475d1e0c24ce343ade30f686d9c5a7bc3e98c02ce0c27",
+            "e726f0a2de32bf550f2db4c8df086c52c8cef2a5f1e353c1a43bc0cd89a1d5b7",
+            "5647368a1df25e7b7474dcb0d5222e3b6aba287bb08e4940f21e9300039a1cd0"
+          ],
+          "tokens": [
+            12095,
+            11,
+            323,
+            279
+          ]
+        },
+        "Germany": {
+          "decode_tokens_per_second": 8.6144,
+          "elapsed_seconds": 0.878411,
+          "first_seconds": 0.530156,
+          "score_digests": [
+            "24fa5e50d3b4d19220e806aebbb721ca219ae5388bf20df3269b0812ab8207cb",
+            "e1c69869c40ccbd72dd5e5fb9bc56ff3e997065bb8a4d002d73648f61ac8e3a8",
+            "bfba1efd5a415338c582ff2ef9a5316889ef2c53943869538145594b3d788f78",
+            "858e882e646187da7a800b904565a2560bf2fc6f7a464a230153eee2d75c5e3a"
+          ],
+          "tokens": [
+            19846,
+            11,
+            323,
+            279
+          ]
+        },
+        "Italy": {
+          "decode_tokens_per_second": 8.976,
+          "elapsed_seconds": 0.854154,
+          "first_seconds": 0.51993,
+          "score_digests": [
+            "7bdaea15cbe0f377a2b45bbf873f069ef105b08f09397cf9e5e39b066f0b4089",
+            "b8e06d38e412f296863c44d86573373b9167f7ae0430082ba0a35c4c5d763401",
+            "f65acf0ec27e72acb76640326c3c4e86399be443bf6d3c47084c56aaf503d082",
+            "87833c7ec6fb18bc69f799a710e10007c7b0242dd7379da6e03814f72e40d3d7"
+          ],
+          "tokens": [
+            21718,
+            11,
+            323,
+            279
+          ]
+        }
+      },
+      "workers": 12
+    }
+  },
+  "shards": [
+    {
+      "begin": 0,
+      "bytes": 184568832,
+      "digest": "31fc42313360e33248db6a82e9c554e72019d2a22c280b5e1edc7c8e3e7a3a90",
+      "end": 3,
+      "offset": 5956576
+    },
+    {
+      "begin": 3,
+      "bytes": 177472512,
+      "digest": "d4ee541cf2de83a244d1f34f48c63c0d038e2c39e5ae9692adfa0b16a84f0f92",
+      "end": 6,
+      "offset": 190525408
+    },
+    {
+      "begin": 6,
+      "bytes": 177472512,
+      "digest": "bb01fc54a8e17bf4a481742399e79990627fcd3597dd83a9cd8e5c0ee0cf1079",
+      "end": 9,
+      "offset": 367997920
+    },
+    {
+      "begin": 9,
+      "bytes": 185244672,
+      "digest": "ec2040560513acb06ee659470637b4dc825130a808e83388c17a8b1758a6408f",
+      "end": 12,
+      "offset": 545470432
+    },
+    {
+      "begin": 12,
+      "bytes": 177472512,
+      "digest": "2395f6aa1112c700cd295aa4790cf31918f53b582a82cabaf4da9562d1071399",
+      "end": 15,
+      "offset": 730715104
+    },
+    {
+      "begin": 15,
+      "bytes": 176796672,
+      "digest": "233fdf3216eaa7c5531aab262c9fed3b6504f15355c49a4d0e39f9d01a29d371",
+      "end": 18,
+      "offset": 908187616
+    },
+    {
+      "begin": 18,
+      "bytes": 177472512,
+      "digest": "efcbdbc98a3bbc21da78c3f80071ef24287ab7cd668f0bee26595855afd1e49a",
+      "end": 21,
+      "offset": 1084984288
+    },
+    {
+      "begin": 21,
+      "bytes": 177472512,
+      "digest": "43f29b90c9ddaba32016e5ad4793c4646f8318ca7743ec9aad370b9e52eb90b7",
+      "end": 24,
+      "offset": 1262456800
+    },
+    {
+      "begin": 24,
+      "bytes": 177472512,
+      "digest": "f0102e90442c7a6bc94eabfbce86021b0f2f222362357eaa063b0b493cc29f2a",
+      "end": 27,
+      "offset": 1439929312
+    },
+    {
+      "begin": 27,
+      "bytes": 177472512,
+      "digest": "136b9be4fe87f7dcc46de3d8d0115a28ffd2c26c40bc7b99646da7c5518d5b4b",
+      "end": 30,
+      "offset": 1617401824
+    },
+    {
+      "begin": 30,
+      "bytes": 191665152,
+      "digest": "1ad0020df56bf2bf74633a3be404bf746d29e45d4b9a0a7db808d84af2e8588d",
+      "end": 33,
+      "offset": 1794874336
+    },
+    {
+      "begin": 33,
+      "bytes": 191665152,
+      "digest": "634171f93589cc1ae289926c1d8eb1b073586c278fc90d1dd82297814c2762a3",
+      "end": 36,
+      "offset": 1986539488
+    }
+  ],
+  "stage": "DemoLand",
+  "weights": "3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f",
+  "worker": "c214b472179f65073bdda7c0e6433659da16d79bd7a73e97e43540b9156aed72"
+}
