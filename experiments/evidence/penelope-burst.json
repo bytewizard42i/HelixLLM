@@ -1,0 +1,1624 @@
+{
+  "physical_hosts": 1,
+  "reference": "d0b76a71538ebe2fa5db0920cccfeb936b1da5ef1bd34cdbe38995d47a01a7e7",
+  "model": "3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f",
+  "libraries": {
+    "libggml-cpu-haswell.so": "0d380ce6ab6290efe47bd8dcf292f66312d2d531a4d14f29236ee33ef56f9ecf",
+    "libggml-base.so.1": "9afe8f6478eb97ab612de182762c4b30754be05c8d413a56b5eeca39d1427732"
+  },
+  "worker": "c214b472179f65073bdda7c0e6433659da16d79bd7a73e97e43540b9156aed72",
+  "runs": [
+    {
+      "layout": "single",
+      "round": 0,
+      "peaks_kib": [
+        [
+          2441364
+        ]
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 766599175
+        },
+        {
+          "job": 1,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1532975356
+        },
+        {
+          "job": 2,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2297137639
+        },
+        {
+          "job": 3,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 3069764140
+        },
+        {
+          "job": 4,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3854135105
+        },
+        {
+          "job": 5,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 4612407417
+        },
+        {
+          "job": 6,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 5349825189
+        },
+        {
+          "job": 7,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 6037345419
+        },
+        {
+          "job": 8,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 6722957506
+        },
+        {
+          "job": 9,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 7402029134
+        },
+        {
+          "job": 10,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 8088442905
+        },
+        {
+          "job": 11,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 8860895323
+        }
+      ]
+    },
+    {
+      "layout": "replicas_4",
+      "round": 0,
+      "peaks_kib": [
+        [
+          2441160
+        ],
+        [
+          2441352
+        ],
+        [
+          2441328
+        ],
+        [
+          2441308
+        ]
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "fixture": "Germany",
+          "route": 3,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 1151655854
+        },
+        {
+          "job": 1,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1052931452
+        },
+        {
+          "job": 2,
+          "fixture": "Italy",
+          "route": 2,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 1109698046
+        },
+        {
+          "job": 3,
+          "fixture": "Italy",
+          "route": 1,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 1161628405
+        },
+        {
+          "job": 4,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 2285225417
+        },
+        {
+          "job": 5,
+          "fixture": "France",
+          "route": 2,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2361354446
+        },
+        {
+          "job": 6,
+          "fixture": "France",
+          "route": 3,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2361624316
+        },
+        {
+          "job": 7,
+          "fixture": "France",
+          "route": 1,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2360818280
+        },
+        {
+          "job": 8,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3666942577
+        },
+        {
+          "job": 9,
+          "fixture": "Italy",
+          "route": 1,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 3737662995
+        },
+        {
+          "job": 10,
+          "fixture": "Germany",
+          "route": 2,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3703535136
+        },
+        {
+          "job": 11,
+          "fixture": "Italy",
+          "route": 3,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 3686273516
+        }
+      ]
+    },
+    {
+      "layout": "stages_12",
+      "round": 0,
+      "peaks_kib": [
+        [
+          186700,
+          178996,
+          179044,
+          186556,
+          179100,
+          178288,
+          178908,
+          178932,
+          178932,
+          178928,
+          192936,
+          505000
+        ]
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 758792217
+        },
+        {
+          "job": 1,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1513105121
+        },
+        {
+          "job": 2,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2261830062
+        },
+        {
+          "job": 3,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2990280342
+        },
+        {
+          "job": 4,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3739702610
+        },
+        {
+          "job": 5,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 4484692935
+        },
+        {
+          "job": 6,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 5217855137
+        },
+        {
+          "job": 7,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 5958782994
+        },
+        {
+          "job": 8,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 6689004665
+        },
+        {
+          "job": 9,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 7418196197
+        },
+        {
+          "job": 10,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 8162576329
+        },
+        {
+          "job": 11,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 8894287528
+        }
+      ]
+    },
+    {
+      "layout": "stages_4",
+      "round": 0,
+      "peaks_kib": [
+        [
+          533776,
+          532932,
+          526072,
+          865784
+        ]
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 705639852
+        },
+        {
+          "job": 1,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1428682339
+        },
+        {
+          "job": 2,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2158789261
+        },
+        {
+          "job": 3,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2876913066
+        },
+        {
+          "job": 4,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3584912341
+        },
+        {
+          "job": 5,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 4290045236
+        },
+        {
+          "job": 6,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 5009947542
+        },
+        {
+          "job": 7,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 5714066042
+        },
+        {
+          "job": 8,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 6414912780
+        },
+        {
+          "job": 9,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 7127882564
+        },
+        {
+          "job": 10,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 7825286460
+        },
+        {
+          "job": 11,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 8528355691
+        }
+      ]
+    },
+    {
+      "layout": "replicas_4",
+      "round": 1,
+      "peaks_kib": [
+        [
+          2441308
+        ],
+        [
+          2441312
+        ],
+        [
+          2441252
+        ],
+        [
+          2441324
+        ]
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "fixture": "Germany",
+          "route": 3,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 928414444
+        },
+        {
+          "job": 1,
+          "fixture": "Italy",
+          "route": 1,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 947886324
+        },
+        {
+          "job": 2,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 906683017
+        },
+        {
+          "job": 3,
+          "fixture": "Italy",
+          "route": 2,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 965002011
+        },
+        {
+          "job": 4,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 1978362503
+        },
+        {
+          "job": 5,
+          "fixture": "France",
+          "route": 3,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2071926754
+        },
+        {
+          "job": 6,
+          "fixture": "Italy",
+          "route": 1,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 1964114857
+        },
+        {
+          "job": 7,
+          "fixture": "Italy",
+          "route": 2,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2024651715
+        },
+        {
+          "job": 8,
+          "fixture": "France",
+          "route": 1,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 3008090086
+        },
+        {
+          "job": 9,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 3008693275
+        },
+        {
+          "job": 10,
+          "fixture": "Germany",
+          "route": 2,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3147674107
+        },
+        {
+          "job": 11,
+          "fixture": "Germany",
+          "route": 3,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3185059808
+        }
+      ]
+    },
+    {
+      "layout": "stages_4",
+      "round": 1,
+      "peaks_kib": [
+        [
+          533808,
+          533060,
+          526092,
+          865720
+        ]
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 721198438
+        },
+        {
+          "job": 1,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 1428332608
+        },
+        {
+          "job": 2,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2134074510
+        },
+        {
+          "job": 3,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2837302858
+        },
+        {
+          "job": 4,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3550643092
+        },
+        {
+          "job": 5,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 4269623261
+        },
+        {
+          "job": 6,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 4991598780
+        },
+        {
+          "job": 7,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 5713570385
+        },
+        {
+          "job": 8,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 6401072500
+        },
+        {
+          "job": 9,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 7093143531
+        },
+        {
+          "job": 10,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 7808964083
+        },
+        {
+          "job": 11,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 8506025003
+        }
+      ]
+    },
+    {
+      "layout": "single",
+      "round": 1,
+      "peaks_kib": [
+        [
+          2441352
+        ]
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 700760304
+        },
+        {
+          "job": 1,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 1395481118
+        },
+        {
+          "job": 2,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2088222560
+        },
+        {
+          "job": 3,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2783411103
+        },
+        {
+          "job": 4,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3476516624
+        },
+        {
+          "job": 5,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 4173073380
+        },
+        {
+          "job": 6,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 4865749274
+        },
+        {
+          "job": 7,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 5560459879
+        },
+        {
+          "job": 8,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 6259914523
+        },
+        {
+          "job": 9,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 6959447374
+        },
+        {
+          "job": 10,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 7652404145
+        },
+        {
+          "job": 11,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 8346894771
+        }
+      ]
+    },
+    {
+      "layout": "stages_12",
+      "round": 1,
+      "peaks_kib": [
+        [
+          186768,
+          179024,
+          179028,
+          186576,
+          179024,
+          178384,
+          179072,
+          179020,
+          178952,
+          179020,
+          192880,
+          504912
+        ]
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 743662086
+        },
+        {
+          "job": 1,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 1474210795
+        },
+        {
+          "job": 2,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2205798746
+        },
+        {
+          "job": 3,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2956478821
+        },
+        {
+          "job": 4,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3698567554
+        },
+        {
+          "job": 5,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 4437866590
+        },
+        {
+          "job": 6,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 5178220931
+        },
+        {
+          "job": 7,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 5901094818
+        },
+        {
+          "job": 8,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 6644270882
+        },
+        {
+          "job": 9,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 7376652021
+        },
+        {
+          "job": 10,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 8117851694
+        },
+        {
+          "job": 11,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 8859932137
+        }
+      ]
+    },
+    {
+      "layout": "stages_4",
+      "round": 2,
+      "peaks_kib": [
+        [
+          533760,
+          532964,
+          526048,
+          865776
+        ]
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 711752196
+        },
+        {
+          "job": 1,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 1414242681
+        },
+        {
+          "job": 2,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2121175965
+        },
+        {
+          "job": 3,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2836051147
+        },
+        {
+          "job": 4,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 3547458235
+        },
+        {
+          "job": 5,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 4262283377
+        },
+        {
+          "job": 6,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 4981320276
+        },
+        {
+          "job": 7,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 5698244022
+        },
+        {
+          "job": 8,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 6402784829
+        },
+        {
+          "job": 9,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 7110770217
+        },
+        {
+          "job": 10,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 7817336816
+        },
+        {
+          "job": 11,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 8533461549
+        }
+      ]
+    },
+    {
+      "layout": "stages_12",
+      "round": 2,
+      "peaks_kib": [
+        [
+          186752,
+          179020,
+          179016,
+          186572,
+          179024,
+          178352,
+          179036,
+          178988,
+          179020,
+          179104,
+          192884,
+          505028
+        ]
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 748191400
+        },
+        {
+          "job": 1,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 1516829157
+        },
+        {
+          "job": 2,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2258049387
+        },
+        {
+          "job": 3,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2996141228
+        },
+        {
+          "job": 4,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 3761752016
+        },
+        {
+          "job": 5,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 4537964639
+        },
+        {
+          "job": 6,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 5287509382
+        },
+        {
+          "job": 7,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 6031786362
+        },
+        {
+          "job": 8,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 6777783788
+        },
+        {
+          "job": 9,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 7520053101
+        },
+        {
+          "job": 10,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 8265176670
+        },
+        {
+          "job": 11,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 9009606677
+        }
+      ]
+    },
+    {
+      "layout": "replicas_4",
+      "round": 2,
+      "peaks_kib": [
+        [
+          2441168
+        ],
+        [
+          2441236
+        ],
+        [
+          2441164
+        ],
+        [
+          2441164
+        ]
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "fixture": "Germany",
+          "route": 3,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 936382297
+        },
+        {
+          "job": 1,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 1132363444
+        },
+        {
+          "job": 2,
+          "fixture": "France",
+          "route": 1,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 937356814
+        },
+        {
+          "job": 3,
+          "fixture": "France",
+          "route": 2,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1070865829
+        },
+        {
+          "job": 4,
+          "fixture": "France",
+          "route": 3,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2109859184
+        },
+        {
+          "job": 5,
+          "fixture": "Italy",
+          "route": 1,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2057391779
+        },
+        {
+          "job": 6,
+          "fixture": "Italy",
+          "route": 2,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2245686120
+        },
+        {
+          "job": 7,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2342084397
+        },
+        {
+          "job": 8,
+          "fixture": "Italy",
+          "route": 1,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 3223425009
+        },
+        {
+          "job": 9,
+          "fixture": "Germany",
+          "route": 3,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3305337697
+        },
+        {
+          "job": 10,
+          "fixture": "Germany",
+          "route": 2,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3342815491
+        },
+        {
+          "job": 11,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 3480636631
+        }
+      ]
+    },
+    {
+      "layout": "single",
+      "round": 2,
+      "peaks_kib": [
+        [
+          2441164
+        ]
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 696928704
+        },
+        {
+          "job": 1,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 1403165542
+        },
+        {
+          "job": 2,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2114136960
+        },
+        {
+          "job": 3,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2827683637
+        },
+        {
+          "job": 4,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 3524803538
+        },
+        {
+          "job": 5,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 4225981378
+        },
+        {
+          "job": 6,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 4924103443
+        },
+        {
+          "job": 7,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 5618699224
+        },
+        {
+          "job": 8,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 6315966166
+        },
+        {
+          "job": 9,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 7015412760
+        },
+        {
+          "job": 10,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 7715839969
+        },
+        {
+          "job": 11,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 8413445704
+        }
+      ]
+    },
+    {
+      "layout": "stages_12",
+      "round": 3,
+      "peaks_kib": [
+        [
+          186772,
+          178928,
+          179016,
+          186628,
+          178928,
+          178364,
+          179076,
+          178912,
+          178988,
+          178932,
+          192912,
+          504944
+        ]
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 745393991
+        },
+        {
+          "job": 1,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1513082227
+        },
+        {
+          "job": 2,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2282007203
+        },
+        {
+          "job": 3,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 3062074348
+        },
+        {
+          "job": 4,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3826796070
+        },
+        {
+          "job": 5,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 4579066947
+        },
+        {
+          "job": 6,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 5317813814
+        },
+        {
+          "job": 7,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 6063299548
+        },
+        {
+          "job": 8,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 6801045188
+        },
+        {
+          "job": 9,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 7543337699
+        },
+        {
+          "job": 10,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 8293046370
+        },
+        {
+          "job": 11,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 9050478496
+        }
+      ]
+    },
+    {
+      "layout": "single",
+      "round": 3,
+      "peaks_kib": [
+        [
+          2441260
+        ]
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 713925097
+        },
+        {
+          "job": 1,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1412121196
+        },
+        {
+          "job": 2,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2088737053
+        },
+        {
+          "job": 3,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2780707413
+        },
+        {
+          "job": 4,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3489696877
+        },
+        {
+          "job": 5,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 4175643102
+        },
+        {
+          "job": 6,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 4871570523
+        },
+        {
+          "job": 7,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 5571221720
+        },
+        {
+          "job": 8,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 6255591510
+        },
+        {
+          "job": 9,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 6957167058
+        },
+        {
+          "job": 10,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 7651505198
+        },
+        {
+          "job": 11,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 8334450179
+        }
+      ]
+    },
+    {
+      "layout": "stages_4",
+      "round": 3,
+      "peaks_kib": [
+        [
+          533692,
+          532980,
+          526072,
+          865832
+        ]
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 716731187
+        },
+        {
+          "job": 1,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1446755807
+        },
+        {
+          "job": 2,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2173727720
+        },
+        {
+          "job": 3,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2898919072
+        },
+        {
+          "job": 4,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3622432202
+        },
+        {
+          "job": 5,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 4350141161
+        },
+        {
+          "job": 6,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 5081463890
+        },
+        {
+          "job": 7,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 5797399032
+        },
+        {
+          "job": 8,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 6525011711
+        },
+        {
+          "job": 9,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 7231691502
+        },
+        {
+          "job": 10,
+          "fixture": "Italy",
+          "route": 0,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 7931481898
+        },
+        {
+          "job": 11,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 8637274499
+        }
+      ]
+    },
+    {
+      "layout": "replicas_4",
+      "round": 3,
+      "peaks_kib": [
+        [
+          2441256
+        ],
+        [
+          2441352
+        ],
+        [
+          2441240
+        ],
+        [
+          2441168
+        ]
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "fixture": "Germany",
+          "route": 3,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 1050165539
+        },
+        {
+          "job": 1,
+          "fixture": "France",
+          "route": 0,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 987715119
+        },
+        {
+          "job": 2,
+          "fixture": "Italy",
+          "route": 2,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 997887320
+        },
+        {
+          "job": 3,
+          "fixture": "France",
+          "route": 1,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1049813372
+        },
+        {
+          "job": 4,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 1978731183
+        },
+        {
+          "job": 5,
+          "fixture": "France",
+          "route": 2,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2065227912
+        },
+        {
+          "job": 6,
+          "fixture": "France",
+          "route": 1,
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1978634790
+        },
+        {
+          "job": 7,
+          "fixture": "Italy",
+          "route": 3,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2059661110
+        },
+        {
+          "job": 8,
+          "fixture": "Italy",
+          "route": 1,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2960199955
+        },
+        {
+          "job": 9,
+          "fixture": "Germany",
+          "route": 0,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 2959863367
+        },
+        {
+          "job": 10,
+          "fixture": "Italy",
+          "route": 3,
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 3089642728
+        },
+        {
+          "job": 11,
+          "fixture": "Germany",
+          "route": 2,
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3089547942
+        }
+      ]
+    }
+  ]
+}

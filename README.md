@@ -6,6 +6,8 @@
 
 ## What worked
 
+**Compute first.** The intended incentive comes from the usage fee paid by the person requesting an answer. Participants who supply the accepted compute earn from that fee. Operators cover the cost of this pilot. Payments are deferred. The [192-request comparison and funding model](docs/COMPUTE_FIRST.md) explain the evidence and the limits.
+
 Penelope and Terry executed one Qwen3 model across twelve worker processes on two computers. All twelve measured output tokens and all twelve complete score vectors matched the single-process reference. The temporary worker on Terry processed three layers and exited. A separate, disposable Linux guest also booted and powered off successfully.
 
 | Placement | Median first token | Median generation speed |
