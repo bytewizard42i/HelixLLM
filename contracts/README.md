@@ -1,14 +1,14 @@
 # HelixLLM Contracts (`TestWired`)
 
 **Stage:** `TestWired` (Preview / Preprod only — no Mainnet deployment planned)
-**Current evidence label:** `SOURCE_ONLY` (compiled with full ZK keys + 5/5 simulator tests passing)
+**Current evidence label:** `SOURCE_ONLY` (compiled with full ZK keys + 6/6 simulator tests passing)
 
 ## Contract
 
 - `job-auth.compact` (`pragma language_version 0.29;`, compiled with `compact compile +0.37.0`)
-  - Domain-separated `persistentHash` commitments (`operatorCommitment`, `adminCommitment`, `challengeNullifier`, `receiptDigest`). Raw secrets never hit the public ledger.
-  - Admin-gated `enrollOperator` / `revokeOperator` via sealed `adminKeyHash` + `adminSecret()` witness (never `ownPublicKey()`).
-  - Expiry-checked, replay-protected `authorizeJob(jobCommitment, modelId, expiresAt)`.
+  - Domain-separated `persistentHash` commitments (`operatorCommitment`, `adminCommitment`, `challengeNullifier`, `grantCommitment`, `receiptDigest`). Raw secrets never hit the public ledger; operator commitments in `operators` are linkable across enrollments/revocations.
+  - Admin-gated `enrollOperator`, `revokeOperator`, and `issueGrant` via sealed `adminKeyHash` + `adminSecret()` witness (never `ownPublicKey()`).
+  - Bounded single-use grant authorization: `authorizeJob(grantId, jobCommitment, modelId, scope, expiresAt)` binds `grantId`, sealed `networkId`, `opHash`, `jobCommitment`, `modelId`, `scope`, `challengeNullifier`, and `expiresAt`, consuming both the grant and challenge nullifier exactly once.
 
 ## Verify locally (no wallet or Docker needed)
 
@@ -16,7 +16,7 @@
 cd contracts
 npm install
 npm run compile   # requires compact toolchain 0.37.0
-npm test          # runs 5/5 Vitest tests on @midnight-ntwrk/compact-runtime 0.22.0
+npm test          # runs 6/6 Vitest tests on @midnight-ntwrk/compact-runtime 0.22.0
 ```
 
 ## Check Midnight Preview + local proof server (`9.0.2`)
