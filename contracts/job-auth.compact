@@ -2,7 +2,19 @@ pragma language_version 0.29;
 
 import CompactStandardLibrary;
 
-// Domain-separated commitments so secrets from other contexts cannot collide.
+// Domain-separated commitments so secrets and grants from other contexts cannot collide.
+// Note: operator commitments in `operators` are linkable across enrollments/revocations.
+export struct GrantFields {
+  grantId: Bytes<32>,
+  networkId: Bytes<32>,
+  opHash: Bytes<32>,
+  jobCommitment: Bytes<32>,
+  modelId: Bytes<32>,
+  scope: Bytes<32>,
+  challengeNullifier: Bytes<32>,
+  expiresAt: Uint<64>
+}
+
 export pure circuit operatorCommitment(secret: Bytes<32>): Bytes<32> {
   return persistentHash<Vector<2, Bytes<32>>>([pad(32, "helix:op:v1"), secret]);
 }
@@ -15,13 +27,19 @@ export pure circuit challengeNullifier(challenge: Bytes<32>): Bytes<32> {
   return persistentHash<Vector<2, Bytes<32>>>([pad(32, "helix:chal:v1"), challenge]);
 }
 
+export pure circuit grantCommitment(fields: GrantFields): Bytes<32> {
+  return persistentHash<GrantFields>(fields);
+}
+
 export pure circuit receiptDigest(
+  grantHash: Bytes<32>,
   jobCommitment: Bytes<32>,
   modelId: Bytes<32>,
   nullifier: Bytes<32>
 ): Bytes<32> {
-  return persistentHash<Vector<4, Bytes<32>>>([
-    pad(32, "helix:receipt:v1"),
+  return persistentHash<Vector<5, Bytes<32>>>([
+    pad(32, "helix:receipt:v2"),
+    grantHash,
     jobCommitment,
     modelId,
     nullifier
@@ -29,7 +47,10 @@ export pure circuit receiptDigest(
 }
 
 export sealed ledger adminKeyHash: Bytes<32>;
+export sealed ledger networkId: Bytes<32>;
 export ledger operators: Set<Bytes<32>>;
+export ledger issuedGrants: Set<Bytes<32>>;
+export ledger consumedGrants: Set<Bytes<32>>;
 export ledger consumedChallenges: Set<Bytes<32>>;
 export ledger acceptedJobs: Map<Bytes<32>, Bytes<32>>;
 
@@ -37,11 +58,11 @@ witness adminSecret(): Bytes<32>;
 witness operatorSecret(): Bytes<32>;
 witness challengeSecret(): Bytes<32>;
 
-constructor(initialAdminHash: Bytes<32>) {
+constructor(initialAdminHash: Bytes<32>, targetNetworkId: Bytes<32>) {
   adminKeyHash = disclose(initialAdminHash);
+  networkId = disclose(targetNetworkId);
 }
 
-// Only the admin secret holder may enroll or revoke operator commitments.
 export circuit enrollOperator(opHash: Bytes<32>): [] {
   const callerHash = adminCommitment(adminSecret());
   assert(callerHash == adminKeyHash, "not authorized admin");
@@ -54,11 +75,23 @@ export circuit revokeOperator(opHash: Bytes<32>): [] {
   operators.remove(disclose(opHash));
 }
 
-// Authorize one job execution by an enrolled operator before expiry, consuming
-// the challenge nullifier once so replays are rejected on-chain.
+// Admin issues a single-use grant committing to grantId, networkId, operator,
+// job, model, scope, challenge nullifier, and exact expiry timestamp.
+export circuit issueGrant(grantHash: Bytes<32>): [] {
+  const callerHash = adminCommitment(adminSecret());
+  assert(callerHash == adminKeyHash, "not authorized admin");
+  assert(!issuedGrants.member(disclose(grantHash)), "grant already issued");
+  assert(!consumedGrants.member(disclose(grantHash)), "grant already consumed");
+  issuedGrants.insert(disclose(grantHash));
+}
+
+// Authorize one job execution against an admin-issued bounded grant before expiry,
+// consuming both the grant commitment and the challenge nullifier exactly once.
 export circuit authorizeJob(
+  grantId: Bytes<32>,
   jobCommitment: Bytes<32>,
   modelId: Bytes<32>,
+  scope: Bytes<32>,
   expiresAt: Uint<64>
 ): [] {
   assert(blockTimeLt(disclose(expiresAt)), "grant expired");
@@ -66,7 +99,25 @@ export circuit authorizeJob(
   assert(operators.member(disclose(opHash)), "operator not enrolled");
   const nullifier = challengeNullifier(challengeSecret());
   assert(!consumedChallenges.member(disclose(nullifier)), "challenge already used");
-  const receipt = receiptDigest(disclose(jobCommitment), disclose(modelId), disclose(nullifier));
+  const grantHash = grantCommitment(GrantFields {
+    grantId: disclose(grantId),
+    networkId: networkId,
+    opHash: disclose(opHash),
+    jobCommitment: disclose(jobCommitment),
+    modelId: disclose(modelId),
+    scope: disclose(scope),
+    challengeNullifier: disclose(nullifier),
+    expiresAt: disclose(expiresAt)
+  });
+  assert(issuedGrants.member(disclose(grantHash)), "grant not issued");
+  assert(!consumedGrants.member(disclose(grantHash)), "grant already consumed");
+  const receipt = receiptDigest(
+    disclose(grantHash),
+    disclose(jobCommitment),
+    disclose(modelId),
+    disclose(nullifier)
+  );
+  consumedGrants.insert(disclose(grantHash));
   consumedChallenges.insert(disclose(nullifier));
-  acceptedJobs.insert(disclose(nullifier), disclose(receipt));
+  acceptedJobs.insert(disclose(grantHash), disclose(receipt));
 }
