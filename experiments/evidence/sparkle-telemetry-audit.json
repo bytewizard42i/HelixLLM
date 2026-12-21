@@ -1,0 +1,31 @@
+{
+  "auditor_host": "Desktop-Dad-1",
+  "model_id": "qwen3:4b:ember-v1",
+  "rounds_audited": 4,
+  "jobs_accepted": 48,
+  "jobs_by_worker": {
+    "terry": 12,
+    "chuck": 12,
+    "penelope": 24
+  },
+  "peak_memory_mib_by_worker": {
+    "chuck": 2384.1,
+    "penelope": 2384.1,
+    "terry": 2384.3
+  },
+  "median_completion_seconds": 2.9369,
+  "budget_per_job": 100,
+  "price_per_job": 90,
+  "total_budget_units": 4800,
+  "total_charged_units": 4320,
+  "total_refund_units": 480,
+  "payouts_units": {
+    "chuck": 924,
+    "penelope": 1848,
+    "penelope-coordinator": 444,
+    "sparkle-auditor": 192,
+    "terry": 912
+  },
+  "reconciled": true,
+  "note": "Offline unit accounting over verified 3-host burst data. No real funds transferred."
+}
