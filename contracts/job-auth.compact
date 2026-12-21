@@ -1,0 +1,72 @@
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+// Domain-separated commitments so secrets from other contexts cannot collide.
+export pure circuit operatorCommitment(secret: Bytes<32>): Bytes<32> {
+  return persistentHash<Vector<2, Bytes<32>>>([pad(32, "helix:op:v1"), secret]);
+}
+
+export pure circuit adminCommitment(secret: Bytes<32>): Bytes<32> {
+  return persistentHash<Vector<2, Bytes<32>>>([pad(32, "helix:admin:v1"), secret]);
+}
+
+export pure circuit challengeNullifier(challenge: Bytes<32>): Bytes<32> {
+  return persistentHash<Vector<2, Bytes<32>>>([pad(32, "helix:chal:v1"), challenge]);
+}
+
+export pure circuit receiptDigest(
+  jobCommitment: Bytes<32>,
+  modelId: Bytes<32>,
+  nullifier: Bytes<32>
+): Bytes<32> {
+  return persistentHash<Vector<4, Bytes<32>>>([
+    pad(32, "helix:receipt:v1"),
+    jobCommitment,
+    modelId,
+    nullifier
+  ]);
+}
+
+export sealed ledger adminKeyHash: Bytes<32>;
+export ledger operators: Set<Bytes<32>>;
+export ledger consumedChallenges: Set<Bytes<32>>;
+export ledger acceptedJobs: Map<Bytes<32>, Bytes<32>>;
+
+witness adminSecret(): Bytes<32>;
+witness operatorSecret(): Bytes<32>;
+witness challengeSecret(): Bytes<32>;
+
+constructor(initialAdminHash: Bytes<32>) {
+  adminKeyHash = disclose(initialAdminHash);
+}
+
+// Only the admin secret holder may enroll or revoke operator commitments.
+export circuit enrollOperator(opHash: Bytes<32>): [] {
+  const callerHash = adminCommitment(adminSecret());
+  assert(callerHash == adminKeyHash, "not authorized admin");
+  operators.insert(disclose(opHash));
+}
+
+export circuit revokeOperator(opHash: Bytes<32>): [] {
+  const callerHash = adminCommitment(adminSecret());
+  assert(callerHash == adminKeyHash, "not authorized admin");
+  operators.remove(disclose(opHash));
+}
+
+// Authorize one job execution by an enrolled operator before expiry, consuming
+// the challenge nullifier once so replays are rejected on-chain.
+export circuit authorizeJob(
+  jobCommitment: Bytes<32>,
+  modelId: Bytes<32>,
+  expiresAt: Uint<64>
+): [] {
+  assert(blockTimeLt(disclose(expiresAt)), "grant expired");
+  const opHash = operatorCommitment(operatorSecret());
+  assert(operators.member(disclose(opHash)), "operator not enrolled");
+  const nullifier = challengeNullifier(challengeSecret());
+  assert(!consumedChallenges.member(disclose(nullifier)), "challenge already used");
+  const receipt = receiptDigest(disclose(jobCommitment), disclose(modelId), disclose(nullifier));
+  consumedChallenges.insert(disclose(nullifier));
+  acceptedJobs.insert(disclose(nullifier), disclose(receipt));
+}
