@@ -83,6 +83,20 @@ Four rounds × 12 simultaneous queued requests across **Penelope (WSL2) + Chuck 
 | Penelope + Chuck (2 hosts, Exp 2b) | 48 / 48 | 6.21 s | 7.71 | 1.33× | Penelope: 36 · Chuck: 12 |
 | **Penelope + Chuck + Terry (3 hosts)** | **48 / 48** | **5.64 s** | **8.52** | **1.50×** | **Penelope: 24 · Chuck: 12 · Terry: 12** |
 
+### 4.2d Experiment 2d — Real 4-physical-host heterogeneous burst (`experiments/evidence/four-host-burst.json`)
+
+Four rounds × 12 simultaneous queued requests across **Penelope + Chuck + Terry + Sparkle (`Desktop-Dad-1`, i7-2600 Sandy Bridge AVX, `worker-sandybridge`)** (`local_simulation: false`, **96/96 exact matching tokens**, Terry PoB `9.0.0` `status: ok` before & after):
+
+| Cluster | Correct tokens | Median batch time | Throughput (tok/s) | Speedup vs. Penelope | Work by host |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Penelope alone | 48 / 48 | 8.50 s | 5.65 | 1.00× | Penelope: 48 |
+| **Penelope + Chuck + Terry (3 hosts, Exp 2c)** | 48 / 48 | **5.64 s** | **8.52** | **1.50×** | Penelope: 24 · Chuck: 12 · Terry: 12 |
+| **All 4 hosts (+ Sparkle Sandy Bridge)** | 48 / 48 | 6.51 s | 7.37 | 1.31× | Penelope: 22 · Terry: 10 · Chuck: 8 · Sparkle: 8 |
+
+- **Two scientific findings:**
+  1. **Heterogeneous FP parity:** The 3 Haswell AVX2 hosts matched full 151,936-element score digests byte-for-byte; Sparkle (`libggml-cpu-sandybridge.so`) matched **all 48/48 output tokens** while honestly differing on score-vector digests (`score_digests_equal=False`).
+  2. **Straggler effect on small queues:** With only 12 jobs per batch, Sparkle grabbing a late job caused the faster nodes to wait at batch end (`6.51 s` vs `5.64 s`), demonstrating why real schedulers need **tail-aware dispatch / larger queues** (the exact motivation for `architecture/policy.py`).
+
 ### 4.3 Experiment 3 — On-chain `TestWired` evidence (`REALDEAL_TEST`)
 
 | Milestone | Network | Key identifiers | Verified result |
