@@ -1,0 +1,17 @@
+{
+  "name": "@helixllm/contracts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compile": "compact compile +0.37.0 job-auth.compact managed/job-auth",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@midnight-ntwrk/compact-runtime": "0.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  }
+}
