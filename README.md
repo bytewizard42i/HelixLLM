@@ -33,6 +33,7 @@ We do **not** try to beat an H100 datacenter on a single giant 400B-parameter pr
 
 **Our lane — the "BitTorrent / Airbnb of everyday AI":**
 - **10,000 nodes running full small-to-medium models (4B–32B)** serving **10,000 users at once** — zero giant hidden vectors crossing the internet per token, near-linear scaling, lower cost, censorship-resistant, and **user-owned economics**.
+- **Specialist routing / Agentic MoE (ADR-013):** Instead of hopping layers *per token*, a router dispatches a whole question **once** to 1–2 complete small specialist LLMs (coding, legal, math, domain fine-tunes) — **1–2 hops per question**, clean receipts per specialist, and one user fee split across contributors.
 - **Layer partitioning** stays available for oversized models that exceed one machine's RAM, with its latency cost measured honestly.
 - **Private prompts stay local** until confidential hardware (TEEs) is ready.
 

@@ -125,6 +125,14 @@ Verified against `docs.midnight.network/relnotes/support-matrix` (via `midnight-
 - **Measure real costs first:** Track electricity, bandwidth, hardware utilization, and unsuccessful computation.
 - **Deferred implementation:** Prove the compute side and resource accounting first ([COMPUTE_FIRST.md](COMPUTE_FIRST.md)); use synthetic credits during early TestWired and design toward **preauthorized budgets -> incremental vouchers -> batched settlement**.
 
+### ADR-013: Specialist routing / Agentic MoE (how small LLMs compose a larger system)
+
+- **Context:** Splitting one giant dense model into thin layer pipelines forces **N internet hops *per token***, hitting the fiber latency wall.
+- **Decision:** Favor **specialist routing (Agentic Mixture-of-Experts)** when scaling capability beyond one small model:
+  - Participating nodes host **complete small-to-medium specialist LLMs** (coding, legal, math, medical, domain-specific fine-tunes) on a single 8–24 GB consumer GPU.
+  - A router dispatches the **whole prompt once** to the 1–2 relevant specialists (**1–2 hops *per question***, not per token) and merges the final answer.
+- **Why it fits HelixLLM:** Avoids NVLink/interconnect bottlenecks, enables clean per-specialist manifests and Ed25519 signed receipts, splits **one** customer fee across router + specialists via `architecture/accounting.py`, and lets operators earn from **niche domain expertise** (not just raw FLOPS).
+
 ---
 
 ## Resolved decisions (D-1..D-4)
