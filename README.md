@@ -87,7 +87,8 @@ python3 -B -m unittest discover -s anchors -v          # 7/7
 | Topic | Guide |
 | --- | --- |
 | Full scientific report, hypotheses, stats & threats to validity | [Scientific report](docs/SCIENTIFIC_REPORT.md) |
-| Architecture decisions (ADR-001..012), support matrix & resolved D-1..D-4 | [Architecture decisions](docs/ARCHITECTURE_DECISIONS.md) |
+| Five future breakthrough concepts (`CONCEPT / FUTURE`: LoRAs, paid data, local PII sanitizer) | [Breakthrough ideas](docs/BREAKTHROUGH_IDEAS.md) |
+| Architecture decisions (ADR-001..013), support matrix & resolved D-1..D-4 | [Architecture decisions](docs/ARCHITECTURE_DECISIONS.md) |
 | Parallel Track A/B plan & TestWired definition of done | [TestWired plan](docs/TESTWIRED_PLAN.md) |
 | Self-hosted Midnight Preprod indexer feasibility study (parked for POC) | [Indexer feasibility](docs/INDEXER_FEASIBILITY.md) |
 | Node roles, auto-balancing, failover & event log | [Initial node architecture](docs/NODE_ARCHITECTURE.md) |
