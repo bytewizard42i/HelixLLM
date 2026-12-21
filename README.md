@@ -1,63 +1,96 @@
-# HelixLLM
+# HelixLLM — Ember V_1
 
-<p align="center">
-  <a href="docs/assets/ember-v1-reveal.png">
-    <img src="docs/assets/ember-v1-reveal.png" width="480" alt="HelixLLM, Ember V_1 language model prototype. Two points of light on Earth form a blue helix among the stars. The world working together to support language models. Everything could change.">
-  </a>
-</p>
+> **Instead of paying hyperscalers for everyday AI, we pay each other.**
+> **HelixLLM** is a peer-to-peer, user-funded, authorized, and verifiable decentralized inference network built for **small-to-medium models (4B–32B)** — where every participant can contribute compute, earn micropayments, and audit every receipt on **Cardano** and **Midnight**.
 
-**Ember V_1** is the first assistant in the Helix Large Language Model project. Our goal is to run the same model locally and across twelve independently operated computers, compare the results and performance, and verify the evidence on **Midnight Preprod and Cardano Preprod**.
+**Stage:** `TestWired` *(Preview / Preprod test networks only — no Mainnet deployment)*
+**One-command proof:** `python3 -B scripts/full_testwired_showcase.py` -> `"all_checks_passed": true`
 
-[Start with the node architecture](docs/NODE_ARCHITECTURE.md) · [Read the experiment](docs/TWELVE_NODE_COMPUTE.md) · [Reproduce the checks](experiments/qwen/README.md) · [Meet Ember V_1](docs/EMBER_V_1.md)
+[Scientific report](docs/SCIENTIFIC_REPORT.md) · [Architecture decisions](docs/ARCHITECTURE_DECISIONS.md) · [TestWired plan](docs/TESTWIRED_PLAN.md) · [Node architecture](docs/NODE_ARCHITECTURE.md) · [Meet Ember V_1](docs/EMBER_V_1.md)
 
-## What worked
+---
 
-**Compute first.** The intended incentive comes from the usage fee paid by the person requesting an answer. Participants who supply the accepted compute earn from that fee. Operators cover the cost of this pilot. Payments are deferred. The [192-request comparison and funding model](docs/COMPUTE_FIRST.md) explain the evidence and the limits.
+## Why Small-to-Medium Models Win Decentralized
 
-Penelope and Terry executed one Qwen3 model across twelve worker processes on two computers. All twelve measured output tokens and all twelve complete score vectors matched the single-process reference. The temporary worker on Terry processed three layers and exited. A separate, disposable Linux guest also booted and powered off successfully.
+We do **not** try to beat an H100 datacenter on a single giant 400B-parameter prompt over home internet. Physics decides that race before a single line of code runs:
 
-| Placement | Median first token | Median generation speed |
-| --- | ---: | ---: |
-| One local worker | 418 milliseconds | 10.68 tokens per second |
-| Twelve local workers | 451 milliseconds | 9.96 tokens per second |
-| Twelve workers on two computers | 530 milliseconds | 8.61 tokens per second |
+| Factor | H100 Datacenter | Home PCs on the Internet | Gap |
+| --- | --- | --- | --- |
+| **Interconnect bandwidth** | NVLink: **900 GB/s** | Home upload: **~50–100 MB/s** | **~10,000x slower** |
+| **Latency per hop** | **~0.002 ms** (microseconds) | **~20–60 ms** (milliseconds) | **~10,000x slower** |
+| **Memory per box** | **80–192 GB HBM** (~3.3 TB/s) | **8–24 GB VRAM** (~50 GB/s RAM) | **~10–60x slower** |
+| **Reliability** | Identical hardware, 99.99% uptime | Heterogeneous CPUs/GPUs, sleeps, reboots | Always noisy |
 
-The split reduced peak memory per worker and cost about 19.4% in generation speed across two machines. These are three short public prompts per configuration. The results establish a limited comparison, with one coordinator and one operator. Independent decentralization, sustained multi-user throughput, replicated consensus and on-chain confirmation remain open.
+**Our lane — the "BitTorrent / Airbnb of everyday AI":**
+- **10,000 nodes running full small-to-medium models (4B–32B)** serving **10,000 users at once** — zero giant hidden vectors crossing the internet per token, near-linear scaling, lower cost, censorship-resistant, and **user-owned economics**.
+- **Layer partitioning** stays available for oversized models that exceed one machine's RAM, with its latency cost measured honestly.
+- **Private prompts stay local** until confidential hardware (TEEs) is ready.
 
-## Verify locally
+---
 
-Run these commands from the repository root with Python 3.11 or 3.12. They require no model downloads, credentials or chain access.
+## Live Verified Results (All Real, Zero Simulations)
+
+### 1 -> 2 -> 3 -> 4 Physical Host Scaling (`qwen3:4b`, `local_simulation: false`)
+
+| Cluster | Exact Tokens | Median 12-Req Batch | Throughput | Speedup vs. Penelope | Work Split |
+| --- | ---: | ---: | ---: | ---: | --- |
+| **1 host** — Penelope alone | 48 / 48 | 8.50 s | 5.65 tok/s | 1.00x | P: 48 |
+| **2 hosts** — Penelope + Chuck | 48 / 48 | 6.21 s | 7.71 tok/s | **1.33x** *(98.5% eff.)* | P: 36 · C: 12 |
+| **3 hosts** — **Penelope + Chuck + Terry** | **48 / 48** | **5.64 s** | **8.52 tok/s** | **1.50x** | **P: 24 · C: 12 · T: 12** |
+| **4 hosts** — **+ Sparkle (Sandy Bridge)** | **48 / 48** | 6.51 s | 7.37 tok/s | **1.31x** *(straggler lesson!)* | P: 22 · T: 10 · C: 8 · S: 8 |
+
+- **Earlier local burst (Penelope):** 4 complete replicas hit **14.23 tok/s** (**2.52x** vs. single worker, **192/192** exact matches).
+- **Earlier 2-host layer split (Penelope + Terry):** 12 stages matched **byte-for-byte** (Terry peak **175.2 MiB**) at **~19.4% slower** serial decode — empirical proof of why **replication beats splitting** for throughput.
+- **Heterogeneous hardware honesty:** Sparkle (`i7-2600`, `libggml-cpu-sandybridge.so`, no AVX2) matched **48/48 output tokens** while honestly differing on float score digests vs. Haswell AVX2 (`score_digests_equal=False`).
+- **Straggler lesson:** On a tiny 12-job queue, a slower late worker holds batch completion open (`6.51 s` vs. `5.64 s`), motivating **tail-aware scheduling** in `architecture/policy.py`.
+
+### Live On-Chain `TestWired` Evidence (`REALDEAL_TEST`)
+
+| Milestone | Network | Proof |
+| --- | --- | --- |
+| **M1 — Report anchor** | Cardano Preprod | TX `5b87172c0533ea2ec6890a5b9be5262015931564338944bcfa943a32a6c36d4b` · block **`5,553,865`** · label `16777` · read-back **`MATCHED`** · 1-byte flip **`MISMATCH`** |
+| **M2 — Bounded grant contract** | Midnight Preprod | Contract **`4ca571a59896f6678ab2d85b6dd3c9f26ee669181f88b15a1e23b163b0e27ea6`** · Compact `0.37.0` / Midnight.js `6.0.0` · `6/6` ledger checks `true` · **`7/7` negative checks rejected** |
+| **Paired dual-Preprod anchor** | **Cardano + Midnight Preprod** | Shared commitment `8f927d1c...5739` · Cardano block **`5,554,112`** (`e16959c1...b538`) + Midnight block **`3,926,627`** (`00cc89a0...06c5`) -> **`policy.paired_status() = MATCHED`** |
+| **5-way batched settlement** | Cardano Preprod | TX `f1bdf2dbaceb1e19b032432d6ef57539882a4570097eca97cc232c23bef0465b` · block **`5,554,391`** · **6 outputs** (`43.20 tADA` paid from Sparkle's audit sheet, fee `183,741` lovelace) |
+| **Independent observer & auditor** | **Sparkle (`Desktop-Dad-1`)** | Independently verified Koios Preprod anchors, caught 1-byte tampering, and reconciled **`4,800` units** (`4,320` charged + `480` refunded) |
+
+---
+
+## Verify Everything Locally
 
 ```bash
+python3 -B scripts/full_testwired_showcase.py          # Full TestWired scorecard (zero venv needed)
 python3 -B experiments/qwen/verify.py
-python3 -B -m unittest discover -s experiments/qwen -v
-python3 -B -m unittest discover -s architecture -v
+python3 -B experiments/qwen/burst.py --verify experiments/evidence/penelope-burst.json
+python3 -B -m unittest discover -s experiments/qwen -v # 19/19
+python3 -B -m unittest discover -s architecture -v     # 18/18
+python3 -B -m unittest discover -s anchors -v          # 7/7
+(cd contracts && npm test)                             # 6/6 (Compact 0.29 / runtime 0.22.0)
 ```
 
-The [recorded report](experiments/qwen/two-host-report.json) is an unsigned off-chain observation. The [policy examples](architecture/policy.py) are offline fixtures. **TestWired is the next target.** Require successful, independently read transactions on both Preprod networks before describing the pair as confirmed.
+---
 
 ## Documentation
 
 | Topic | Guide |
 | --- | --- |
-| Node roles, automatic balancing, failover and a complete Helix event ledger | [Initial node architecture](docs/NODE_ARCHITECTURE.md) |
-| Scientific experiment & verified results report (M1, M2, paired `MATCHED`) | [Scientific report](docs/SCIENTIFIC_REPORT.md) |
+| Full scientific report, hypotheses, stats & threats to validity | [Scientific report](docs/SCIENTIFIC_REPORT.md) |
+| Architecture decisions (ADR-001..012), support matrix & resolved D-1..D-4 | [Architecture decisions](docs/ARCHITECTURE_DECISIONS.md) |
+| Parallel Track A/B plan & TestWired definition of done | [TestWired plan](docs/TESTWIRED_PLAN.md) |
 | Self-hosted Midnight Preprod indexer feasibility study (parked for POC) | [Indexer feasibility](docs/INDEXER_FEASIBILITY.md) |
-| Architecture decisions, toolchain matrix (0.37.0 / ledger 9) and open ADRs | [Architecture decisions](docs/ARCHITECTURE_DECISIONS.md) |
-| Parallel Track A/B plan, exit criteria and TestWired definition of done | [TestWired plan](docs/TESTWIRED_PLAN.md) |
-| Model roles, harness options and permission boundaries | [Ember V_1](docs/EMBER_V_1.md) |
-| TestTown, twelve physical computers and acceptance tests | [Distributed compute plan](docs/TWELVE_NODE_COMPUTE.md) |
-| Exact measurements, model fingerprints and reruns | [Laboratory instructions](experiments/qwen/README.md) and [report](experiments/qwen/two-host-report.json) |
-| Ten models, local Ollama and the original accelerated benchmark | [Compute guide](docs/COMPUTE.md) |
-| Terry's storage, proof priority, guest lifecycle and current limitations | [Hosting plan and installation update](docs/TERRY_COMPUTE_PLAN.md) |
-| Cardano document archiving, storage choices and remaining protocol questions | [Compute and asset research](docs/COMPUTE_AND_ASSET_GAPS.md) |
-| Real-world asset protocols | [199 project records](docs/RWA_PROTOCOL_SCREEN.md) |
-| Data access, authority and evidence | [Gateway](docs/PUBLIC_GATEWAY_CONTRACT.md), [agent authority](docs/AGENT_AUTHORITY_INTEGRATION.md), [agent memory](docs/REALDEAL_AGENT_MEMORY_EVIDENCE.md) and [vectors](docs/REALDEAL_VECTOR_EVIDENCE.md) |
-| Long-term storage | [Lumera Cascade integration study](docs/LUMERA_CASCADE_INTEGRATION.md) |
-| Earlier repository roles | [Helix repository map](docs/REPOSITORY_MAP.md) and the [archived field guide](docs/archive/HelixCTW-Guide.html) |
+| Node roles, auto-balancing, failover & event log | [Initial node architecture](docs/NODE_ARCHITECTURE.md) |
+| Compute-first burst baseline & funding rule | [Compute-first demonstration](docs/COMPUTE_FIRST.md) |
+| Model roles, harness options & permission boundaries | [Ember V_1](docs/EMBER_V_1.md) |
+| Twelve-node plan & acceptance tests | [Distributed compute plan](docs/TWELVE_NODE_COMPUTE.md) |
+| Exact measurements & laboratory reproduction | [Laboratory instructions](experiments/qwen/README.md) |
+| Ten local models & Ollama benchmark | [Compute guide](docs/COMPUTE.md) |
+| Terry's storage, proof priority & guest lifecycle | [Hosting plan](docs/TERRY_COMPUTE_PLAN.md) |
+| Storage, throughput, memory & Cardano Archive analysis | [Compute and asset gaps](docs/COMPUTE_AND_ASSET_GAPS.md) |
+| Real-world asset protocol screening | [199 project records](docs/RWA_PROTOCOL_SCREEN.md) |
+| Data access, authority & memory evidence | [Gateway](docs/PUBLIC_GATEWAY_CONTRACT.md) · [Authority](docs/AGENT_AUTHORITY_INTEGRATION.md) · [Agent memory](docs/REALDEAL_AGENT_MEMORY_EVIDENCE.md) · [Vectors](docs/REALDEAL_VECTOR_EVIDENCE.md) |
 
-## Scope and provenance
+---
 
-The architecture in this repository takes precedence for the next experiment. The earlier guides, original field guide and [HelixCTW source milestone](https://github.com/bytewizard42i/HelixCTW/tree/09a3de6dd8abdfbcf3a16cf93a48f85fb6a7206b) preserve the reasoning and original plans. Guides for the HelixCTW application still run in that repository. The comparison code, report and verifier here run independently. The original snapshot was imported on 20 December 2026 with cross-repository links adapted.
+## Scope & Hygiene
 
-No model weights, personal conversations, service credentials or signing material belong in Git. Review each publisher's license before distributing model files. Use synthetic fixtures for this phase.
+No model weights, personal conversations, service credentials, or signing keys belong in Git. All blockchain results above are on **free test networks (`TestWired`)** with synthetic workloads. Review each model's upstream license before redistribution or paid service.

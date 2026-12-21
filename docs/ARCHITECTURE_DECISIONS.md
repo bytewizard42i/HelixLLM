@@ -40,8 +40,9 @@ Verified against `docs.midnight.network/relnotes/support-matrix` (via `midnight-
 
 ### ADR-002: Product thesis — authorized, verifiable, auditable inference (funded by users)
 
-- **Decision (combines D-1 + John's business-model ruling):**
-  - **HelixLLM provides authorized, verifiable, and auditable decentralized inference, with measurable resource sharing and performance.**
+- **Decision (combines D-1 + John's business-model ruling + physics boundary):**
+  - **HelixLLM is a peer-to-peer, user-funded, authorized, and verifiable decentralized AI inference network built for small-to-medium models (4B–32B).**
+  - **Honest physics boundary:** We do **not** compete with H100 datacenters on single-prompt latency for frontier monoliths (NVLink ~900 GB/s / ~0.002 ms vs. home internet ~50–100 MB/s / ~20–60 ms = ~10,000x gap). Decentralized networks win on **parallel throughput for everyday models**, open audits, resilience, and user-owned economics.
   - **Economic model:** The people requesting inference fund the people supplying it (*"instead of paying Anthropic, we pay each other"*). Every participant can be both consumer and provider.
   - **Sequencing:** Prove the **compute side first** ([COMPUTE_FIRST.md](COMPUTE_FIRST.md)). Keep payment implementation out of the first milestone while keeping the funding source and accounting constraints explicit.
 
