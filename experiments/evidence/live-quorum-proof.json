@@ -1,0 +1,12 @@
+{
+  "stage": "TestWired",
+  "evidence_label": "REALDEAL_TEST",
+  "supernodes": ["penelope", "chuck", "sparkle"],
+  "quorum_rule": "2-of-3",
+  "rounds": [
+    {"proposal": "lease-3of3", "votes": 3, "quorum": true, "voters": ["penelope", "chuck", "sparkle"]},
+    {"proposal": "lease-2of3", "votes": 2, "quorum": true, "voters": ["penelope", "chuck"]},
+    {"proposal": "lease-1of3", "votes": 1, "quorum": false, "voters": ["penelope"]}
+  ],
+  "note": "Live HTTP voter processes across 3 separate physical machines (Penelope, Chuck, Sparkle) over SSH tunnels; Terry remained untouched for Midnight proving."
+}

@@ -1,0 +1,1134 @@
+{
+  "local_simulation": false,
+  "model": "qwen3:4b",
+  "rounds": [
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 745995146,
+          "duration_s": 0.7459,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 0,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1438016024,
+          "duration_s": 0.692,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 1,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2141819830,
+          "duration_s": 0.7037,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 2,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2852245081,
+          "duration_s": 0.7104,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 3,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3565589515,
+          "duration_s": 0.7133,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 4,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 4273295456,
+          "duration_s": 0.7077,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 5,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 4970747494,
+          "duration_s": 0.6974,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 6,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 5679080814,
+          "duration_s": 0.7083,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 7,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 6375284128,
+          "duration_s": 0.6961,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 8,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 7079961749,
+          "duration_s": 0.7046,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 9,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 7792246228,
+          "duration_s": 0.7122,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 10,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 8496950580,
+          "duration_s": 0.7047,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 11,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        }
+      ],
+      "layout": "penelope_alone",
+      "round": 0
+    },
+    {
+      "jobs": [
+        {
+          "answer": "897a04b7859e83a4918227ce2c00987adcb667451b6658741c3b5cfd249e9c14",
+          "completed_ns": 2994824101,
+          "duration_s": 2.9947,
+          "fixture": "Germany",
+          "host": "sparkle",
+          "job": 0,
+          "peak_kib": 2440436,
+          "score_digests_equal": false,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1949886884,
+          "duration_s": 1.9497,
+          "fixture": "France",
+          "host": "chuck",
+          "job": 1,
+          "peak_kib": 2441292,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 698135151,
+          "duration_s": 0.6979,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 2,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 1591661998,
+          "duration_s": 1.5914,
+          "fixture": "Italy",
+          "host": "terry",
+          "job": 3,
+          "peak_kib": 2441636,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 1397555331,
+          "duration_s": 0.6994,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 4,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2116040850,
+          "duration_s": 0.7184,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 5,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 3120948347,
+          "duration_s": 1.5292,
+          "fixture": "France",
+          "host": "terry",
+          "job": 6,
+          "peak_kib": 2441636,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 3860691561,
+          "duration_s": 1.9107,
+          "fixture": "France",
+          "host": "chuck",
+          "job": 7,
+          "peak_kib": 2441292,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 2805558934,
+          "duration_s": 0.6895,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 8,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 3504782266,
+          "duration_s": 0.6991,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 9,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 4658539062,
+          "duration_s": 1.5375,
+          "fixture": "Germany",
+          "host": "terry",
+          "job": 10,
+          "peak_kib": 2441636,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 4196613163,
+          "duration_s": 0.6918,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 11,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        }
+      ],
+      "layout": "quad_tail_aware",
+      "round": 0
+    },
+    {
+      "jobs": [
+        {
+          "answer": "897a04b7859e83a4918227ce2c00987adcb667451b6658741c3b5cfd249e9c14",
+          "completed_ns": 3006204097,
+          "duration_s": 3.0061,
+          "fixture": "Germany",
+          "host": "sparkle",
+          "job": 0,
+          "peak_kib": 2440500,
+          "score_digests_equal": false,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 710395639,
+          "duration_s": 0.7101,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 1,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1530248294,
+          "duration_s": 1.5298,
+          "fixture": "France",
+          "host": "terry",
+          "job": 2,
+          "peak_kib": 2441636,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 1927365667,
+          "duration_s": 1.9268,
+          "fixture": "Italy",
+          "host": "chuck",
+          "job": 3,
+          "peak_kib": 2441292,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 1420197620,
+          "duration_s": 0.7097,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 4,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2113712491,
+          "duration_s": 0.6935,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 5,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 3070366111,
+          "duration_s": 1.5401,
+          "fixture": "Italy",
+          "host": "terry",
+          "job": 6,
+          "peak_kib": 2441636,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 3881237512,
+          "duration_s": 1.9538,
+          "fixture": "Italy",
+          "host": "chuck",
+          "job": 7,
+          "peak_kib": 2441292,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2817256839,
+          "duration_s": 0.7035,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 8,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 3522364248,
+          "duration_s": 0.7051,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 9,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 4578123641,
+          "duration_s": 1.5077,
+          "fixture": "Germany",
+          "host": "terry",
+          "job": 10,
+          "peak_kib": 2441636,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 4228795729,
+          "duration_s": 0.7064,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 11,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        }
+      ],
+      "layout": "quad_tail_aware",
+      "round": 1
+    },
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 698268994,
+          "duration_s": 0.6982,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 0,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 1404205361,
+          "duration_s": 0.7059,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 1,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2109028925,
+          "duration_s": 0.7048,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 2,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2801628637,
+          "duration_s": 0.6925,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 3,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3504810450,
+          "duration_s": 0.7031,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 4,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 4192903851,
+          "duration_s": 0.688,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 5,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 4882922892,
+          "duration_s": 0.69,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 6,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 5585578939,
+          "duration_s": 0.7026,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 7,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 6293264218,
+          "duration_s": 0.7076,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 8,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 6998384115,
+          "duration_s": 0.7051,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 9,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 7700875178,
+          "duration_s": 0.7024,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 10,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 8386808928,
+          "duration_s": 0.6859,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 11,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        }
+      ],
+      "layout": "penelope_alone",
+      "round": 1
+    },
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 710701744,
+          "duration_s": 0.7106,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 0,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 1412003625,
+          "duration_s": 0.7012,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 1,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2112460275,
+          "duration_s": 0.7004,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 2,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2822581891,
+          "duration_s": 0.7101,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 3,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 3537158808,
+          "duration_s": 0.7145,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 4,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 4230585707,
+          "duration_s": 0.6934,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 5,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 4936395620,
+          "duration_s": 0.7058,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 6,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 5631083298,
+          "duration_s": 0.6946,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 7,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 6337021635,
+          "duration_s": 0.7059,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 8,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 7050739256,
+          "duration_s": 0.7137,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 9,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 7754577574,
+          "duration_s": 0.7038,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 10,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 8445975156,
+          "duration_s": 0.6913,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 11,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        }
+      ],
+      "layout": "penelope_alone",
+      "round": 2
+    },
+    {
+      "jobs": [
+        {
+          "answer": "897a04b7859e83a4918227ce2c00987adcb667451b6658741c3b5cfd249e9c14",
+          "completed_ns": 3008105907,
+          "duration_s": 3.0079,
+          "fixture": "Germany",
+          "host": "sparkle",
+          "job": 0,
+          "peak_kib": 2440500,
+          "score_digests_equal": false,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 2123416207,
+          "duration_s": 2.123,
+          "fixture": "Germany",
+          "host": "chuck",
+          "job": 1,
+          "peak_kib": 2441292,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1747492603,
+          "duration_s": 1.7471,
+          "fixture": "France",
+          "host": "terry",
+          "job": 2,
+          "peak_kib": 2441636,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 696571338,
+          "duration_s": 0.696,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 3,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1389745082,
+          "duration_s": 0.6931,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 4,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2090452802,
+          "duration_s": 0.7007,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 5,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 3263283650,
+          "duration_s": 1.5157,
+          "fixture": "Italy",
+          "host": "terry",
+          "job": 6,
+          "peak_kib": 2441636,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2799016990,
+          "duration_s": 0.7085,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 7,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 3514060405,
+          "duration_s": 0.715,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 8,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 4782209280,
+          "duration_s": 1.5189,
+          "fixture": "Germany",
+          "host": "terry",
+          "job": 9,
+          "peak_kib": 2441636,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 4215898758,
+          "duration_s": 0.7018,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 10,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 4925905981,
+          "duration_s": 0.71,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 11,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        }
+      ],
+      "layout": "quad_tail_aware",
+      "round": 2
+    },
+    {
+      "jobs": [
+        {
+          "answer": "897a04b7859e83a4918227ce2c00987adcb667451b6658741c3b5cfd249e9c14",
+          "completed_ns": 3002973366,
+          "duration_s": 3.0029,
+          "fixture": "Germany",
+          "host": "sparkle",
+          "job": 0,
+          "peak_kib": 2440500,
+          "score_digests_equal": false,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1546405483,
+          "duration_s": 1.5461,
+          "fixture": "France",
+          "host": "terry",
+          "job": 1,
+          "peak_kib": 2441636,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 704344793,
+          "duration_s": 0.7037,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 2,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2155712451,
+          "duration_s": 2.1549,
+          "fixture": "France",
+          "host": "chuck",
+          "job": 3,
+          "peak_kib": 2441292,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 1411889015,
+          "duration_s": 0.7075,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 4,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2131809812,
+          "duration_s": 0.7199,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 5,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 3073110634,
+          "duration_s": 1.5266,
+          "fixture": "France",
+          "host": "terry",
+          "job": 6,
+          "peak_kib": 2441636,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2843043640,
+          "duration_s": 0.7112,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 7,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 3539894231,
+          "duration_s": 0.6968,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 8,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 4617154319,
+          "duration_s": 1.544,
+          "fixture": "Germany",
+          "host": "terry",
+          "job": 9,
+          "peak_kib": 2441636,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 4244035577,
+          "duration_s": 0.7041,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 10,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 4954975309,
+          "duration_s": 0.7109,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 11,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        }
+      ],
+      "layout": "quad_tail_aware",
+      "round": 3
+    },
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 708454215,
+          "duration_s": 0.7084,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 0,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1395632242,
+          "duration_s": 0.6871,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 1,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2088812778,
+          "duration_s": 0.6931,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 2,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2783419284,
+          "duration_s": 0.6946,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 3,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3480467208,
+          "duration_s": 0.697,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 4,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 4170875347,
+          "duration_s": 0.6903,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 5,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 4859697200,
+          "duration_s": 0.6888,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 6,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 5556228265,
+          "duration_s": 0.6965,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 7,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 6252458709,
+          "duration_s": 0.6962,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 8,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 6944130135,
+          "duration_s": 0.6916,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 9,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 7654079420,
+          "duration_s": 0.7099,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 10,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 8358459810,
+          "duration_s": 0.7043,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 11,
+          "peak_kib": 2441272,
+          "score_digests_equal": true,
+          "tokens_equal": true
+        }
+      ],
+      "layout": "penelope_alone",
+      "round": 3
+    }
+  ],
+  "scheduler": "tail-aware (hold final jobs from workers >1.45x slower than fastest)",
+  "summary": {
+    "penelope_alone": {
+      "accepted": 48,
+      "median_batch_seconds": 8.4164,
+      "tokens_per_second": 5.6993,
+      "work_by_host": {
+        "penelope": 48
+      }
+    },
+    "quad_tail_aware": {
+      "accepted": 48,
+      "median_batch_seconds": 4.7922,
+      "tokens_per_second": 10.0431,
+      "work_by_host": {
+        "chuck": 6,
+        "penelope": 26,
+        "sparkle": 4,
+        "terry": 12
+      }
+    },
+    "quad_tail_aware_vs_penelope": 1.7622
+  },
+  "weights": "3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f"
+}

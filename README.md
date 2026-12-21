@@ -37,7 +37,8 @@ We do **not** try to beat an H100 datacenter on a single giant 400B-parameter pr
 | **1 host** — Penelope alone | 48 / 48 | 8.50 s | 5.65 tok/s | 1.00x | P: 48 |
 | **2 hosts** — Penelope + Chuck | 48 / 48 | 6.21 s | 7.71 tok/s | **1.33x** *(98.5% eff.)* | P: 36 · C: 12 |
 | **3 hosts** — **Penelope + Chuck + Terry** | **48 / 48** | **5.64 s** | **8.52 tok/s** | **1.50x** | **P: 24 · C: 12 · T: 12** |
-| **4 hosts** — **+ Sparkle (Sandy Bridge)** | **48 / 48** | 6.51 s | 7.37 tok/s | **1.31x** *(straggler lesson!)* | P: 22 · T: 10 · C: 8 · S: 8 |
+| **4 hosts** — **+ Sparkle (naive queue)** | 48 / 48 | 6.51 s | 7.37 tok/s | 1.31x *(straggler lesson)* | P: 22 · T: 10 · C: 8 · S: 8 |
+| **4 hosts** — **+ Sparkle (tail-aware)** | **48 / 48** | **4.79 s** | **10.04 tok/s** | **`1.76x` (+36% vs. naive!)** | **P: 26 · T: 12 · C: 6 · S: 4** |
 
 - **Earlier local burst (Penelope):** 4 complete replicas hit **14.23 tok/s** (**2.52x** vs. single worker, **192/192** exact matches).
 - **Earlier 2-host layer split (Penelope + Terry):** 12 stages matched **byte-for-byte** (Terry peak **175.2 MiB**) at **~19.4% slower** serial decode — empirical proof of why **replication beats splitting** for throughput.
