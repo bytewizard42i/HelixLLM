@@ -1,0 +1,26 @@
+{
+  "stage": "TestWired",
+  "evidence_label": "REALDEAL_TEST",
+  "milestone": "M1",
+  "network": "cardano-preprod",
+  "network_magic": 1,
+  "epoch_no": 332,
+  "tx_hash": "5b87172c0533ea2ec6890a5b9be5262015931564338944bcfa943a32a6c36d4b",
+  "block_hash": "3f28d4b4ae35d843aae6befd6556934d6cb6a1170dae15e960baf7052036c862",
+  "block_height": 5553865,
+  "tx_timestamp": 1797817323,
+  "fee_lovelace": 173137,
+  "publisher_address": "addr_test1vrmg9d703vj9ww4t0c37qft6x946ta4qtg0uj0yrshlrelgwtuw9g",
+  "label": 16777,
+  "schema": "helixllm:anchor:v1",
+  "run_id": "ember-v1-two-host-baseline",
+  "report_path": "experiments/qwen/two-host-report.json",
+  "report_sha256": "d0b76a71538ebe2fa5db0920cccfeb936b1da5ef1bd34cdbe38995d47a01a7e7",
+  "verification": {
+    "source": "koios-preprod (same provider that submitted — independent second reader still recommended)",
+    "original_result": "MATCHED",
+    "one_byte_flip_exit_code": 1,
+    "one_byte_flip_result": "MISMATCH"
+  },
+  "note": "Proves publication of the report digest by block 5553865 from Adele's credential. Does not certify machine count, timing, or model fidelity."
+}
