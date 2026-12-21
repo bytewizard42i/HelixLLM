@@ -1,0 +1,19 @@
+{
+  "schema": "helixllm:model-manifest:v1",
+  "model_id": "qwen3:4b:ember-v1",
+  "tag": "qwen3:4b",
+  "weights_sha256": "3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f",
+  "layers": 36,
+  "hidden_width": 2560,
+  "vocabulary": 151936,
+  "context_limit_runner": 32,
+  "ollama_runtime_version": "0.40.25",
+  "worker_cpp_build_flags": "-std=c++17 -O3 -ffp-contract=off -Wall -Wextra -Werror",
+  "libraries": {
+    "libggml-cpu-haswell.so": "0d380ce6ab6290efe47bd8dcf292f66312d2d531a4d14f29236ee33ef56f9ecf",
+    "libggml-base.so.1": "9afe8f6478eb97ab612de182762c4b30754be05c8d413a56b5eeca39d1427732"
+  },
+  "decoding_policy": "greedy-argmax-temperature-0",
+  "license_reference": "https://ollama.com/library/qwen3:4b (review upstream license before redistribution or paid service)",
+  "status": "FROZEN_OFFLINE_MANIFEST"
+}
