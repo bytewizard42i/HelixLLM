@@ -61,6 +61,18 @@ Four rounds × 12 simultaneous queued requests per layout (**192 total measured 
 | 4 sequential stages | 48 / 48 | 8.53 s | 8.53 s | 5.61 | 846 MiB |
 | 12 sequential stages | 48 / 48 | 8.95 s | 8.89 s | 5.36 | 493 MiB |
 
+### 4.2b Experiment 2b — Real two-host full-model burst (`experiments/evidence/penelope-chuck-burst.json`)
+
+Four rounds × 12 simultaneous queued requests across **Penelope (WSL2) + Chuck (native Ubuntu, 8T AVX2, 31 GiB)** (**144 total measured answers**, `local_simulation: false`, 0 retries, 0 failures):
+
+| Layout | Correct answers | Median batch time | p95 request latency | Throughput (tok/s) | Work by host |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Penelope alone | 48 / 48 | 8.30 s | 8.29 s | 5.78 | Penelope: 48 |
+| Chuck alone | 48 / 48 | 23.37 s | 23.28 s | 2.05 | Chuck: 48 |
+| **Penelope + Chuck (pair)** | **48 / 48** | **6.21 s** | **6.19 s** | **7.71 (1.33× faster)** | **Penelope: 36 · Chuck: 12** |
+
+Natural work-stealing achieved **98.5% parallel scaling efficiency** (`7.71` vs. theoretical `7.83 tok/s`), balancing heterogeneous hardware cleanly (75% Penelope / 25% Chuck) with **144/144 byte-for-byte matching tokens and score-vector digests**.
+
 ### 4.3 Experiment 3 — On-chain `TestWired` evidence (`REALDEAL_TEST`)
 
 | Milestone | Network | Key identifiers | Verified result |

@@ -1,0 +1,1671 @@
+{
+  "hosts": {
+    "host_a": "Penelope (WSL2)",
+    "host_b": "Chuck (native Ubuntu, 8T AVX2, 31 GiB)"
+  },
+  "libraries": {
+    "libggml-base.so.1": "9afe8f6478eb97ab612de182762c4b30754be05c8d413a56b5eeca39d1427732",
+    "libggml-cpu-haswell.so": "0d380ce6ab6290efe47bd8dcf292f66312d2d531a4d14f29236ee33ef56f9ecf"
+  },
+  "local_simulation": false,
+  "model": "qwen3:4b",
+  "rounds": [
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_a_alone-r0-j0-a1",
+          "attempts": 1,
+          "completed_ns": 734925261,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 0,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_a_alone-r0-j1-a1",
+          "attempts": 1,
+          "completed_ns": 1425317319,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 1,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_a_alone-r0-j2-a1",
+          "attempts": 1,
+          "completed_ns": 2115360057,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 2,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_a_alone-r0-j3-a1",
+          "attempts": 1,
+          "completed_ns": 2799303424,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 3,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_a_alone-r0-j4-a1",
+          "attempts": 1,
+          "completed_ns": 3489037256,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 4,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_a_alone-r0-j5-a1",
+          "attempts": 1,
+          "completed_ns": 4181164852,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 5,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_a_alone-r0-j6-a1",
+          "attempts": 1,
+          "completed_ns": 4874711498,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 6,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_a_alone-r0-j7-a1",
+          "attempts": 1,
+          "completed_ns": 5558620231,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 7,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_a_alone-r0-j8-a1",
+          "attempts": 1,
+          "completed_ns": 6248787815,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 8,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_a_alone-r0-j9-a1",
+          "attempts": 1,
+          "completed_ns": 6934982229,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 9,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_a_alone-r0-j10-a1",
+          "attempts": 1,
+          "completed_ns": 7617591118,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 10,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_a_alone-r0-j11-a1",
+          "attempts": 1,
+          "completed_ns": 8308948175,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 11,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        }
+      ],
+      "layout": "host_a_alone",
+      "round": 0
+    },
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_b_alone-r0-j0-a1",
+          "attempts": 1,
+          "completed_ns": 2040517005,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 0,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_b_alone-r0-j1-a1",
+          "attempts": 1,
+          "completed_ns": 4153812309,
+          "fixture": "France",
+          "host": "host_b",
+          "job": 1,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_b_alone-r0-j2-a1",
+          "attempts": 1,
+          "completed_ns": 6173003289,
+          "fixture": "Italy",
+          "host": "host_b",
+          "job": 2,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_b_alone-r0-j3-a1",
+          "attempts": 1,
+          "completed_ns": 8111065823,
+          "fixture": "Italy",
+          "host": "host_b",
+          "job": 3,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_b_alone-r0-j4-a1",
+          "attempts": 1,
+          "completed_ns": 10027756651,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 4,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_b_alone-r0-j5-a1",
+          "attempts": 1,
+          "completed_ns": 11980593666,
+          "fixture": "France",
+          "host": "host_b",
+          "job": 5,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_b_alone-r0-j6-a1",
+          "attempts": 1,
+          "completed_ns": 13974509051,
+          "fixture": "France",
+          "host": "host_b",
+          "job": 6,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_b_alone-r0-j7-a1",
+          "attempts": 1,
+          "completed_ns": 15926596376,
+          "fixture": "France",
+          "host": "host_b",
+          "job": 7,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_b_alone-r0-j8-a1",
+          "attempts": 1,
+          "completed_ns": 17903952622,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 8,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_b_alone-r0-j9-a1",
+          "attempts": 1,
+          "completed_ns": 19905865518,
+          "fixture": "Italy",
+          "host": "host_b",
+          "job": 9,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_b_alone-r0-j10-a1",
+          "attempts": 1,
+          "completed_ns": 21889691661,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 10,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_b_alone-r0-j11-a1",
+          "attempts": 1,
+          "completed_ns": 23794119295,
+          "fixture": "Italy",
+          "host": "host_b",
+          "job": 11,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        }
+      ],
+      "layout": "host_b_alone",
+      "round": 0
+    },
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "pair-r0-j0-a1",
+          "attempts": 1,
+          "completed_ns": 1893148766,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 0,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "pair-r0-j1-a1",
+          "attempts": 1,
+          "completed_ns": 723943678,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 1,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "pair-r0-j2-a1",
+          "attempts": 1,
+          "completed_ns": 1412647876,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 2,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "pair-r0-j3-a1",
+          "attempts": 1,
+          "completed_ns": 2103363075,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 3,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "pair-r0-j4-a1",
+          "attempts": 1,
+          "completed_ns": 3823101229,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 4,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "pair-r0-j5-a1",
+          "attempts": 1,
+          "completed_ns": 2788299351,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 5,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "pair-r0-j6-a1",
+          "attempts": 1,
+          "completed_ns": 3483269546,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 6,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "pair-r0-j7-a1",
+          "attempts": 1,
+          "completed_ns": 4170911496,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 7,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "pair-r0-j8-a1",
+          "attempts": 1,
+          "completed_ns": 5749325546,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 8,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "pair-r0-j9-a1",
+          "attempts": 1,
+          "completed_ns": 4850251910,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 9,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "pair-r0-j10-a1",
+          "attempts": 1,
+          "completed_ns": 5546595003,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 10,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "pair-r0-j11-a1",
+          "attempts": 1,
+          "completed_ns": 6231305704,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 11,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        }
+      ],
+      "layout": "pair",
+      "round": 0
+    },
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "pair-r1-j0-a1",
+          "attempts": 1,
+          "completed_ns": 1971204172,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 0,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "pair-r1-j1-a1",
+          "attempts": 1,
+          "completed_ns": 685945696,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 1,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "pair-r1-j2-a1",
+          "attempts": 1,
+          "completed_ns": 1371454368,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 2,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "pair-r1-j3-a1",
+          "attempts": 1,
+          "completed_ns": 2056512396,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 3,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "pair-r1-j4-a1",
+          "attempts": 1,
+          "completed_ns": 3886282425,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 4,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "pair-r1-j5-a1",
+          "attempts": 1,
+          "completed_ns": 2748725481,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 5,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "pair-r1-j6-a1",
+          "attempts": 1,
+          "completed_ns": 3441569858,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 6,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "pair-r1-j7-a1",
+          "attempts": 1,
+          "completed_ns": 4133465598,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 7,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "pair-r1-j8-a1",
+          "attempts": 1,
+          "completed_ns": 5776127315,
+          "fixture": "France",
+          "host": "host_b",
+          "job": 8,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "pair-r1-j9-a1",
+          "attempts": 1,
+          "completed_ns": 4820440020,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 9,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "pair-r1-j10-a1",
+          "attempts": 1,
+          "completed_ns": 5507798129,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 10,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "pair-r1-j11-a1",
+          "attempts": 1,
+          "completed_ns": 6192573604,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 11,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        }
+      ],
+      "layout": "pair",
+      "round": 1
+    },
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_b_alone-r1-j0-a1",
+          "attempts": 1,
+          "completed_ns": 1937568678,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 0,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_b_alone-r1-j1-a1",
+          "attempts": 1,
+          "completed_ns": 3901188587,
+          "fixture": "Italy",
+          "host": "host_b",
+          "job": 1,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_b_alone-r1-j2-a1",
+          "attempts": 1,
+          "completed_ns": 5860731765,
+          "fixture": "France",
+          "host": "host_b",
+          "job": 2,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_b_alone-r1-j3-a1",
+          "attempts": 1,
+          "completed_ns": 7854954752,
+          "fixture": "Italy",
+          "host": "host_b",
+          "job": 3,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_b_alone-r1-j4-a1",
+          "attempts": 1,
+          "completed_ns": 9725912753,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 4,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_b_alone-r1-j5-a1",
+          "attempts": 1,
+          "completed_ns": 11658261934,
+          "fixture": "France",
+          "host": "host_b",
+          "job": 5,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_b_alone-r1-j6-a1",
+          "attempts": 1,
+          "completed_ns": 13546502048,
+          "fixture": "Italy",
+          "host": "host_b",
+          "job": 6,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_b_alone-r1-j7-a1",
+          "attempts": 1,
+          "completed_ns": 15470293558,
+          "fixture": "Italy",
+          "host": "host_b",
+          "job": 7,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_b_alone-r1-j8-a1",
+          "attempts": 1,
+          "completed_ns": 17351689983,
+          "fixture": "France",
+          "host": "host_b",
+          "job": 8,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_b_alone-r1-j9-a1",
+          "attempts": 1,
+          "completed_ns": 19240407133,
+          "fixture": "France",
+          "host": "host_b",
+          "job": 9,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_b_alone-r1-j10-a1",
+          "attempts": 1,
+          "completed_ns": 21165677849,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 10,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_b_alone-r1-j11-a1",
+          "attempts": 1,
+          "completed_ns": 23117755659,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 11,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        }
+      ],
+      "layout": "host_b_alone",
+      "round": 1
+    },
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_a_alone-r1-j0-a1",
+          "attempts": 1,
+          "completed_ns": 716169543,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 0,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_a_alone-r1-j1-a1",
+          "attempts": 1,
+          "completed_ns": 1399614102,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 1,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_a_alone-r1-j2-a1",
+          "attempts": 1,
+          "completed_ns": 2091621659,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 2,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_a_alone-r1-j3-a1",
+          "attempts": 1,
+          "completed_ns": 2785613674,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 3,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_a_alone-r1-j4-a1",
+          "attempts": 1,
+          "completed_ns": 3481244457,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 4,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_a_alone-r1-j5-a1",
+          "attempts": 1,
+          "completed_ns": 4182521368,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 5,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_a_alone-r1-j6-a1",
+          "attempts": 1,
+          "completed_ns": 4872602293,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 6,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_a_alone-r1-j7-a1",
+          "attempts": 1,
+          "completed_ns": 5556844871,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 7,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_a_alone-r1-j8-a1",
+          "attempts": 1,
+          "completed_ns": 6246964821,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 8,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_a_alone-r1-j9-a1",
+          "attempts": 1,
+          "completed_ns": 6929268500,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 9,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_a_alone-r1-j10-a1",
+          "attempts": 1,
+          "completed_ns": 7616892729,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 10,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_a_alone-r1-j11-a1",
+          "attempts": 1,
+          "completed_ns": 8309888308,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 11,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        }
+      ],
+      "layout": "host_a_alone",
+      "round": 1
+    },
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_a_alone-r2-j0-a1",
+          "attempts": 1,
+          "completed_ns": 689468790,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 0,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_a_alone-r2-j1-a1",
+          "attempts": 1,
+          "completed_ns": 1392330600,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 1,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_a_alone-r2-j2-a1",
+          "attempts": 1,
+          "completed_ns": 2078227287,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 2,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_a_alone-r2-j3-a1",
+          "attempts": 1,
+          "completed_ns": 2766611207,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 3,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_a_alone-r2-j4-a1",
+          "attempts": 1,
+          "completed_ns": 3465541543,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 4,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_a_alone-r2-j5-a1",
+          "attempts": 1,
+          "completed_ns": 4147146567,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 5,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_a_alone-r2-j6-a1",
+          "attempts": 1,
+          "completed_ns": 4833437274,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 6,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_a_alone-r2-j7-a1",
+          "attempts": 1,
+          "completed_ns": 5533901109,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 7,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_a_alone-r2-j8-a1",
+          "attempts": 1,
+          "completed_ns": 6220639594,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 8,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_a_alone-r2-j9-a1",
+          "attempts": 1,
+          "completed_ns": 6907053390,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 9,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_a_alone-r2-j10-a1",
+          "attempts": 1,
+          "completed_ns": 7595024732,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 10,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_a_alone-r2-j11-a1",
+          "attempts": 1,
+          "completed_ns": 8289394725,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 11,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        }
+      ],
+      "layout": "host_a_alone",
+      "round": 2
+    },
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_b_alone-r2-j0-a1",
+          "attempts": 1,
+          "completed_ns": 2194670379,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 0,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_b_alone-r2-j1-a1",
+          "attempts": 1,
+          "completed_ns": 4129868433,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 1,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_b_alone-r2-j2-a1",
+          "attempts": 1,
+          "completed_ns": 6157541784,
+          "fixture": "France",
+          "host": "host_b",
+          "job": 2,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_b_alone-r2-j3-a1",
+          "attempts": 1,
+          "completed_ns": 8124354541,
+          "fixture": "France",
+          "host": "host_b",
+          "job": 3,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_b_alone-r2-j4-a1",
+          "attempts": 1,
+          "completed_ns": 10083106882,
+          "fixture": "France",
+          "host": "host_b",
+          "job": 4,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_b_alone-r2-j5-a1",
+          "attempts": 1,
+          "completed_ns": 11956854978,
+          "fixture": "Italy",
+          "host": "host_b",
+          "job": 5,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_b_alone-r2-j6-a1",
+          "attempts": 1,
+          "completed_ns": 13835846007,
+          "fixture": "Italy",
+          "host": "host_b",
+          "job": 6,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_b_alone-r2-j7-a1",
+          "attempts": 1,
+          "completed_ns": 15749046134,
+          "fixture": "Italy",
+          "host": "host_b",
+          "job": 7,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_b_alone-r2-j8-a1",
+          "attempts": 1,
+          "completed_ns": 17632422403,
+          "fixture": "Italy",
+          "host": "host_b",
+          "job": 8,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_b_alone-r2-j9-a1",
+          "attempts": 1,
+          "completed_ns": 19499740454,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 9,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_b_alone-r2-j10-a1",
+          "attempts": 1,
+          "completed_ns": 21405140940,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 10,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_b_alone-r2-j11-a1",
+          "attempts": 1,
+          "completed_ns": 23280820875,
+          "fixture": "France",
+          "host": "host_b",
+          "job": 11,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        }
+      ],
+      "layout": "host_b_alone",
+      "round": 2
+    },
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "pair-r2-j0-a1",
+          "attempts": 1,
+          "completed_ns": 1873249781,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 0,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "pair-r2-j1-a1",
+          "attempts": 1,
+          "completed_ns": 727306781,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 1,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "pair-r2-j2-a1",
+          "attempts": 1,
+          "completed_ns": 1428949055,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 2,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "pair-r2-j3-a1",
+          "attempts": 1,
+          "completed_ns": 2147814562,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 3,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "pair-r2-j4-a1",
+          "attempts": 1,
+          "completed_ns": 3813558679,
+          "fixture": "France",
+          "host": "host_b",
+          "job": 4,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "pair-r2-j5-a1",
+          "attempts": 1,
+          "completed_ns": 2858052090,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 5,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "pair-r2-j6-a1",
+          "attempts": 1,
+          "completed_ns": 3558465069,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 6,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "pair-r2-j7-a1",
+          "attempts": 1,
+          "completed_ns": 4244011263,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 7,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "pair-r2-j8-a1",
+          "attempts": 1,
+          "completed_ns": 5740163664,
+          "fixture": "Italy",
+          "host": "host_b",
+          "job": 8,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "pair-r2-j9-a1",
+          "attempts": 1,
+          "completed_ns": 4931039813,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 9,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "pair-r2-j10-a1",
+          "attempts": 1,
+          "completed_ns": 5626126160,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 10,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "pair-r2-j11-a1",
+          "attempts": 1,
+          "completed_ns": 6311750412,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 11,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        }
+      ],
+      "layout": "pair",
+      "round": 2
+    },
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "pair-r3-j0-a1",
+          "attempts": 1,
+          "completed_ns": 1933851468,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 0,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "pair-r3-j1-a1",
+          "attempts": 1,
+          "completed_ns": 688117795,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 1,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "pair-r3-j2-a1",
+          "attempts": 1,
+          "completed_ns": 1372140393,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 2,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "pair-r3-j3-a1",
+          "attempts": 1,
+          "completed_ns": 2060230761,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 3,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "pair-r3-j4-a1",
+          "attempts": 1,
+          "completed_ns": 3814919773,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 4,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "pair-r3-j5-a1",
+          "attempts": 1,
+          "completed_ns": 2744662334,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 5,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "pair-r3-j6-a1",
+          "attempts": 1,
+          "completed_ns": 3431064382,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 6,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "pair-r3-j7-a1",
+          "attempts": 1,
+          "completed_ns": 4112405046,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 7,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "pair-r3-j8-a1",
+          "attempts": 1,
+          "completed_ns": 5737044908,
+          "fixture": "Italy",
+          "host": "host_b",
+          "job": 8,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "pair-r3-j9-a1",
+          "attempts": 1,
+          "completed_ns": 4796679531,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 9,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "pair-r3-j10-a1",
+          "attempts": 1,
+          "completed_ns": 5487459762,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 10,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "pair-r3-j11-a1",
+          "attempts": 1,
+          "completed_ns": 6172693241,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 11,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        }
+      ],
+      "layout": "pair",
+      "round": 3
+    },
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_b_alone-r3-j0-a1",
+          "attempts": 1,
+          "completed_ns": 2017133999,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 0,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_b_alone-r3-j1-a1",
+          "attempts": 1,
+          "completed_ns": 3934816647,
+          "fixture": "France",
+          "host": "host_b",
+          "job": 1,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_b_alone-r3-j2-a1",
+          "attempts": 1,
+          "completed_ns": 5908934881,
+          "fixture": "Italy",
+          "host": "host_b",
+          "job": 2,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_b_alone-r3-j3-a1",
+          "attempts": 1,
+          "completed_ns": 7840421822,
+          "fixture": "France",
+          "host": "host_b",
+          "job": 3,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_b_alone-r3-j4-a1",
+          "attempts": 1,
+          "completed_ns": 9770066176,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 4,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_b_alone-r3-j5-a1",
+          "attempts": 1,
+          "completed_ns": 11689864248,
+          "fixture": "France",
+          "host": "host_b",
+          "job": 5,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_b_alone-r3-j6-a1",
+          "attempts": 1,
+          "completed_ns": 13666351896,
+          "fixture": "France",
+          "host": "host_b",
+          "job": 6,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_b_alone-r3-j7-a1",
+          "attempts": 1,
+          "completed_ns": 15632544912,
+          "fixture": "Italy",
+          "host": "host_b",
+          "job": 7,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_b_alone-r3-j8-a1",
+          "attempts": 1,
+          "completed_ns": 17633565396,
+          "fixture": "Italy",
+          "host": "host_b",
+          "job": 8,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_b_alone-r3-j9-a1",
+          "attempts": 1,
+          "completed_ns": 19637887674,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 9,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_b_alone-r3-j10-a1",
+          "attempts": 1,
+          "completed_ns": 21571317950,
+          "fixture": "Italy",
+          "host": "host_b",
+          "job": 10,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_b_alone-r3-j11-a1",
+          "attempts": 1,
+          "completed_ns": 23452718871,
+          "fixture": "Germany",
+          "host": "host_b",
+          "job": 11,
+          "network_bytes": 2431048,
+          "peak_kib": 2441884
+        }
+      ],
+      "layout": "host_b_alone",
+      "round": 3
+    },
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_a_alone-r3-j0-a1",
+          "attempts": 1,
+          "completed_ns": 718047785,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 0,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_a_alone-r3-j1-a1",
+          "attempts": 1,
+          "completed_ns": 1396035346,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 1,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_a_alone-r3-j2-a1",
+          "attempts": 1,
+          "completed_ns": 2085087324,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 2,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_a_alone-r3-j3-a1",
+          "attempts": 1,
+          "completed_ns": 2778437526,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 3,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_a_alone-r3-j4-a1",
+          "attempts": 1,
+          "completed_ns": 3467190259,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 4,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_a_alone-r3-j5-a1",
+          "attempts": 1,
+          "completed_ns": 4154330153,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 5,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "attempt": "host_a_alone-r3-j6-a1",
+          "attempts": 1,
+          "completed_ns": 4837489025,
+          "fixture": "France",
+          "host": "host_a",
+          "job": 6,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_a_alone-r3-j7-a1",
+          "attempts": 1,
+          "completed_ns": 5533781549,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 7,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_a_alone-r3-j8-a1",
+          "attempts": 1,
+          "completed_ns": 6226967552,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 8,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_a_alone-r3-j9-a1",
+          "attempts": 1,
+          "completed_ns": 6914892425,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 9,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "attempt": "host_a_alone-r3-j10-a1",
+          "attempts": 1,
+          "completed_ns": 7605665165,
+          "fixture": "Italy",
+          "host": "host_a",
+          "job": 10,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "attempt": "host_a_alone-r3-j11-a1",
+          "attempts": 1,
+          "completed_ns": 8286903258,
+          "fixture": "Germany",
+          "host": "host_a",
+          "job": 11,
+          "network_bytes": 0,
+          "peak_kib": 2441328
+        }
+      ],
+      "layout": "host_a_alone",
+      "round": 3
+    }
+  ],
+  "weights": "3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f"
+}
