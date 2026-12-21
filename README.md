@@ -1,5 +1,11 @@
 # HelixLLM
 
+<p align="center">
+  <a href="docs/assets/ember-v1-reveal.png">
+    <img src="docs/assets/ember-v1-reveal.png" width="480" alt="HelixLLM, Ember V_1 language model prototype. Two points of light on Earth form a blue helix among the stars. The world working together to support language models. Everything could change.">
+  </a>
+</p>
+
 **Ember V_1** is the first assistant in the Helix Large Language Model project. Our goal is to run the same model locally and across twelve independently operated computers, compare the results and performance, and verify the evidence on **Midnight Preprod and Cardano Preprod**.
 
 [Start with the node architecture](docs/NODE_ARCHITECTURE.md) · [Read the experiment](docs/TWELVE_NODE_COMPUTE.md) · [Reproduce the checks](experiments/qwen/README.md) · [Meet Ember V_1](docs/EMBER_V_1.md)
