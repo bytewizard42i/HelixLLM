@@ -73,6 +73,16 @@ Four rounds × 12 simultaneous queued requests across **Penelope (WSL2) + Chuck 
 
 Natural work-stealing achieved **98.5% parallel scaling efficiency** (`7.71` vs. theoretical `7.83 tok/s`), balancing heterogeneous hardware cleanly (75% Penelope / 25% Chuck) with **144/144 byte-for-byte matching tokens and score-vector digests**.
 
+### 4.2c Experiment 2c — Real 3-physical-host burst (`experiments/evidence/three-host-burst.json`)
+
+Four rounds × 12 simultaneous queued requests across **Penelope (WSL2) + Chuck (native Ubuntu, 8T AVX2, 31 GiB) + Terry (native Ubuntu, 8T AVX2, 19 GiB, `MemoryMax=4G`, `Nice=15`)** (`local_simulation: false`, 96/96 exact token + full score-vector matches, Terry's `pob-terry-proof-server-1` verified `status: ok` before and after):
+
+| Layout | Correct answers | Median batch time | Throughput (tok/s) | Speedup vs. Penelope | Work by host |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Penelope alone | 48 / 48 | 8.45 s | 5.69 | 1.00× | Penelope: 48 |
+| Penelope + Chuck (2 hosts, Exp 2b) | 48 / 48 | 6.21 s | 7.71 | 1.33× | Penelope: 36 · Chuck: 12 |
+| **Penelope + Chuck + Terry (3 hosts)** | **48 / 48** | **5.64 s** | **8.52** | **1.50×** | **Penelope: 24 · Chuck: 12 · Terry: 12** |
+
 ### 4.3 Experiment 3 — On-chain `TestWired` evidence (`REALDEAL_TEST`)
 
 | Milestone | Network | Key identifiers | Verified result |

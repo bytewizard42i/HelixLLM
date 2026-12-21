@@ -1,0 +1,853 @@
+{
+  "hosts": [
+    "Penelope (WSL2)",
+    "Chuck (native Ubuntu, 8T AVX2, 31 GiB)",
+    "Terry (native Ubuntu, 8T AVX2, 19 GiB, 4G cap)"
+  ],
+  "libraries": {
+    "libggml-base.so.1": "9afe8f6478eb97ab612de182762c4b30754be05c8d413a56b5eeca39d1427732",
+    "libggml-cpu-haswell.so": "0d380ce6ab6290efe47bd8dcf292f66312d2d531a4d14f29236ee33ef56f9ecf"
+  },
+  "local_simulation": false,
+  "model": "qwen3:4b",
+  "rounds": [
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 721458060,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 0,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1415729581,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 1,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2109807933,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 2,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2801723921,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 3,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3498655380,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 4,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 4201899753,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 5,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 4900153470,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 6,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 5608107959,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 7,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 6323193449,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 8,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 7020859854,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 9,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 7722365211,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 10,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 8449213533,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 11,
+          "peak_kib": 2441356
+        }
+      ],
+      "layout": "penelope_alone",
+      "round": 0
+    },
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 1609951488,
+          "fixture": "Germany",
+          "host": "terry",
+          "job": 0,
+          "peak_kib": 2441508
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1865020569,
+          "fixture": "France",
+          "host": "chuck",
+          "job": 1,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 713173964,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 2,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 1413562127,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 3,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 2114827207,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 4,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 3156888041,
+          "fixture": "France",
+          "host": "terry",
+          "job": 5,
+          "peak_kib": 2441508
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 3757999169,
+          "fixture": "France",
+          "host": "chuck",
+          "job": 6,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2813556624,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 7,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3512534533,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 8,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 4691981660,
+          "fixture": "Italy",
+          "host": "terry",
+          "job": 9,
+          "peak_kib": 2441508
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 4204211356,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 10,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 5602805178,
+          "fixture": "Italy",
+          "host": "chuck",
+          "job": 11,
+          "peak_kib": 2441328
+        }
+      ],
+      "layout": "trio",
+      "round": 0
+    },
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 1528798700,
+          "fixture": "Germany",
+          "host": "terry",
+          "job": 0,
+          "peak_kib": 2441508
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 1943591727,
+          "fixture": "Italy",
+          "host": "chuck",
+          "job": 1,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 693957384,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 2,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 1403504660,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 3,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 2113841842,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 4,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 3056742325,
+          "fixture": "France",
+          "host": "terry",
+          "job": 5,
+          "peak_kib": 2441508
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 3893282919,
+          "fixture": "Italy",
+          "host": "chuck",
+          "job": 6,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2802199738,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 7,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 3517804462,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 8,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 4593783066,
+          "fixture": "France",
+          "host": "terry",
+          "job": 9,
+          "peak_kib": 2441508
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 4226540249,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 10,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 5775610245,
+          "fixture": "Germany",
+          "host": "chuck",
+          "job": 11,
+          "peak_kib": 2441328
+        }
+      ],
+      "layout": "trio",
+      "round": 1
+    },
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 695699052,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 0,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 1403687369,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 1,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2104766696,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 2,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2810030823,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 3,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3523235852,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 4,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 4238994875,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 5,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 4946802978,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 6,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 5643796469,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 7,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 6345346953,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 8,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 7045296394,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 9,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 7742742562,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 10,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 8445618889,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 11,
+          "peak_kib": 2441356
+        }
+      ],
+      "layout": "penelope_alone",
+      "round": 1
+    },
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 698428658,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 0,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 1400789480,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 1,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2109839106,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 2,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2817019235,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 3,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 3529497448,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 4,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 4236272474,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 5,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 4950094994,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 6,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 5649307716,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 7,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 6353091796,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 8,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 7048157210,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 9,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 7758213637,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 10,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 8448687022,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 11,
+          "peak_kib": 2441356
+        }
+      ],
+      "layout": "penelope_alone",
+      "round": 2
+    },
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 1612699335,
+          "fixture": "Germany",
+          "host": "terry",
+          "job": 0,
+          "peak_kib": 2441508
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 698492859,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 1,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1982561458,
+          "fixture": "France",
+          "host": "chuck",
+          "job": 2,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1407428688,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 3,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2116819800,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 4,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 3137206094,
+          "fixture": "Italy",
+          "host": "terry",
+          "job": 5,
+          "peak_kib": 2441508
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 3810220486,
+          "fixture": "Italy",
+          "host": "chuck",
+          "job": 6,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2817017917,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 7,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 3513899893,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 8,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 4668061543,
+          "fixture": "Germany",
+          "host": "terry",
+          "job": 9,
+          "peak_kib": 2441508
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 4222722334,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 10,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 5675720793,
+          "fixture": "France",
+          "host": "chuck",
+          "job": 11,
+          "peak_kib": 2441328
+        }
+      ],
+      "layout": "trio",
+      "round": 2
+    },
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 1558765391,
+          "fixture": "Germany",
+          "host": "terry",
+          "job": 0,
+          "peak_kib": 2441508
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1871400368,
+          "fixture": "France",
+          "host": "chuck",
+          "job": 1,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 707804888,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 2,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1396420708,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 3,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 2083964724,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 4,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 3082481086,
+          "fixture": "France",
+          "host": "terry",
+          "job": 5,
+          "peak_kib": 2441508
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 3694697802,
+          "fixture": "France",
+          "host": "chuck",
+          "job": 6,
+          "peak_kib": 2441328
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2775512744,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 7,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 3461470432,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 8,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 4601252817,
+          "fixture": "Germany",
+          "host": "terry",
+          "job": 9,
+          "peak_kib": 2441508
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 4173502358,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 10,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 5493170611,
+          "fixture": "Germany",
+          "host": "chuck",
+          "job": 11,
+          "peak_kib": 2441328
+        }
+      ],
+      "layout": "trio",
+      "round": 3
+    },
+    {
+      "jobs": [
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 714593918,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 0,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 1417131085,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 1,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 2128974646,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 2,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 2813443362,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 3,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 3526307752,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 4,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 4220773654,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 5,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "d1a476115e3dc4c99f8ba4e65406e6f496bd5ede0f5d8fb160e5fcdc94369e95",
+          "completed_ns": 4920534732,
+          "fixture": "France",
+          "host": "penelope",
+          "job": 6,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 5610151414,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 7,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 6318021689,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 8,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 7012796933,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 9,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "6d568eb34b38e691fad252e70916fd8e9e098cf0fadedc28edc0dbebc35d16d4",
+          "completed_ns": 7719187105,
+          "fixture": "Italy",
+          "host": "penelope",
+          "job": 10,
+          "peak_kib": 2441356
+        },
+        {
+          "answer": "a5ed082138762827b7de9bca1ecb8567c7b98e82753666babc8bf2c36b8199aa",
+          "completed_ns": 8425798245,
+          "fixture": "Germany",
+          "host": "penelope",
+          "job": 11,
+          "peak_kib": 2441356
+        }
+      ],
+      "layout": "penelope_alone",
+      "round": 3
+    }
+  ],
+  "summary": {
+    "penelope_alone": {
+      "accepted": 48,
+      "median_batch_seconds": 8.4472,
+      "tokens_per_second": 5.6856,
+      "work_by_host": {
+        "penelope": 48
+      }
+    },
+    "trio": {
+      "accepted": 48,
+      "median_batch_seconds": 5.6393,
+      "tokens_per_second": 8.5154,
+      "work_by_host": {
+        "chuck": 12,
+        "penelope": 24,
+        "terry": 12
+      }
+    },
+    "trio_vs_penelope": 1.4977
+  },
+  "weights": "3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f"
+}
