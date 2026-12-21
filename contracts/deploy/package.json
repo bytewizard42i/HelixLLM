@@ -1,0 +1,23 @@
+{
+  "name": "@helixllm/contracts-deploy",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@midnight-ntwrk/compact-runtime": "0.22.0",
+    "@midnightntwrk/onchain-runtime-v4": "4.0.2",
+    "@midnightntwrk/compact-js": "6.1.0",
+    "@midnightntwrk/midnight-js": "6.0.0",
+    "@midnightntwrk/midnight-js-contracts": "6.0.0",
+    "@midnightntwrk/midnight-js-http-client-proof-provider": "6.0.0",
+    "@midnightntwrk/midnight-js-indexer-public-data-provider": "6.0.0",
+    "@midnightntwrk/midnight-js-level-private-state-provider": "6.0.0",
+    "@midnightntwrk/midnight-js-node-zk-config-provider": "6.0.0",
+    "@midnightntwrk/midnight-js-types": "6.0.0",
+    "@midnightntwrk/midnight-js-utils": "6.0.0",
+    "@midnightntwrk/wallet-sdk": "2.0.1",
+    "ws": "^8.19.0"
+  }
+}
