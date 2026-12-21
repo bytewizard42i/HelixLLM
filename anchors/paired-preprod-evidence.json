@@ -1,0 +1,24 @@
+{
+  "stage": "TestWired",
+  "evidence_label": "REALDEAL_TEST",
+  "paired_status": "MATCHED",
+  "shared_commitment": "8f927d1c09dd37b25686645c1deaf9fb0bff116716e061c20009d7800f765739",
+  "cardano_preprod": {
+    "tx_hash": "e16959c1fa4da90396abffa88713deb23cfa55ced6b5d5861d253d681720b538",
+    "block_hash": "bc51a022ffb57a242cee5c65f2559ec336f45ac6d23e173a669c9d7b0b510509",
+    "block_height": 5554112,
+    "epoch_no": 332,
+    "fee_lovelace": 173137,
+    "tx_timestamp": 1797822665,
+    "label": 16777,
+    "schema": "helixllm:anchor:v1",
+    "run_id": "ember-v1-paired-m2-receipt"
+  },
+  "midnight_preprod": {
+    "contract_address": "4ca571a59896f6678ab2d85b6dd3c9f26ee669181f88b15a1e23b163b0e27ea6",
+    "authorize_job_tx_id": "00cc89a0f4d07a8b0dd8d92c0536977b6f7bfb2f8b5828ad7b2c7b82e6e65806c5",
+    "authorize_job_block_height": 3926627,
+    "protocol_version": 2001300
+  },
+  "note": "Both Preprod networks independently confirmed the exact same 32-byte commitment (M2 receipt_digest). This proves dual-chain commitment inclusion and encoded authorization rules — not machine count, timing, or faithful neural computation."
+}

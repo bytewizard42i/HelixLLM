@@ -41,6 +41,8 @@ The [recorded report](experiments/qwen/two-host-report.json) is an unsigned off-
 | Topic | Guide |
 | --- | --- |
 | Node roles, automatic balancing, failover and a complete Helix event ledger | [Initial node architecture](docs/NODE_ARCHITECTURE.md) |
+| Scientific experiment & verified results report (M1, M2, paired `MATCHED`) | [Scientific report](docs/SCIENTIFIC_REPORT.md) |
+| Self-hosted Midnight Preprod indexer feasibility study (parked for POC) | [Indexer feasibility](docs/INDEXER_FEASIBILITY.md) |
 | Architecture decisions, toolchain matrix (0.37.0 / ledger 9) and open ADRs | [Architecture decisions](docs/ARCHITECTURE_DECISIONS.md) |
 | Parallel Track A/B plan, exit criteria and TestWired definition of done | [TestWired plan](docs/TESTWIRED_PLAN.md) |
 | Model roles, harness options and permission boundaries | [Ember V_1](docs/EMBER_V_1.md) |
