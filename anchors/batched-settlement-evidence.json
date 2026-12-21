@@ -1,0 +1,47 @@
+{
+  "stage": "TestWired",
+  "evidence_label": "REALDEAL_TEST",
+  "network": "cardano-preprod",
+  "tx_id": "f1bdf2dbaceb1e19b032432d6ef57539882a4570097eca97cc232c23bef0465b",
+  "input": "e16959c1fa4da90396abffa88713deb23cfa55ced6b5d5861d253d681720b538#0",
+  "input_lovelace": 9999653726,
+  "fee_lovelace": 183741,
+  "payout_total_lovelace": 43200000,
+  "change_lovelace": 9956269985,
+  "audit_sha256": "df72b435db16eebcb6d6bda5de3e2b9a20fdb224e22a95e3c4e591793fba35d1",
+  "outputs": [
+    {
+      "role": "chuck",
+      "address": "addr_test1vzxtdawa3sezsx6vjgfah6jr3j5pcm4wy3vhx0522epcm9c39m7jp",
+      "units": 924,
+      "lovelace": 9240000
+    },
+    {
+      "role": "penelope",
+      "address": "addr_test1vqpjh6rkt88fmwfa5sgkarpdf560vxhhygm0lqgx9x56mqs0gwj2a",
+      "units": 1848,
+      "lovelace": 18480000
+    },
+    {
+      "role": "penelope-coordinator",
+      "address": "addr_test1vrak9ukkccrupjhzhgnafylvkfnwyq3smxgk49aueqke0gc5yxk6k",
+      "units": 444,
+      "lovelace": 4440000
+    },
+    {
+      "role": "sparkle-auditor",
+      "address": "addr_test1vz54pa4nv078xpd6t75ldfqgyx90fg2qu2mrmk7hvhruj7cp6q5us",
+      "units": 192,
+      "lovelace": 1920000
+    },
+    {
+      "role": "terry",
+      "address": "addr_test1vra3am35mr9vlt6k7qyjm4e269q4p66r7g857r3mkhgcamsem7s5p",
+      "units": 912,
+      "lovelace": 9120000
+    }
+  ],
+  "block_height": 5554391,
+  "epoch_no": 332,
+  "confirmed_outputs_count": 6
+}

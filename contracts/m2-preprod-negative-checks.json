@@ -1,0 +1,43 @@
+{
+  "stage": "TestWired",
+  "contract_address": "4ca571a59896f6678ab2d85b6dd3c9f26ee669181f88b15a1e23b163b0e27ea6",
+  "boundary": "circuit execution against live Preprod state (before broadcast)",
+  "all_rejected": true,
+  "checks": [
+    {
+      "case": "exact_replay",
+      "rejected": true,
+      "reason": "failed assert: challenge already used"
+    },
+    {
+      "case": "fresh_challenge_same_grant",
+      "rejected": true,
+      "reason": "failed assert: grant not issued"
+    },
+    {
+      "case": "wrong_admin_enroll",
+      "rejected": true,
+      "reason": "failed assert: not authorized admin"
+    },
+    {
+      "case": "unregistered_operator",
+      "rejected": true,
+      "reason": "failed assert: operator not enrolled"
+    },
+    {
+      "case": "extended_expiry",
+      "rejected": true,
+      "reason": "failed assert: grant not issued"
+    },
+    {
+      "case": "expired_at_equality",
+      "rejected": true,
+      "reason": "failed assert: grant expired"
+    },
+    {
+      "case": "expired_in_real_time",
+      "rejected": true,
+      "reason": "failed assert: grant expired"
+    }
+  ]
+}
