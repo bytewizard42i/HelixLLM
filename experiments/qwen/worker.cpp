@@ -163,12 +163,14 @@ int main(int argc, char** argv) try {
         uint32_t position;
         if (fread(&position, sizeof(position), 1, stdin) != 1) break;
         require(position < context);
-        uint32_t token = readNumber(), emit = readNumber();
-        require(token < vocabulary && emit <= 1);
+        uint32_t emit = readNumber();
+        require(emit <= 1);
         Values state(width);
-        if (begin == 0)
+        if (begin == 0) {
+            uint32_t token = readNumber();
+            require(token < vocabulary);
             dequantize_row_q6_K(embedding.data + size_t(token)*embedding.stride, state.data(), width);
-        else
+        } else
             require(fread(state.data(), sizeof(float), width, stdin) == width);
 
         for (auto& layer : layers) layer.forward(state, int(position));

@@ -145,10 +145,11 @@ def generate(workers, peaks, country_token):
     for position in range(len(prompt) + STEPS - 1):
         token = prompt[position] if position < len(prompt) else selected[-1]
         emit = position >= len(prompt)-1
-        command = struct.pack("<III", position, token, emit)
         hidden = b""
         for number, worker in enumerate(workers):
-            write_all(worker.stdin, command + hidden)
+            # Only the first stage (begin == 0) needs the token ID to look up embeddings.
+            header = struct.pack("<III", position, emit, token) if number == 0 else struct.pack("<II", position, emit)
+            write_all(worker.stdin, header + hidden)
             final = number == len(workers)-1 and emit
             frame = read_exact(worker.stdout, 4 + (SCORES_BYTES if final else HIDDEN_BYTES))
             peaks[number] = max(peaks[number], struct.unpack_from("<I", frame)[0])
