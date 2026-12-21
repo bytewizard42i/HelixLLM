@@ -10,6 +10,16 @@
 
 ---
 
+## Why Anyone Cares
+
+> **Centralized AI sells *speed*. HelixLLM sells *proof, permission, and ownership* — for the millions of AI decisions where "trust us" isn't good enough.**
+
+1. **The lawsuit / insurance claim (verifiable):** Six months later, when a regulator asks *"Which exact model answered, was it allowed to run, and were the logs altered?"* — a pinned model manifest, Ed25519 signed receipt, and Cardano timestamp answer with math instead of *"trust us."*
+2. **The runaway AI agent (policy-bound):** API keys let rogue agents loop and drain cards. With Midnight, every call requires a **single-use, expiring grant bound to one job, one model, one scope, and one budget** — once spent or revoked, even a compromised agent cannot replay it.
+3. **The vendor-lock-in / margin trap (user-owned):** Instead of renting intelligence forever while hardware sits idle, a co-op, university, lab, or Build Club network runs its own pool, splits fees fairly with automatic accounting, and keeps the value inside the network.
+
+---
+
 ## Why Small-to-Medium Models Win Decentralized
 
 We do **not** try to beat an H100 datacenter on a single giant 400B-parameter prompt over home internet. Physics decides that race before a single line of code runs:
