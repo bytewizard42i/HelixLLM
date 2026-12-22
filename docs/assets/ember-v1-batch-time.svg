@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="395" viewBox="0 0 700 395" role="img" aria-labelledby="title description">
+  <title id="title">Median time to finish 12 requests</title>
+  <desc id="description">With one computer the batch took 8.42 seconds. With two it took 6.21 and with three it took 5.64. Four took 6.51 with the first available worker and 4.79 with tail-aware scheduling.</desc>
+  <defs>
+    <linearGradient id="night" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#081429"/>
+      <stop offset=".72" stop-color="#102448"/>
+      <stop offset="1" stop-color="#09385a"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="699" height="394" rx="18" fill="url(#night)" stroke="#285375"/>
+  <g fill="none" stroke-linecap="round" aria-hidden="true">
+    <path d=" M532 46V60 M540 40V66 M548 36V70 M556 35V71 M564 36V70 M572 40V66 M580 46V60  M596 60V46 M604 66V40 M612 70V36 M620 71V35 M628 70V36 M636 66V40 M644 60V46  M660 46V60 M668 40V66 M676 36V70" stroke="#70dfff" stroke-opacity=".38" stroke-width="1.5"/>
+    <path d="M524 53q32 -36 64 0t64 0q12 -13.5 24 -16.875" stroke="#43eddf" stroke-width="2.5"/>
+    <path d="M524 53q32 36 64 0t64 0q12 13.5 24 16.875" stroke="#83b4f4" stroke-width="2.5"/>
+    <circle cx="588" cy="53" r="4" fill="#fff"/>
+    <circle cx="652" cy="53" r="4" fill="#fff"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#f3f8ff">
+    <text x="30" y="45" font-size="30" font-weight="700">Time to finish 12 requests</text>
+    <text x="30" y="79" font-size="22" fill="#bbd5f5">Median seconds · Shorter is faster</text>
+    <!-- All bars start at zero. Each second occupies 43 horizontal units. -->
+    <path d="M228 106V341 M314 106V341 M400 106V341 M486 106V341 M572 106V341" stroke="#345073" stroke-dasharray="3 5"/>
+    <g font-size="22" text-anchor="middle" fill="#acc7e6">
+      <text x="228" y="373">0</text>
+      <text x="314" y="373">2</text>
+      <text x="400" y="373">4</text>
+      <text x="486" y="373">6</text>
+      <text x="572" y="373">8</text>
+    </g>
+    <g font-size="23" transform="translate(0 126)">
+      <text x="30" y="8">1 computer</text>
+      <rect x="228" y="-11" width="362.06" height="22" rx="4" fill="#83b4f4"/>
+      <text x="670" y="8" text-anchor="end" font-weight="700">8.42 s</text>
+    </g>
+    <g font-size="23" transform="translate(0 174)">
+      <text x="30" y="8">2 computers</text>
+      <rect x="228" y="-11" width="267.03" height="22" rx="4" fill="#83b4f4"/>
+      <text x="670" y="8" text-anchor="end" font-weight="700">6.21 s</text>
+    </g>
+    <g font-size="23" transform="translate(0 222)">
+      <text x="30" y="8">3 computers</text>
+      <rect x="228" y="-11" width="242.52" height="22" rx="4" fill="#83b4f4"/>
+      <text x="670" y="8" text-anchor="end" font-weight="700">5.64 s</text>
+    </g>
+    <g font-size="23" transform="translate(0 270)">
+      <text x="30" y="8">4 · first available</text>
+      <rect x="228" y="-11" width="279.93" height="22" rx="4" fill="#ffc66f"/>
+      <text x="670" y="8" text-anchor="end" font-weight="700">6.51 s</text>
+    </g>
+    <g font-size="23" transform="translate(0 318)" font-weight="700" fill="#54f6e6">
+      <text x="30" y="8">4 · tail-aware</text>
+      <rect x="228" y="-11" width="205.97" height="22" rx="4" fill="#43eddf"/>
+      <text x="670" y="8" text-anchor="end" font-weight="700">4.79 s</text>
+    </g>
+  </g>
+</svg>
