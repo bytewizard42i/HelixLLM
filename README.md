@@ -1,109 +1,152 @@
-# HelixLLM — Ember V_1
+# HelixLLM · Ember V_1
 
-> **Instead of paying hyperscalers for everyday AI, we pay each other.**
-> **HelixLLM** is a peer-to-peer, user-funded, authorized, and verifiable decentralized inference network built for **small-to-medium models (4B–32B)** — where every participant can contribute compute, earn micropayments, and audit every receipt on **Cardano** and **Midnight**.
+> **What if your computer helped answer my question, and I paid you for the work?**
 
-**Stage:** `TestWired` *(Preview / Preprod test networks only — no Mainnet deployment)*
-**One-command proof:** `python3 -B scripts/full_testwired_showcase.py` -> `"all_checks_passed": true`
+HelixLLM is a peer-to-peer network prototype for running language models on computers people already own. In the proposed service, you set **one budget per answer**. Contributors share the fee, and both sides get a receipt they can check.
 
-[Scientific report](docs/SCIENTIFIC_REPORT.md) · [Architecture decisions](docs/ARCHITECTURE_DECISIONS.md) · [TestWired plan](docs/TESTWIRED_PLAN.md) · [Node architecture](docs/NODE_ARCHITECTURE.md) · [Meet Ember V_1](docs/EMBER_V_1.md)
+**Ember V_1** is our first assistant prototype. In a Qwen3 test, four computers cut the median time for 12 requests from **8.42 to 4.79 seconds**. In a separate test, **Midnight and Cardano recorded the same receipt fingerprint**.
 
----
+**TestWired** · Synthetic requests · Test networks only · No Mainnet deployment or real payments
 
-## Why Anyone Cares
+[How it works](#how-it-works) · [Performance](#the-fourth-computer) · [Evidence](#follow-the-receipt) · [Run the checks](#run-the-checks) · [Reading guide](#reading-guide)
 
-> **Centralized AI sells *speed*. HelixLLM sells *proof, permission, and ownership* — for the millions of AI decisions where "trust us" isn't good enough.**
+<p align="center">
+  <a href="docs/assets/ember-v1-reveal.png">
+    <img src="docs/assets/ember-v1-reveal.png" width="400" alt="HelixLLM, Ember V_1 language model prototype. Two points of light on Earth form a blue helix among the stars. The world working together to support language models. Everything could change.">
+  </a>
+</p>
 
-1. **The lawsuit / insurance claim (verifiable):** Six months later, when a regulator asks *"Which exact model answered, was it allowed to run, and were the logs altered?"* — a pinned model manifest, Ed25519 signed receipt, and Cardano timestamp answer with math instead of *"trust us."*
-2. **The runaway AI agent (policy-bound):** API keys let rogue agents loop and drain cards. With Midnight, every call requires a **single-use, expiring grant bound to one job, one model, one scope, and one budget** — once spent or revoked, even a compromised agent cannot replay it.
-3. **The vendor-lock-in / margin trap (user-owned):** Instead of renting intelligence forever while hardware sits idle, a co-op, university, lab, or Build Club network runs its own pool, splits fees fairly with automatic accounting, and keeps the value inside the network.
+## How it works
 
----
+Imagine a university lab with a queue of questions and several idle computers. The lab wants to put them to work, limit what its Ai assistant can spend, and explain a disputed charge six months later.
 
-## Why Small-to-Medium Models Win Decentralized
+| Step | What the lab can check |
+| --- | --- |
+| **1. Authorize** | A [single-use grant](contracts/job-auth.compact) on Midnight ties permission to an operator, job, model, scope and expiry. The [accounting rules](architecture/accounting.py) track the spending limit separately. |
+| **2. Run** | A worker takes a whole question. The [model manifest](manifests/qwen3-4b-ember-v1.json) identifies the exact model files, software and settings used for comparison. |
+| **3. Record** | Each worker [signs a receipt](architecture/receipts.py) for its part of the job. The reviewer can check the signature and detect later changes. |
+| **4. Settle** | Compute, coordination and auditing share one fee. Unused funds go back to the requester. A duplicate receipt cannot create another charge in the [accounting tests](architecture/test_accounting.py). |
 
-We do **not** try to beat an H100 datacenter on a single giant 400B-parameter prompt over home internet. Physics decides that race before a single line of code runs:
+These are separate experiments. **Private prompts stay on trusted local machines.** The distributed experiments use public or synthetic inputs.
 
-| Factor | H100 Datacenter | Home PCs on the Internet | Gap |
-| --- | --- | --- | --- |
-| **Interconnect bandwidth** | NVLink: **900 GB/s** | Home upload: **~50–100 MB/s** | **~10,000x slower** |
-| **Latency per hop** | **~0.002 ms** (microseconds) | **~20–60 ms** (milliseconds) | **~10,000x slower** |
-| **Memory per box** | **80–192 GB HBM** (~3.3 TB/s) | **8–24 GB VRAM** (~50 GB/s RAM) | **~10–60x slower** |
-| **Reliability** | Identical hardware, 99.99% uptime | Heterogeneous CPUs/GPUs, sleeps, reboots | Always noisy |
+## The fourth computer
 
-**Our lane — the "BitTorrent / Airbnb of everyday AI":**
-- **10,000 nodes running full small-to-medium models (4B–32B)** serving **10,000 users at once** — zero giant hidden vectors crossing the internet per token, near-linear scaling, lower cost, censorship-resistant, and **user-owned economics**.
-- **Specialist routing / Agentic MoE (ADR-013):** Instead of hopping layers *per token*, a router dispatches a whole question **once** to 1–2 complete small specialist LLMs (coding, legal, math, domain fine-tunes) — **1–2 hops per question**, clean receipts per specialist, and one user fee split across contributors.
-- **Layer partitioning** stays available for oversized models that exceed one machine's RAM, with its latency cost measured honestly.
-- **Private prompts stay local** until confidential hardware (TEEs) is ready.
+Adding a fourth computer **slowed the batch down**. Three computers finished 12 requests in a median of **5.64 seconds**. With all four taking the next available job, the median rose to **6.51 seconds**. A slower computer could pick up one of the last jobs and leave the others waiting.
 
----
+We [reserved the last few jobs for faster workers](experiments/qwen/run_four_host_tail_aware.py) so slower machines could still help early. This *tail-aware* scheduling brought the median down to **4.79 seconds** and raised output by **36%** over the first four-computer run.
 
-## Live Verified Results (All Real, Zero Simulations)
+| Computers and scheduling | Median batch | Tokens per second | Speedup¹ |
+| --- | ---: | ---: | ---: |
+| [One · Penelope](experiments/evidence/four-host-tail-aware.json) | 8.42 s | 5.70 | 1.00x |
+| [Two · add Chuck](experiments/evidence/penelope-chuck-burst.json) | 6.21 s | 7.71 | 1.33x |
+| [Three · add Terry](experiments/evidence/three-host-burst.json) | 5.64 s | 8.52 | 1.50x |
+| [Four · add Sparkle](experiments/evidence/four-host-burst.json) | 6.51 s | 7.37 | 1.31x |
+| **[Four · tail-aware scheduling](experiments/evidence/four-host-tail-aware.json)** | **4.79 s** | **10.04** | **1.76x** |
 
-### 1 -> 2 -> 3 -> 4 Physical Host Scaling (`qwen3:4b`, `local_simulation: false`)
+¹ Each speedup compares total output per second with Penelope alone **in the same experiment**. The first row shows the baseline for the last row. A token is a piece of generated text.
 
-| Cluster | Exact Tokens | Median 12-Req Batch | Throughput | Speedup vs. Penelope | Work Split |
-| --- | ---: | ---: | ---: | ---: | --- |
-| **1 host** — Penelope alone | 48 / 48 | 8.50 s | 5.65 tok/s | 1.00x | P: 48 |
-| **2 hosts** — Penelope + Chuck | 48 / 48 | 6.21 s | 7.71 tok/s | **1.33x** *(98.5% eff.)* | P: 36 · C: 12 |
-| **3 hosts** — **Penelope + Chuck + Terry** | **48 / 48** | **5.64 s** | **8.52 tok/s** | **1.50x** | **P: 24 · C: 12 · T: 12** |
-| **4 hosts** — **+ Sparkle (naive queue)** | 48 / 48 | 6.51 s | 7.37 tok/s | 1.31x *(straggler lesson)* | P: 22 · T: 10 · C: 8 · S: 8 |
-| **4 hosts** — **+ Sparkle (tail-aware)** | **48 / 48** | **4.79 s** | **10.04 tok/s** | **`1.76x` (+36% vs. naive!)** | **P: 26 · T: 12 · C: 6 · S: 4** |
+**48 of 48 answers matched the reference in each configuration.** Each used four batches of 12 requests, repeating three short prompts with four output tokens each. This measures how fast the group clears a queue. It tells us little about long conversations or the quality of an answer.
 
-- **Earlier local burst (Penelope):** 4 complete replicas hit **14.23 tok/s** (**2.52x** vs. single worker, **192/192** exact matches).
-- **Earlier 2-host layer split (Penelope + Terry):** 12 stages matched **byte-for-byte** (Terry peak **175.2 MiB**) at **~19.4% slower** serial decode — empirical proof of why **replication beats splitting** for throughput.
-- **Heterogeneous hardware honesty:** Sparkle (`i7-2600`, `libggml-cpu-sandybridge.so`, no AVX2) matched **48/48 output tokens** while honestly differing on float score digests vs. Haswell AVX2 (`score_digests_equal=False`).
-- **Straggler lesson:** On a tiny 12-job queue, a slower late worker holds batch completion open (`6.51 s` vs. `5.64 s`), motivating **tail-aware scheduling** in `architecture/policy.py`.
+<details>
+<summary>Inspect the work split and single-computer baselines</summary>
 
-### Live On-Chain `TestWired` Evidence (`REALDEAL_TEST`)
+| Run | Penelope | Chuck | Terry | Sparkle | Penelope alone |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Two computers | 36 | 12 | | | 5.78 tokens/s |
+| Three computers | 24 | 12 | 12 | | 5.69 tokens/s |
+| Four, first available | 22 | 8 | 10 | 8 | 5.65 tokens/s |
+| Four, tail-aware | 26 | 6 | 12 | 4 | 5.70 tokens/s |
 
-| Milestone | Network | Proof |
-| --- | --- | --- |
-| **M1 — Report anchor** | Cardano Preprod | TX `5b87172c0533ea2ec6890a5b9be5262015931564338944bcfa943a32a6c36d4b` · block **`5,553,865`** · label `16777` · read-back **`MATCHED`** · 1-byte flip **`MISMATCH`** |
-| **M2 — Bounded grant contract** | Midnight Preprod | Contract **`4ca571a59896f6678ab2d85b6dd3c9f26ee669181f88b15a1e23b163b0e27ea6`** · Compact `0.37.0` / Midnight.js `6.0.0` · `6/6` ledger checks `true` · **`7/7` negative checks rejected** |
-| **Paired dual-Preprod anchor** | **Cardano + Midnight Preprod** | Shared commitment `8f927d1c...5739` · Cardano block **`5,554,112`** (`e16959c1...b538`) + Midnight block **`3,926,627`** (`00cc89a0...06c5`) -> **`policy.paired_status() = MATCHED`** |
-| **5-way batched settlement** | Cardano Preprod | TX `f1bdf2dbaceb1e19b032432d6ef57539882a4570097eca97cc232c23bef0465b` · block **`5,554,391`** · **6 outputs** (`43.20 tADA` paid from Sparkle's audit sheet, fee `183,741` lovelace) |
-| **Independent observer & auditor** | **Sparkle (`Desktop-Dad-1`)** | Independently verified Koios Preprod anchors, caught 1-byte tampering, and reconciled **`4,800` units** (`4,320` charged + `480` refunded) |
+- The two-computer run reached 98.4% of the combined individual rates, calculated as `7.7083 / (5.7840 + 2.0503)`. The original four-computer test measured Penelope alone at 8.50 seconds per batch.
+- Sparkle's older Intel i7-2600 produced the same output tokens. Its internal numerical scores differed from the other machines. See the `score_digests_equal` field in the [recorded jobs](experiments/evidence/four-host-tail-aware.json).
+- During the last four jobs, the scheduler stops assigning work to a computer whose estimated time per job exceeds 1.45 times the fastest estimate.
 
----
+</details>
 
-## Verify Everything Locally
+### Why give a worker the whole question?
+
+A full copy of a model can answer a question without sending intermediate calculations across the network for every token. HelixLLM targets models with **4 to 32 billion parameters**. The measurements here use **`qwen3:4b`**, at the small end of that range.
+
+- **For a queue of questions**, [four copies on Penelope](experiments/evidence/penelope-burst.json) reached **14.23 tokens per second**, 2.52x the single-worker rate. All 192 answers across four layouts matched. This was the fastest local result.
+- **When memory is tight**, [splitting one model into 12 stages on two computers](experiments/qwen/two-host-report.json) let Terry's worker peak at 175.2 mebibytes. All 12 tokens and their complete score vectors matched. Generating one token after another was 19.4% slower than on one worker.
+
+The [architecture decisions](docs/ARCHITECTURE_DECISIONS.md) explain the trade-off. A future router could send a whole question to one or two specialists, such as a coding model and a math model, and divide one fee between them.
+
+## Follow the receipt
+
+**Did the grant work a second time?** No. [Midnight Preprod](contracts/m2-preprod-evidence.json) recorded one accepted job. All six ledger checks passed. The contract also rejected [seven invalid attempts](contracts/m2-preprod-negative-checks.json), including a replay and a fresh challenge with the same grant. Those checks ran against live Preprod state before broadcast.
+
+**How did we detect a changed report?** The [Cardano Preprod report check](anchors/m1-preprod-evidence.json) matched the original file and detected a one-byte change. In a separate test, [both networks recorded the same receipt fingerprint](anchors/paired-preprod-evidence.json). The comparison returned `MATCHED`.
+
+**How was the test fee divided?** In [Sparkle's offline audit](experiments/evidence/sparkle-telemetry-audit.json), 48 accepted jobs had a budget of 100 units each. Of **4,800 units** budgeted, **4,320** went to contributors and **480** went back to the requester. A [Cardano Preprod transaction](anchors/batched-settlement-evidence.json) then split 43.20 test ada among five roles, including the coordinator and auditor. The sixth output was change.
+
+> **The limit of a receipt.** A signature identifies the signing key. A ledger entry timestamps a fingerprint. The machine count, timing and accuracy of the computation still need independent checks.
+
+<details>
+<summary>Inspect the transaction and contract identifiers</summary>
+
+- **Cardano report (M1)** · Block `5,553,865`, metadata label `16777`. The [observer check](scripts/observer_check.py) uses Koios, the same provider used for submission. A second data provider would give a stronger independent check.
+  - `5b87172c0533ea2ec6890a5b9be5262015931564338944bcfa943a32a6c36d4b`
+- **Midnight grant (M2)** · Compact compiler `0.37.0`, language `0.29.0`, runtime `0.22.0`, Midnight.js `6.0.0`.
+  - `4ca571a59896f6678ab2d85b6dd3c9f26ee669181f88b15a1e23b163b0e27ea6`
+- **Paired receipt** · Cardano block `5,554,112` and Midnight block `3,926,627`. [The comparison](architecture/policy.py) checks the shared fingerprint.
+  - `8f927d1c09dd37b25686645c1deaf9fb0bff116716e061c20009d7800f765739`
+- **Cardano settlement** · Block `5,554,391`, transaction fee of 183,741 lovelace.
+  - `f1bdf2dbaceb1e19b032432d6ef57539882a4570097eca97cc232c23bef0465b`
+
+</details>
+
+## Run the checks
+
+From the repository root on Linux, use Python 3.11 or newer. Start offline with the saved two-computer experiment. No wallet, model download or network connection is needed.
 
 ```bash
-python3 -B scripts/full_testwired_showcase.py          # Full TestWired scorecard (zero venv needed)
 python3 -B experiments/qwen/verify.py
-python3 -B experiments/qwen/burst.py --verify experiments/evidence/penelope-burst.json
-python3 -B -m unittest discover -s experiments/qwen -v # 19/19
-python3 -B -m unittest discover -s architecture -v     # 18/18
-python3 -B -m unittest discover -s anchors -v          # 7/7
-(cd contracts && npm test)                             # 6/6 (Compact 0.29 / runtime 0.22.0)
 ```
 
----
+Look for `Verified internal consistency`. This checks the saved report without running the model again.
 
-## Documentation
+For the [TestWired scorecard](scripts/full_testwired_showcase.py), use a Python environment with `cryptography` installed and internet access to Koios.
 
-| Topic | Guide |
+```bash
+python3 -B scripts/full_testwired_showcase.py
+```
+
+Look for `"paired_status": "MATCHED"` and `"all_checks_passed": true`. The script reads Cardano Preprod live, uses saved Midnight and three-computer results, and tests signatures, accounting and recovery locally. It sends no transactions.
+
+<details>
+<summary>Verify the other saved runs and run the test suites</summary>
+
+```bash
+python3 -B experiments/qwen/burst.py --verify experiments/evidence/penelope-burst.json
+python3 -B experiments/qwen/two_host_burst.py verify experiments/evidence/penelope-chuck-burst.json
+python3 -B -m unittest discover -s experiments/qwen -v
+python3 -B -m unittest discover -s architecture -v
+python3 -B -m unittest discover -s anchors -v
+```
+
+The architecture tests also use `cryptography`. For the contract simulator, first follow the [local contract setup](contracts/README.md) to install dependencies and compile the contract.
+
+```bash
+(cd contracts && npm test)
+```
+
+</details>
+
+## Open questions
+
+- **Scale.** Would longer requests still finish faster on machines run by independent operators over the public internet? One operator ran these trials. In a [three-machine vote](experiments/evidence/live-quorum-proof.json), two votes approved work and one vote failed. The [twelve-node plan](docs/TWELVE_NODE_COMPUTE.md) extends the failure tests.
+- **Cost.** Would the fee cover electricity, bandwidth, failed runs and verification while leaving contributors a reason to participate? [The funding model](docs/COMPUTE_FIRST.md) sets out the accounting rule. Real operating margins remain open.
+- **Privacy.** Could a worker learn sensitive details from intermediate calculations? Until that risk is addressed, keep private work local. [Future concepts](docs/BREAKTHROUGH_IDEAS.md) include local filtering, specialist models and compensation for domain expertise.
+
+## Reading guide
+
+| Start here | Go deeper |
 | --- | --- |
-| Full scientific report, hypotheses, stats & threats to validity | [Scientific report](docs/SCIENTIFIC_REPORT.md) |
-| Five future breakthrough concepts (`CONCEPT / FUTURE`: LoRAs, paid data, local PII sanitizer) | [Breakthrough ideas](docs/BREAKTHROUGH_IDEAS.md) |
-| Architecture decisions (ADR-001..013), support matrix & resolved D-1..D-4 | [Architecture decisions](docs/ARCHITECTURE_DECISIONS.md) |
-| Parallel Track A/B plan & TestWired definition of done | [TestWired plan](docs/TESTWIRED_PLAN.md) |
-| Self-hosted Midnight Preprod indexer feasibility study (parked for POC) | [Indexer feasibility](docs/INDEXER_FEASIBILITY.md) |
-| Node roles, auto-balancing, failover & event log | [Initial node architecture](docs/NODE_ARCHITECTURE.md) |
-| Compute-first burst baseline & funding rule | [Compute-first demonstration](docs/COMPUTE_FIRST.md) |
-| Model roles, harness options & permission boundaries | [Ember V_1](docs/EMBER_V_1.md) |
-| Twelve-node plan & acceptance tests | [Distributed compute plan](docs/TWELVE_NODE_COMPUTE.md) |
-| Exact measurements & laboratory reproduction | [Laboratory instructions](experiments/qwen/README.md) |
-| Ten local models & Ollama benchmark | [Compute guide](docs/COMPUTE.md) |
-| Terry's storage, proof priority & guest lifecycle | [Hosting plan](docs/TERRY_COMPUTE_PLAN.md) |
-| Storage, throughput, memory & Cardano Archive analysis | [Compute and asset gaps](docs/COMPUTE_AND_ASSET_GAPS.md) |
-| Real-world asset protocol screening | [199 project records](docs/RWA_PROTOCOL_SCREEN.md) |
-| Data access, authority & memory evidence | [Gateway](docs/PUBLIC_GATEWAY_CONTRACT.md) · [Authority](docs/AGENT_AUTHORITY_INTEGRATION.md) · [Agent memory](docs/REALDEAL_AGENT_MEMORY_EVIDENCE.md) · [Vectors](docs/REALDEAL_VECTOR_EVIDENCE.md) |
+| [Meet Ember V_1](docs/EMBER_V_1.md) | [Model comparison](docs/COMPUTE.md) · [Hosting plan](docs/TERRY_COMPUTE_PLAN.md) |
+| [Scientific report](docs/SCIENTIFIC_REPORT.md) | [Laboratory instructions](experiments/qwen/README.md) · [Earlier hardware comparison](https://github.com/bytewizard42i/HelixLLM/blob/2e2f179d86da5d44553c9a6d855fad01be8e35f0/README.md#why-small-to-medium-models-win-decentralized) |
+| [Architecture decisions](docs/ARCHITECTURE_DECISIONS.md) | [Node roles and recovery](docs/NODE_ARCHITECTURE.md) · [TestWired plan](docs/TESTWIRED_PLAN.md) · [Indexer feasibility](docs/INDEXER_FEASIBILITY.md) |
+| [Data access](docs/PUBLIC_GATEWAY_CONTRACT.md) | [Agent authority](docs/AGENT_AUTHORITY_INTEGRATION.md) · [Memory](docs/REALDEAL_AGENT_MEMORY_EVIDENCE.md) · [Vectors](docs/REALDEAL_VECTOR_EVIDENCE.md) |
+| [Compute and asset gaps](docs/COMPUTE_AND_ASSET_GAPS.md) | [199 real-world asset projects](docs/RWA_PROTOCOL_SCREEN.md) |
 
----
-
-## Scope & Hygiene
-
-No model weights, personal conversations, service credentials, or signing keys belong in Git. All blockchain results above are on **free test networks (`TestWired`)** with synthetic workloads. Review each model's upstream license before redistribution or paid service.
+Keep model weights, personal conversations, credentials and signing keys out of Git. Review each model's license before redistribution or paid use.
