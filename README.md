@@ -50,7 +50,7 @@ A datacenter doesn't dedicate a whole rack to one user — **model weights are s
 | Shard | Host | Layers | Physical size on disk | Share of full model | Peak worker RAM |
 | --- | --- | --- | ---: | ---: | ---: |
 | `shard-0.bin` | Penelope | `[0, 12)` + input embd | **`995.47 MiB`** | `41.8%` | `698.5 MiB` |
-| `shard-1.bin` | Penelope *(ready for Chuck)* | **`[12, 24)` ONLY** | **`676.36 MiB`** | **`28.4%`** | `682.4 MiB` |
+| `shard-1.bin` | **Chuck** | **`[12, 24)` ONLY** | **`676.36 MiB`** | **`28.4%`** | **`682.5 MiB`** |
 | `shard-2.bin` | **Terry** | `[24, 36)` + norm + embd | **`1,008.37 MiB`** | `42.3%` | `1,015.2 MiB` |
 
 - **France:** `tokens_equal=True`, `score_digests_equal=True`, `first=0.61 s`, `decode=6.00 tok/s`
@@ -59,7 +59,7 @@ A datacenter doesn't dedicate a whole rack to one user — **model weights are s
 - **Terry Proof or Bluff (`9.0.0`):** verified `status: "ok"` before and after (capped `MemoryMax=4G`, `Nice=15`).
 - **Phase 2 (Async Micro-Batch Pipeline, verified live!):** Overlapping 3 users inside ONE loaded shard (`pipe_worker.cpp`, shared weights + separate KV-cache slots) jumped **true sharded Organ throughput** from **`2.63 -> 5.83 tok/s` (`2.22×`)** on LAN and **`2.50 -> 5.75 tok/s` (`2.30×`)** with `+30 ms`/hop simulated WAN delay — **48/48 exact tokens & full score digests**, WAN delay cost only **`1.4%`** throughput! ([`phase2-microbatch-pipeline.json`](experiments/evidence/phase2-microbatch-pipeline.json)).
 - **Phase 3 (Passive Node Profiler & Auto-Organ Builder, verified live!):** Pure-stdlib [`helix_profile.py`](experiments/organ/helix_profile.py) + [`organ_builder.py`](experiments/organ/organ_builder.py) ran live across `Penelope + Terry + Sparkle`, auto-clustered one low-RTT Organ (`3.24–7.31 ms` pairwise RTT), automatically detected & protected BOTH proof servers (port `6300`), placed `shard-2.bin` on Terry with `251 MiB` margin, and assigned Sandy Bridge Sparkle as a dedicated observer ([`phase3-organ-topology.json`](experiments/evidence/phase3-organ-topology.json)). Ready for **Mauricio** with zero installs!
-- Chuck (`192.168.1.101`) was asleep during this run; re-running [`split_and_run_organ.py`](experiments/organ/split_and_run_organ.py) moves `shard-1.bin` onto Chuck for the full 3-physical-host Organ.
+- **Full 3-physical-host True Sharded Organ verified (`2026-12-23`):** **`Penelope (shard-0) + Chuck (shard-1) + Terry (shard-2)`** — **`any_worker_holds_full_model: false`**, **12/12 exact tokens & 12/12 full score digests**, `2.84–4.42 tok/s` decode, Terry PoB `9.0.0` `status: "ok"` ([`phase1-three-host-true-sharded-organ.json`](experiments/evidence/phase1-three-host-true-sharded-organ.json)).
 
 ---
 

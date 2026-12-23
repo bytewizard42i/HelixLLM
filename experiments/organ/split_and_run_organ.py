@@ -34,7 +34,7 @@ SHARDS_DIR = ORGAN_DIR / "shards"
 TERRY_KEY = Path.home() / ".ssh/terry_ed25519"
 TERRY_TARGET = "j5i@192.168.1.71"
 TERRY_BASE = "/home/j5i/.cache/helixctw-compute/organ-phase1"
-CHUCK_BASE = "$HOME/.cache/helixctw-compute/organ-phase1"
+CHUCK_BASE = "/home/js/.cache/helixctw-compute/organ-phase1"
 
 STAGES = [
     ("penelope", 0, 12, "shard-0.bin"),
