@@ -1,0 +1,29 @@
+{
+  "any_worker_holds_full_model": false,
+  "baseline_france": {
+    "elapsed_s": 4.514,
+    "score_digests_equal": true,
+    "tokens_equal": true
+  },
+  "chaos_injection": {
+    "error": "BrokenPipeError: [Errno 32] Broken pipe",
+    "signal": "SIGKILL at step 2 of Germany",
+    "silent_fallback": false,
+    "target": "chuck (shard-1.bin, layers [12,24))",
+    "visible_failure": true
+  },
+  "model": "qwen3:4b",
+  "phase": "Phase 4 \u2014 Operation Oh Shit (Live Chaos & Recovery)",
+  "physical_hosts": [
+    "penelope",
+    "chuck",
+    "terry"
+  ],
+  "recovery": {
+    "action": "restarted only Chuck shard-1.bin (attempt 2, same job)",
+    "germany_exact": true,
+    "italy_exact": true
+  },
+  "terry_proof_after": "{\"status\":\"ok\",\"jobsProcessing\":0,\"jobsPending\":0,\"jobCapacity\":1,\"timestamp\":\"2026-12-23 17:29:10.663655669 +00:00:00\"}",
+  "terry_proof_before": "{\"status\":\"ok\",\"jobsProcessing\":0,\"jobsPending\":0,\"jobCapacity\":1,\"timestamp\":\"2026-12-23 17:28:50.237821435 +00:00:00\"}"
+}

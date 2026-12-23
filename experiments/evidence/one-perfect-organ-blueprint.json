@@ -1,0 +1,66 @@
+{
+  "any_worker_holds_full_model": false,
+  "ethos": "Free-range LLMs: decentralization is freedom \u2014 one perfect check, copied a million times.",
+  "full_model_sha256": "3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f",
+  "libraries": {
+    "libggml-base.so.1": "9afe8f6478eb97ab612de182762c4b30754be05c8d413a56b5eeca39d1427732",
+    "libggml-cpu-haswell.so": "0d380ce6ab6290efe47bd8dcf292f66312d2d531a4d14f29236ee33ef56f9ecf"
+  },
+  "model": "qwen3:4b",
+  "name": "One Perfect Organ \u2014 qwen3:4b (3-Stage True Sharded)",
+  "os_reserve_mib": 4096,
+  "proof_server_reserve_mib": 14336,
+  "quorum_policy": {
+    "rule": "2-of-3",
+    "supernodes": [
+      "penelope",
+      "chuck",
+      "sparkle"
+    ]
+  },
+  "schema": "helixllm:organ-blueprint:v1",
+  "shards": [
+    {
+      "bytes": 1043824128,
+      "file": "shard-0.bin",
+      "layers": [
+        0,
+        12
+      ],
+      "mib": 995.47,
+      "percent_of_full_model": 41.8,
+      "sha256": "6298ca778def8ca8086ee47364545b5f009c0b440e9e1b4ef349985d69558ced",
+      "tensors": 133
+    },
+    {
+      "bytes": 709214208,
+      "file": "shard-1.bin",
+      "layers": [
+        12,
+        24
+      ],
+      "mib": 676.36,
+      "percent_of_full_model": 28.4,
+      "sha256": "3cb4fd984c704b0fbc96a8cb654856e97b0b697129acf3c0657cef76026021b9",
+      "tensors": 132
+    },
+    {
+      "bytes": 1057351168,
+      "file": "shard-2.bin",
+      "layers": [
+        24,
+        36
+      ],
+      "mib": 1008.37,
+      "percent_of_full_model": 42.3,
+      "sha256": "0d37bca48f4e47322d47ed6fde2f0b41033a44bcb3ef2159c7e24765b8c0800b",
+      "tensors": 134
+    }
+  ],
+  "verified_evidence": {
+    "phase1_three_host_exact": "experiments/evidence/phase1-three-host-true-sharded-organ.json",
+    "phase2_microbatch_pipeline": "experiments/evidence/phase2-microbatch-pipeline.json",
+    "phase3_node_profiles_and_topology": "experiments/evidence/phase3-organ-topology.json",
+    "phase4_chaos_and_recovery": "experiments/evidence/phase4-oh-shit-chaos.json"
+  }
+}
