@@ -13,8 +13,9 @@
 <p align="center">
   <a href="docs/ONE_PERFECT_ORGAN.md">One Perfect Organ</a> ·
   <a href="docs/BRAVE_NEW_WORLD_II.md">Thesis (Brave New World II)</a> ·
-  <a href="#the-fourth-computer">Earlier baseline</a> ·
-  <a href="#follow-the-receipt">Post-MVP proofs</a> ·
+  <a href="#phase-1-true-disk-sharded-organ">Phase 1 proof</a> ·
+  <a href="#earlier-baseline-replicated-full-models">Replicated baseline</a> ·
+  <a href="#post-mvp-prototypes-built--parked">Post-MVP proofs</a> ·
   <a href="#run-the-checks">Run the checks</a> ·
   <a href="#reading-guide">Reading guide</a>
 </p>
@@ -25,24 +26,42 @@
 >
 > **Current focus (`2026-12-22`):** **No payments. No privacy yet.** First build **one perfect Organ** — a reproducible, self-profiling, truly disk-sharded multi-computer LLM module where **no single worker holds the whole model on disk** — then hide latency with micro-batching, form regional low-RTT Organs, add an external node (**Mauricio**), and finally re-attach our already-prototyped Midnight privacy and DIDz/Cardano micropayments. Read [**`docs/ONE_PERFECT_ORGAN.md`**](docs/ONE_PERFECT_ORGAN.md).
 
-**What's already proven below:** On our 4 live machines (`Penelope`, `Chuck`, `Terry`, `Sparkle`), replicated full models hit **4.79 s median for 12 requests (`1.76×`)**, and our Post-MVP Midnight + Cardano `TestWired` prototypes already recorded a shared `MATCHED` receipt fingerprint and a 5-way batched test payout.
+> **TestWired** · Ember V_1 uses synthetic public workloads and free test networks. No Mainnet deployment or real customer payments.
 
-> **TestWired** · Ember V_1 is our first assistant prototype. Everything uses synthetic requests and test funds. No Mainnet deployment or real customer payments.
+---
 
-## How it works
+## How an Organ works
 
-Imagine a university lab with 12 questions waiting and four computers free. Can it put all four to work, cap what its Ai assistant spends, and explain a disputed charge six months later?
+A datacenter doesn't dedicate a whole rack to one user — **model weights are shared across everyone**, and only each user's short-term attention memory (KV cache) is unique. An **Organ** reproduces that pooled memory across nearby, ordinary computers:
 
-1. **Grant permission.** A [single-use Midnight grant](contracts/job-auth.compact) specifies who can run which job, with which model, for what purpose and until when. [Accounting](architecture/accounting.py) enforces the spending limit separately.
-2. **Assign a question.** A worker runs the whole model. The [model manifest](manifests/qwen3-4b-ember-v1.json) identifies the files, software and settings used in the test.
-3. **Sign the result.** Each worker [signs a receipt](architecture/receipts.py) for its contribution. A reviewer can check the signature and spot later changes.
-4. **Divide the fee.** Workers, the coordinator and the auditor share one charge. The [accounting tests](architecture/test_accounting.py) confirm duplicate receipts earn nothing extra and unused units go back to the requester.
+1. **Shard the model.** Split a model's layers into **separate physical shard files** (`shard-0.bin`, `shard-1.bin`, `shard-2.bin`). No single worker opens or maps the full model.
+2. **Pass hidden vectors stage-to-stage.** Each node runs [`shard_worker.cpp`](experiments/organ/shard_worker.cpp) on only its own shard and forwards the intermediate vector to the next stage.
+3. **Verify exactness.** Every output token and full 151,936-element score vector is checked byte-for-byte against the single-process reference.
+4. **Copy the blueprint.** Once one Organ is rock solid (and profiled over 7–30 days for real headroom & latency), stamp that exact format across many machines worldwide.
 
-**Private prompts stay on trusted local machines.** The distributed experiments use public or synthetic inputs.
+---
 
-## The fourth computer
+## Phase 1: True Disk-Sharded Organ
 
-**Adding a fourth computer slowed us down.** Three computers finished 12 requests in a median of 5.64 seconds. When the fourth joined, a slower machine could pick up the last job and leave the others waiting. The median rose to 6.51 seconds.
+**Status: Verified live (`2026-12-22`)** — **`any_worker_holds_full_model: false`**, **12/12 exact tokens & 12/12 exact full score-vector digests** ([`experiments/evidence/phase1-true-sharded-organ.json`](experiments/evidence/phase1-true-sharded-organ.json)).
+
+| Shard | Host | Layers | Physical size on disk | Share of full model | Peak worker RAM |
+| --- | --- | --- | ---: | ---: | ---: |
+| `shard-0.bin` | Penelope | `[0, 12)` + input embd | **`995.47 MiB`** | `41.8%` | `698.5 MiB` |
+| `shard-1.bin` | Penelope *(ready for Chuck)* | **`[12, 24)` ONLY** | **`676.36 MiB`** | **`28.4%`** | `682.4 MiB` |
+| `shard-2.bin` | **Terry** | `[24, 36)` + norm + embd | **`1,008.37 MiB`** | `42.3%` | `1,015.2 MiB` |
+
+- **France:** `tokens_equal=True`, `score_digests_equal=True`, `first=0.61 s`, `decode=6.00 tok/s`
+- **Germany:** `tokens_equal=True`, `score_digests_equal=True`, `first=0.62 s`, `decode=5.95 tok/s`
+- **Italy:** `tokens_equal=True`, `score_digests_equal=True`, `first=0.62 s`, `decode=6.23 tok/s`
+- **Terry Proof or Bluff (`9.0.0`):** verified `status: "ok"` before and after (capped `MemoryMax=4G`, `Nice=15`).
+- Chuck (`192.168.1.101`) was asleep during this run; re-running [`split_and_run_organ.py`](experiments/organ/split_and_run_organ.py) moves `shard-1.bin` onto Chuck for the full 3-physical-host Organ.
+
+---
+
+## Earlier baseline: Replicated full models
+
+Before pivoting to **One Perfect Organ** (Strategy A: true sharding), we benchmarked **Strategy B** (full weights on every machine, splitting concurrent requests across 1 -> 2 -> 3 -> 4 physical hosts). On a 12-request queue, adding a slower fourth machine (`Sparkle`) initially slowed the batch from `5.64 s` to `6.51 s` (straggler effect); **tail-aware scheduling** cut it to **`4.79 s` (`10.04 tok/s`, `1.76×`)**.
 
 <p align="center">
   <a href="docs/assets/ember-v1-batch-time.svg">
@@ -50,12 +69,8 @@ Imagine a university lab with 12 questions waiting and four computers free. Can 
   </a>
 </p>
 
-We [reserved the last few jobs for faster workers](experiments/qwen/run_four_host_tail_aware.py). Slower machines still helped early. This approach, called *tail-aware scheduling*, cut the median to **4.79 seconds** and produced **36% more tokens per second** than the first four-computer run.
-
-In each configuration, **48 out of 48 answers** matched the reference. We repeated three short prompts in four batches of 12. Each answer contained four tokens, or pieces of text. This measures how fast Qwen3 clears a queue. Answer quality and long conversations need separate tests.
-
 <details>
-<summary><strong>Compare the five runs</strong> · timings, output rates and source data</summary>
+<summary><strong>Compare the five replicated runs</strong> · timings, output rates and source data</summary>
 
 | Computers and scheduling | Median batch | Tokens per second | Speedup¹ |
 | --- | ---: | ---: | ---: |
@@ -65,53 +80,20 @@ In each configuration, **48 out of 48 answers** matched the reference. We repeat
 | [Four · add Sparkle](experiments/evidence/four-host-burst.json) | 6.51 s | 7.37 | 1.31x |
 | **[Four · tail-aware scheduling](experiments/evidence/four-host-tail-aware.json)** | **4.79 s** | **10.04** | **1.76x** |
 
-¹ Each speedup compares total output per second with Penelope alone **in the same experiment**. The first row shows the baseline for the last row.
+¹ Each speedup compares total output per second with Penelope alone in the same experiment. Sparkle's older Intel i7-2600 (Sandy Bridge, no AVX2) matched all 48/48 output tokens with expected floating-point score differences vs. Haswell AVX2 (`score_digests_equal=False`).
 
 </details>
 
-<details>
-<summary><strong>See who did the work</strong> · requests per computer and hardware differences</summary>
+---
 
-| Run | Penelope | Chuck | Terry | Sparkle | Penelope alone |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Two computers | 36 | 12 | | | 5.78 tokens per second |
-| Three computers | 24 | 12 | 12 | | 5.69 tokens per second |
-| Four, first available | 22 | 8 | 10 | 8 | 5.65 tokens per second |
-| Four, tail-aware | 26 | 6 | 12 | 4 | 5.70 tokens per second |
+## Post-MVP prototypes (built & parked)
 
-- The two-computer run reached 98.4% of the combined individual rates, calculated as `7.7083 / (5.7840 + 2.0503)`. The original four-computer test measured Penelope alone at 8.50 seconds per batch.
-- Sparkle's older Intel i7-2600 produced the same output tokens. Its internal numerical scores differed from the other machines. See the `score_digests_equal` field in the [recorded jobs](experiments/evidence/four-host-tail-aware.json).
-- During the last four jobs, the scheduler stops assigning work to a computer whose estimated time per job exceeds 1.45 times the fastest estimate.
+Both **privacy/authorization** and **micropayments/settlement** are **intentionally parked** while we perfect the Organ — their working Preprod prototypes stay preserved here:
 
-</details>
-
-<details>
-<summary><strong>Why give a worker the whole question?</strong> · speed and memory trade-offs</summary>
-
-A full copy of a model can answer a question without sending intermediate calculations across the network for every token. HelixLLM targets models with **4 to 32 billion parameters**. The measurements here use **`qwen3:4b`**, at the small end of that range.
-
-- **For a queue of questions**, [four copies on Penelope](experiments/evidence/penelope-burst.json) reached **14.23 tokens per second**, 2.52x the single-worker rate. All 192 answers across four layouts matched. This was the fastest local result.
-- **When memory is tight**, [splitting one model into 12 stages on two computers](experiments/qwen/two-host-report.json) let Terry's worker peak at 175.2 mebibytes. All 12 tokens and their complete score vectors matched. Generating one token after another was 19.4% slower than on one worker.
-
-The [architecture decisions](docs/ARCHITECTURE_DECISIONS.md) explain the trade-off. A future router could send a whole question to one or two specialists, such as a coding model and a math model, and divide one fee between them.
-
-</details>
-
-## Follow the receipt
-
-### Could someone use the same permission twice?
-
-[Midnight Preprod](contracts/m2-preprod-evidence.json) recorded one accepted job. All six ledger checks passed. The contract rejected [seven invalid attempts](contracts/m2-preprod-negative-checks.json), including a replay and a new challenge using the spent grant. Those checks ran against live test network state before broadcast.
-
-### Would a changed report pass inspection?
-
-Changing one byte was enough for the [Cardano Preprod report check](anchors/m1-preprod-evidence.json) to flag the file. In a separate test, [Midnight and Cardano recorded the same receipt fingerprint](anchors/paired-preprod-evidence.json). The comparison returned `MATCHED`.
-
-> A signature identifies the signing key. A ledger entry timestamps a fingerprint. Machine count, timing and the accuracy of the computation still need independent checks.
-
-### Who shared the fee?
-
-[Sparkle's offline audit](experiments/evidence/sparkle-telemetry-audit.json) tracked 48 jobs at 100 units each. The audit allocated **4,320 units** to contributors. The remaining **480 units** went back to the requester.
+- **Midnight Preprod bounded grant (`job-auth.compact`):** Single-use, expiring grant bound to `(grantId, networkId, opHash, jobCommitment, modelId, scope, challengeNullifier, expiresAt)`. Contract `4ca571a59896f6678ab2d85b6dd3c9f26ee669181f88b15a1e23b163b0e27ea6`, `6/6` ledger checks `true`, [`7/7` negative checks rejected](contracts/m2-preprod-negative-checks.json).
+- **Cardano Preprod anchor & paired `MATCHED` receipt:** Shared commitment `8f927d1c...5739` confirmed on Cardano block `5,554,112` and Midnight block `3,926,627` ([`paired-preprod-evidence.json`](anchors/paired-preprod-evidence.json)). M1 report anchor at block `5,553,865` ([`m1-preprod-evidence.json`](anchors/m1-preprod-evidence.json)); 1-byte flip caught as `MISMATCH`.
+- **Sparkle offline accounting audit & 5-way batched settlement:** Reconciled `4,800` test units (`4,320` contributors + `480` refunded) and executed one batched Cardano Preprod tx paying `43.20 tADA` across 5 role outputs + change at block `5,554,391` ([`batched-settlement-evidence.json`](anchors/batched-settlement-evidence.json)).
+- **Live `2-of-3` quorum (`Penelope + Chuck + Sparkle`):** Proved `3/3 -> 2/3 -> 1/3` ([`live-quorum-proof.json`](experiments/evidence/live-quorum-proof.json)).
 
 <p align="center">
   <a href="docs/assets/ember-v1-test-budget.svg">
@@ -119,78 +101,44 @@ Changing one byte was enough for the [Cardano Preprod report check](anchors/m1-p
   </a>
 </p>
 
-A separate [Cardano Preprod transaction](anchors/batched-settlement-evidence.json) split **43.20 test ada** among the three workers, coordinator and auditor. The sixth output returned change.
+> A signature identifies the signing key. A ledger entry timestamps a fingerprint. Machine count, timing and computation accuracy still require independent checks.
 
-<details>
-<summary><strong>Inspect the records</strong> · transactions, contract and shared fingerprint</summary>
+---
 
-- **Cardano report (M1)** · Block `5,553,865`, metadata label `16777`. The [observer check](scripts/observer_check.py) uses Koios, the same provider used for submission. A second data provider would give a stronger independent check.
-  - `5b87172c0533ea2ec6890a5b9be5262015931564338944bcfa943a32a6c36d4b`
-- **Midnight grant (M2)** · Compact compiler `0.37.0`, language `0.29.0`, runtime `0.22.0`, Midnight.js `6.0.0`.
-  - `4ca571a59896f6678ab2d85b6dd3c9f26ee669181f88b15a1e23b163b0e27ea6`
-- **Paired receipt** · Cardano block `5,554,112` and Midnight block `3,926,627`. [The comparison](architecture/policy.py) checks the shared fingerprint.
-  - `8f927d1c09dd37b25686645c1deaf9fb0bff116716e061c20009d7800f765739`
-- **Cardano settlement** · Block `5,554,391`, transaction fee of 183,741 lovelace.
-  - `f1bdf2dbaceb1e19b032432d6ef57539882a4570097eca97cc232c23bef0465b`
+## Open questions (POC MVP roadmap)
 
-</details>
+1. **Move `shard-1.bin` onto Chuck** — complete the 3-physical-host True Sharded Organ (and repeat with one of the **7B** models stored on Terry).
+2. **Phase 2 — Async micro-batch pipeline:** Overlap 12+ requests inside the sharded Organ on LAN and under simulated WAN delay (`tc netem delay 30ms`).
+3. **Phase 3 — Passive node profiler (`helix-profile`) + external node:** Log real free RAM/CPU/disk, uptime, and pairwise RTT over 7–30 days; onboard **Mauricio** via outbound-only [`pull_worker.py`](architecture/pull_worker.py).
+4. **Phase 4 — Chaos, recovery & copy the Organ:** Test mid-batch shard loss with `TestTownAgents`, verify with `Sparkle` as independent observer, then replicate the verified Organ blueprint.
 
-## Open questions
-
-- **Will it scale?** One operator ran these trials. The next test is to try longer requests on independently operated machines over the public internet.
-- **What happens if a machine drops out?** In the [three-machine vote](experiments/evidence/live-quorum-proof.json), two votes approved work. One vote alone fell short. The [twelve-node plan](docs/TWELVE_NODE_COMPUTE.md) extends the failure tests.
-- **Can contributors cover their costs?** Compare [one user fee](docs/COMPUTE_FIRST.md) with the cost of electricity, bandwidth, failed runs and verification. Operating margins remain unknown.
-- **Could a worker learn private details?** Test whether intermediate calculations expose sensitive inputs. [Future concepts](docs/BREAKTHROUGH_IDEAS.md) include local filtering, specialist models and compensation for domain expertise.
+---
 
 ## Run the checks
 
-Use Python 3.11 or newer from the repository root on Linux.
-
-### Check the saved experiment offline
-
-No wallet, model download or network connection is needed.
+Use Python 3.11+ from the repository root on Linux.
 
 ```bash
-python3 -B experiments/qwen/verify.py
-```
-
-Look for `Verified internal consistency`. This checks the saved report without running the model again.
-
-### Run the TestWired scorecard
-
-The [scorecard script](scripts/full_testwired_showcase.py) needs the `cryptography` Python package and internet access to Koios.
-
-```bash
-python3 -B scripts/full_testwired_showcase.py
-```
-
-Look for `"paired_status": "MATCHED"` and `"all_checks_passed": true`. The script reads Cardano Preprod live, uses saved Midnight and three-computer results, and tests signatures, accounting and recovery locally. It sends no transactions.
-
-<details>
-<summary><strong>Run the test suites</strong> · saved experiments, accounting and contract simulator</summary>
-
-```bash
+python3 -B experiments/qwen/verify.py                                          # offline consistency check
 python3 -B experiments/qwen/burst.py --verify experiments/evidence/penelope-burst.json
 python3 -B experiments/qwen/two_host_burst.py verify experiments/evidence/penelope-chuck-burst.json
-python3 -B -m unittest discover -s experiments/qwen -v
-python3 -B -m unittest discover -s architecture -v
-python3 -B -m unittest discover -s anchors -v
+python3 -B -m unittest discover -s experiments/qwen -v                         # 19/19
+python3 -B -m unittest discover -s architecture -v                             # 19/19
+python3 -B -m unittest discover -s anchors -v                                  # 7/7
+(cd contracts && npm test)                                                     # 6/6 (Compact 0.29 / runtime 0.22.0)
+python3 -B scripts/full_testwired_showcase.py                                  # live Koios + TestWired scorecard
 ```
 
-The architecture tests also use `cryptography`. For the contract simulator, first follow the [local contract setup](contracts/README.md) to install dependencies and compile the contract.
+*(Note: `architecture` tests and `full_testwired_showcase.py` use the `cryptography` package. The showcase sends no transactions.)*
 
-```bash
-(cd contracts && npm test)
-```
-
-</details>
+---
 
 ## Reading guide
 
 | Start here | Explore further |
 | --- | --- |
 | [**One Perfect Organ (POC MVP goal & theory)**](docs/ONE_PERFECT_ORGAN.md) | [**Brave New World II (founding thesis)**](docs/BRAVE_NEW_WORLD_II.md) · [Breakthrough ideas](docs/BREAKTHROUGH_IDEAS.md) |
-| [Meet Ember](docs/EMBER_V_1.md) | [Model comparison](docs/COMPUTE.md) · [Hosting plan](docs/TERRY_COMPUTE_PLAN.md) |
+| [Meet Ember](docs/EMBER_V_1.md) | [Model comparison](docs/COMPUTE.md) · [Terry hosting plan](docs/TERRY_COMPUTE_PLAN.md) |
 | [Scientific report](docs/SCIENTIFIC_REPORT.md) | [Lab instructions](experiments/qwen/README.md) · [Compute first](docs/COMPUTE_FIRST.md) |
 | [Architecture decisions (ADR-001..014)](docs/ARCHITECTURE_DECISIONS.md) | [TestWired plan](docs/TESTWIRED_PLAN.md) · [Indexer feasibility](docs/INDEXER_FEASIBILITY.md) |
 | [Pre-Organ archive](docs/archive/pre-organ-era/README.md) | Older HelixCTW-era planning, 12-node proposal, RWA screen, gateway & memory docs |
