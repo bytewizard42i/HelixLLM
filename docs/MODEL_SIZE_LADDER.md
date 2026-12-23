@@ -20,7 +20,7 @@
 
 ## Local LLM Size Ladder (Q4 Quantized, Modest KV Cache)
 
-| Model | On Terry? | Est. Disk (Q4) | What We Would Need (RAM) | What We Have per Node (Safe) | What We Have as Cluster (Safe) | % of `70 GiB` Pool | Fit / Gap |
+| Model | On Terry now | Est. Disk (Q4) | What We Would Need (RAM) | What We Have per Node (Safe) | What We Have as Cluster (Safe) | % of `70 GiB` Pool | Fit / Gap |
 | --- | :---: | ---: | ---: | --- | ---: | ---: | --- |
 | `granite3.3:2b` | Yes | 1.5 GB | ~2.0 GiB | 1.3–27 GiB *(3/4 hosts fit alone)* | ~70 GiB | **3%** | Fits on 1 node easily |
 | `smollm2:1.7b` | Yes | 1.8 GB | ~2.2 GiB | 1.3–27 GiB *(3/4 hosts fit alone)* | ~70 GiB | **3%** | Fits on 1 node easily |
