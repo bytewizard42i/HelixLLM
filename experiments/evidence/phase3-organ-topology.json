@@ -1,0 +1,176 @@
+{
+  "external_onboarding": {
+    "candidate": "Mauricio",
+    "profiler_command": "python3 -B experiments/organ/helix_profile.py --node-id mauricio --output mauricio-profile.json",
+    "worker_transport": "architecture/pull_worker.py (outbound-only HTTP/HTTPS, zero inbound ports)"
+  },
+  "offline_peers": [
+    "chuck (192.168.1.101: No route to host during run)"
+  ],
+  "phase": "Phase 3 \u2014 Live Passive Node Profiles & Auto-Built Organ Topology",
+  "profiles": [
+    {
+      "cpu_model": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+      "cpu_threads": 12,
+      "disk_free_gib": {
+        "/": 776.6
+      },
+      "eligible_roles": [
+        "observer-auditor-voter",
+        "coordinator-candidate"
+      ],
+      "hostname": "Penelope",
+      "load_avg": [
+        0.03,
+        0.06,
+        0.08
+      ],
+      "node_id": "penelope",
+      "peer_rtt_ms": {
+        "chuck": null,
+        "sparkle": 5.22,
+        "terry": 7.31
+      },
+      "proof_server_detected": true,
+      "ram_available_mib": 10201,
+      "ram_total_mib": 15994,
+      "reserved_mib": 18432,
+      "safe_shard_budget_mib": 0,
+      "schema": "helixllm:node-profile:v1",
+      "simd": [
+        "avx",
+        "avx2",
+        "sse4_2"
+      ],
+      "swap_free_mib": 8011,
+      "swap_total_mib": 8192,
+      "timestamp_utc": "2026-12-23T15:45:48Z",
+      "uptime_seconds": 304357.9
+    },
+    {
+      "cpu_model": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+      "cpu_threads": 8,
+      "disk_free_gib": {
+        "/": 1619.4,
+        "/media/j5i/j5i-media": 1832.6
+      },
+      "eligible_roles": [
+        "observer-auditor-voter",
+        "haswell-shard-worker",
+        "coordinator-candidate"
+      ],
+      "hostname": "terry",
+      "load_avg": [
+        0.02,
+        0.03,
+        0.0
+      ],
+      "node_id": "terry",
+      "peer_rtt_ms": {
+        "chuck": null,
+        "penelope": null,
+        "sparkle": 3.7
+      },
+      "proof_server_detected": true,
+      "ram_available_mib": 15411,
+      "ram_total_mib": 19691,
+      "reserved_mib": 18432,
+      "safe_shard_budget_mib": 1259,
+      "schema": "helixllm:node-profile:v1",
+      "simd": [
+        "avx",
+        "avx2",
+        "sse4_2"
+      ],
+      "swap_free_mib": 30972,
+      "swap_total_mib": 32767,
+      "timestamp_utc": "2026-12-23T15:45:59Z",
+      "uptime_seconds": 6901945.5
+    },
+    {
+      "cpu_model": "Intel(R) Core(TM) i7-2600 CPU @ 3.40GHz",
+      "cpu_threads": 8,
+      "disk_free_gib": {
+        "/": 939.2
+      },
+      "eligible_roles": [
+        "observer-auditor-voter",
+        "sandybridge-worker",
+        "coordinator-candidate"
+      ],
+      "hostname": "Desktop-Dad-1",
+      "load_avg": [
+        0.03,
+        0.01,
+        0.0
+      ],
+      "node_id": "sparkle",
+      "peer_rtt_ms": {
+        "chuck": null,
+        "terry": 3.24
+      },
+      "proof_server_detected": false,
+      "ram_available_mib": 15396,
+      "ram_total_mib": 15972,
+      "reserved_mib": 4096,
+      "safe_shard_budget_mib": 11876,
+      "schema": "helixllm:node-profile:v1",
+      "simd": [
+        "avx",
+        "sse4_2"
+      ],
+      "swap_free_mib": 8190,
+      "swap_total_mib": 8192,
+      "timestamp_utc": "2026-12-23T15:46:06Z",
+      "uptime_seconds": 20701.6
+    }
+  ],
+  "topology": {
+    "all_shards_placed": false,
+    "assignments": [
+      {
+        "file": "shard-0.bin",
+        "host": null,
+        "layers": [
+          0,
+          12
+        ],
+        "mib": 995.47,
+        "reason": "no eligible node has >= 995 MiB safe headroom"
+      },
+      {
+        "file": "shard-1.bin",
+        "host": null,
+        "layers": [
+          12,
+          24
+        ],
+        "mib": 676.36,
+        "reason": "no eligible node has >= 676 MiB safe headroom"
+      },
+      {
+        "file": "shard-2.bin",
+        "host": "terry",
+        "layers": [
+          24,
+          36
+        ],
+        "mib": 1008.37,
+        "remaining_safe_mib": 251
+      }
+    ],
+    "dedicated_observers": [
+      "penelope",
+      "sparkle"
+    ],
+    "organs": [
+      [
+        "penelope",
+        "sparkle",
+        "terry"
+      ]
+    ],
+    "required_role": "haswell-shard-worker",
+    "schema": "helixllm:organ-topology:v1"
+  }
+}
