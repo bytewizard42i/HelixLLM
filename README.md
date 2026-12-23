@@ -142,7 +142,7 @@ python3 -B scripts/full_testwired_showcase.py                                  #
 
 | Start here | Explore further |
 | --- | --- |
-| [**One Perfect Organ (POC MVP goal & theory)**](docs/ONE_PERFECT_ORGAN.md) | [**Brave New World II (founding thesis)**](docs/BRAVE_NEW_WORLD_II.md) · [Breakthrough ideas](docs/BREAKTHROUGH_IDEAS.md) |
+| [**One Perfect Organ (POC MVP goal & theory)**](docs/ONE_PERFECT_ORGAN.md) | [**Brave New World II (founding thesis)**](docs/BRAVE_NEW_WORLD_II.md) · [Model size ladder](docs/MODEL_SIZE_LADDER.md) · [Breakthrough ideas](docs/BREAKTHROUGH_IDEAS.md) |
 | [Meet Ember](docs/EMBER_V_1.md) | [Model comparison](docs/COMPUTE.md) · [Terry hosting plan](docs/TERRY_COMPUTE_PLAN.md) |
 | [Scientific report](docs/SCIENTIFIC_REPORT.md) | [Lab instructions](experiments/qwen/README.md) · [Compute first](docs/COMPUTE_FIRST.md) |
 | [Architecture decisions (ADR-001..014)](docs/ARCHITECTURE_DECISIONS.md) | [TestWired plan](docs/TESTWIRED_PLAN.md) · [Indexer feasibility](docs/INDEXER_FEASIBILITY.md) |
