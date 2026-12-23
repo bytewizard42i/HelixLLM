@@ -7,25 +7,27 @@
 <h1 align="center">HelixLLM · Ember V_1</h1>
 
 <p align="center">
-  <strong>What if your computer helped answer my question, and I paid you for the work?</strong>
+  <strong>One perfect Organ — copy that format a million times.</strong>
 </p>
 
 <p align="center">
-  <a href="#how-it-works">How it works</a> ·
-  <a href="#the-fourth-computer">Performance</a> ·
-  <a href="#follow-the-receipt">Receipts</a> ·
-  <a href="#open-questions">Open questions</a> ·
+  <a href="docs/ONE_PERFECT_ORGAN.md">One Perfect Organ</a> ·
+  <a href="docs/BRAVE_NEW_WORLD_II.md">Thesis (Brave New World II)</a> ·
+  <a href="#the-fourth-computer">Earlier baseline</a> ·
+  <a href="#follow-the-receipt">Post-MVP proofs</a> ·
   <a href="#run-the-checks">Run the checks</a> ·
   <a href="#reading-guide">Reading guide</a>
 </p>
 
-HelixLLM is a peer-to-peer project that uses spare computing power to run language models. The plan is for you to set **one budget per answer**. Contributors share the fee, and both sides can check the receipt.
+**HelixLLM** takes the idea of an AI datacenter and splits it across shared, ordinary computers. Our founding thesis is [**Brave New World II**](docs/BRAVE_NEW_WORLD_II.md): *do not make every node carry everything — spread the weight RAID-array style.*
 
-In our Qwen3 experiment, four computers cut the median time for 12 requests from **8.42 to 4.79 seconds**. In a separate test, Midnight and Cardano recorded the same receipt fingerprint.
+> **POC MVP ethos (Big Red Commerce Bank principle):** *"We don't want to make a million perfect checks — we want to make **one** perfect check and copy that format a million times."*
+>
+> **Current focus (`2026-12-22`):** **No payments. No privacy yet.** First build **one perfect Organ** — a reproducible, self-profiling, truly disk-sharded multi-computer LLM module where **no single worker holds the whole model on disk** — then hide latency with micro-batching, form regional low-RTT Organs, add an external node (**Mauricio**), and finally re-attach our already-prototyped Midnight privacy and DIDz/Cardano micropayments. Read [**`docs/ONE_PERFECT_ORGAN.md`**](docs/ONE_PERFECT_ORGAN.md).
 
-> **TestWired** · Ember V_1 is our first assistant prototype. We test computing, permission and payment separately with synthetic requests and test funds. No Mainnet deployment or real customer payments.
+**What's already proven below:** On our 4 live machines (`Penelope`, `Chuck`, `Terry`, `Sparkle`), replicated full models hit **4.79 s median for 12 requests (`1.76×`)**, and our Post-MVP Midnight + Cardano `TestWired` prototypes already recorded a shared `MATCHED` receipt fingerprint and a 5-way batched test payout.
 
-> **Current flagship goal — One Perfect Organ (`2026-12-22`):** *"We don't want to make a million perfect checks — we want to make one perfect check and copy that format a million times."* Our next focus is building **one** reproducible, truly disk-sharded multi-machine LLM **Organ** (no single worker holds the full model on disk) — ignoring latency and payments first, then clustering low-RTT Organs with passive node profiling, and finally re-attaching Midnight privacy and DIDz/Cardano micropayments. Read [**`docs/ONE_PERFECT_ORGAN.md`**](docs/ONE_PERFECT_ORGAN.md).
+> **TestWired** · Ember V_1 is our first assistant prototype. Everything uses synthetic requests and test funds. No Mainnet deployment or real customer payments.
 
 ## How it works
 
