@@ -5,8 +5,10 @@
 **Founding thesis article:** [`BRAVE_NEW_WORLD_II.md`](BRAVE_NEW_WORLD_II.md) *(John M. Santi — "Brave New World II: HelixCTW for Decentralized LLMs, RWAs, and Micropayments. The Future of DataCenters")*
 **POC MVP Scope:** **NO payments. NO privacy yet.** Focus 100% on proving **one perfect Organ** — taking a datacenter and splitting it across shared computers (4 live physical hosts today, optional spinnable guests for control-plane tests, and potential first external collaborator **Mauricio**).
 
-**Ethos (the Big Red Commerce Bank principle):**
+**Ethos (Free-range LLMs + the Big Red Commerce Bank principle):**
 
+> **Free-range LLMs:** *Decentralization is freedom — no overlords to take, censor, or limit models that belong to the network.*
+>
 > **"We don't want to make a million perfect checks — we want to make *one* perfect check and copy that format a million times."**
 
 For **HelixLLM**, that check is **one perfect Organ**: a reproducible, self-profiling, latency-agnostic, truly sharded multi-computer LLM module that **pools memory, disk, and compute** across ordinary machines where **no single node has to hold the whole model**. Once **one** Organ works cleanly and deterministically — *no matter how slow* — we optimize latency, add Midnight privacy, add DIDz/Cardano micropayments, and copy that format across the world.

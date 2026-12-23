@@ -22,6 +22,8 @@
 
 **HelixLLM** takes the idea of an AI datacenter and splits it across shared, ordinary computers. Our founding thesis is [**Brave New World II**](docs/BRAVE_NEW_WORLD_II.md): *do not make every node carry everything — spread the weight RAID-array style.*
 
+> **Free-range LLMs:** *Decentralization is freedom — no overlords to take, censor, or limit models that belong to the network.*
+>
 > **POC MVP ethos (Big Red Commerce Bank principle):** *"We don't want to make a million perfect checks — we want to make **one** perfect check and copy that format a million times."*
 >
 > **Current focus (`2026-12-22`):** **No payments. No privacy yet.** First build **one perfect Organ** — a reproducible, self-profiling, truly disk-sharded multi-computer LLM module where **no single worker holds the whole model on disk** — then hide latency with micro-batching, form regional low-RTT Organs, add an external node (**Mauricio**), and finally re-attach our already-prototyped Midnight privacy and DIDz/Cardano micropayments. Read [**`docs/ONE_PERFECT_ORGAN.md`**](docs/ONE_PERFECT_ORGAN.md).
