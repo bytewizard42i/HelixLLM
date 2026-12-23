@@ -1,0 +1,109 @@
+# One Perfect Organ — HelixLLM's Goal, Ethos & Theory
+
+**Date:** 2026-12-22
+**Status:** Active flagship direction (supersedes earlier HelixCTW-era planning archived in [`archive/pre-organ-era/`](archive/pre-organ-era/))
+**Ethos (the Big Red Commerce Bank principle):**
+
+> **"We don't want to make a million perfect checks — we want to make *one* perfect check and copy that format a million times."**
+
+For **HelixLLM**, that check is **one perfect Organ**: a reproducible, self-profiling, latency-agnostic, truly sharded multi-computer LLM module that **pools memory, disk, and compute** across ordinary machines where **no single node has to hold the whole model**. Once **one** Organ works cleanly and deterministically — *no matter how slow* — we optimize latency, add Midnight privacy, add DIDz/Cardano micropayments, and copy that format across the world.
+
+---
+
+## 1. How an AI Datacenter Actually Produces an Answer
+
+Before spreading a datacenter across home computers, we have to be exact about what a datacenter actually *does* when a prompt arrives:
+
+| Phase | What happens | Bottleneck | Frequency |
+| --- | --- | --- | --- |
+| **Prefill** | Reads the whole prompt at once and builds the **KV cache** (short-term attention memory). | **Compute (FLOPS)** | **Once** per request |
+| **Decode** | Generates **one token at a time**, reading model weights + KV cache from memory for every token. | **Memory bandwidth** | **Once per output token** |
+
+### Continuous batching (the datacenter secret)
+A datacenter GPU does **not** finish User A before starting User B. On every step, it packs 32–256 users into one forward pass — reading the **exact same weights from memory once** to advance *every* user in the batch by 1 token.
+
+### How much of a datacenter is dedicated to ONE user's prompt?
+**Far less than most people assume:**
+- **Model weights are 100% shared.** A 70B 4-bit model (~40 GB) is shared across every concurrent user — not duplicated per user.
+- **Only the KV cache is dedicated to one user.** For a typical 4K-token prompt on a 70B grouped-query-attention model, that slice is roughly **~1–2 GB** of RAM.
+- **At the exact millisecond of a decode step**, one user typically occupies **<1–3%** of a pod's GPU compute.
+- **Why giant racks exist:** Not because *one user* needs 8× H100s of FLOPS, but because **all the weights must sit in fast memory together** so the system can read them cleanly for every user in the batch.
+
+> **Key implication for HelixLLM:** To spread a datacenter across consumer hardware, we don't have to reproduce an H100's compute *per user* — we have to reproduce its **pooled memory** and **weight sharing across concurrent users**.
+
+---
+
+## 2. Two Strategies — And Why "Organs" Combine Both
+
+| Strategy | What it does | Best for | Cost |
+| --- | --- | --- | --- |
+| **A. Split the weights across N nodes** *(true sharding — no single node holds the whole model)* | Each node stores & executes only its assigned layer range (e.g., 1/3 or 1/12 of the model). | **Models bigger than one machine's RAM/VRAM** (70B–400B) | Hidden vectors hop node-to-node between stages |
+| **B. Full weights on M nodes, split the *users*** | Each node holds a full copy and serves whole requests independently. | **Models that fit on one machine** (4B–14B) — proven **`1.76×`** on our 4 hosts | Every node needs enough RAM/VRAM for the whole model |
+
+**How Organs unite A and B:**
+- **Inside one Organ** (nearby, low-RTT machines in the same LAN, metro, or fiber ring) → **Strategy A**: pool memory & disk so a model larger than any single member can live inside that Organ.
+- **Across many Organs** (100s–1,000s of Organs globally) → **Strategy B**: replicate the Organ blueprint worldwide so closer Organs answer closer users.
+
+### Additional datacenter patterns we can borrow over time
+- **Micro-batch pipelining (latency hiding):** Keep 12+ requests inside a sharded pipeline simultaneously so every node stays busy. A single request still feels slow, **but total throughput scales**. Ideal for async/background jobs (research, summaries, coding agents, audits).
+- **Disaggregated Prefill / Decode (Splitwise / DistServe pattern):** Run compute-heavy **Prefill** once on a strong GPU node, then hand off **Decode** to a closer memory-rich node or Organ.
+- **Mixture-of-Experts (MoE) sparsity:** Large sparse models activate only **~5–10% of weights per token** — nodes hold distinct experts rather than duplicating a dense monolith.
+- **Tensor parallelism (within a single layer):** **Skipped** across the internet — requires NVLink / microsecond interconnects.
+
+---
+
+## 3. Passive Node Profiling (7–30 Day Onboarding)
+
+Before a computer joins an Organ, HelixLLM software should **never** trust a peak spec sheet. Instead, a lightweight passive profiler runs over **7–30 days** of normal real-world use and measures:
+
+- **True usable headroom:** Free RAM, VRAM, and SSD space *during the owner's normal daily workload* (e.g., protecting background services like Terry's Proof or Bluff server).
+- **Sustained performance & stability:** Actual tok/s, memory bandwidth, thermal throttling, sleep/reboot frequency, and reliable uptime windows.
+- **Network topology:** Upload/download throughput and **pairwise RTT latency matrix to nearby peers** — the exact data used to cluster machines into low-latency **Organs**.
+
+---
+
+## 4. Our Verified Asset Inventory (as of 2026-12-22)
+
+### Physical machines (4 live hosts, same operator/LAN)
+
+| Machine | CPU / SIMD | RAM (total / free measured) | Storage | Existing roles |
+| --- | --- | --- | --- | --- |
+| **Penelope** (WSL2) | x86-64 **AVX2** + RTX 4060 (8 GB VRAM) | 32 GiB | Local SSD | Coordinator, fast worker, Voter #1, `ember-proof-server:9.0.2` |
+| **Chuck** (native Ubuntu) | 8T **AVX2** | 31 GiB / **29 GiB free** | 562 GiB free | Full worker, Voter #2 |
+| **Terry** (native Ubuntu) | 8T **AVX2** | 19 GiB / **15 GiB free** (+31 GiB swap) | 1.6 TB internal + **1.8 TB free Crucial X9** | Bounded worker (`4G` cap), PoB `9.0.0` (untouched), **10-model library** |
+| **Sparkle** (`Desktop-Dad-1`, WSL2) | i7-2600 (8T), **`avx` + `sse4_2`** (no `avx2`) | 15 GiB / **15 GiB free** | **942 GiB free** | Voter #3, independent observer, accounting auditor, Sandy Bridge worker |
+
+### Stored LLMs on Terry (`/media/j5i/j5i-media/HelixCTW/ollama/models/...`, ~30.2 GB total)
+All 10 manifests verified on disk:
+`qwen3` · `llama3.2` · `gemma3` · `phi4-mini` · `qwen2.5-coder` · `deepseek-r1` · `mistral` · `granite3.3` · `smollm2` · `nemotron-mini`.
+
+### Software & ecosystem assets
+- **`TestTownDIDz`** (`/home/js/DIDzMonolith/TestTownDIDz`): **The nouns** — synthetic dossiers, authorities, intents, public wallet halves, and villain impostors.
+- **`TestTownAgents`** (`/home/js/DIDzMonolith/TestTownAgents`): **The verbs** — autonomous, reproducible agent swarms for testing, chaos drills, privacy audits, and two-way synergy with HelixLLM.
+- **`HelixLLM` proven baseline (preserved):**
+  - 4-host tail-aware replicated burst: **`10.04 tok/s` (`1.76×` vs. Penelope)**, 48/48 exact tokens.
+  - Live **2-of-3** quorum (`Penelope + Chuck + Sparkle`): `3/3 → 2/3 → 1/3`.
+  - Live **dual-Preprod `MATCHED`** evidence (`Cardano` + `Midnight`) & 5-way batched `43.20 tADA` settlement.
+- **Status of the "12 VMs":** Confirmed via live check (`virsh list --all` → `NO_LIBVIRT_VMS`) — there are **no persistent 12 VMs** on Terry right now. Terry has a **single proven disposable cold-start guest harness** (`experiments/qwen/guest.py`, 0.483 s boot/shutdown) that we can ramp (`3 → 6 → 12`) in reserved idle windows for control-plane testing only.
+
+---
+
+## 5. Build Sequence — "One Perfect Organ" (Slow First, Then Fast, Then Private & Paid)
+
+We intentionally **decouple** the hard problems so each phase proves one clear claim:
+
+| Phase | Goal | What we deliberately ignore | Exit proof |
+| --- | --- | --- | --- |
+| **Phase 1 — True Sharded Organ** *(Next!)* | Split one model (`qwen3:4b`, then a **7B** from Terry) into **separate physical shard files** across `Penelope + Chuck + Terry` (e.g., layers `0–11`, `12–23`, `24–35`). **Delete the other shards from each worker's directory.** | Latency, payments, privacy | **Exact same output** produced when **literally no single worker holds the whole model on disk**. |
+| **Phase 2 — Async Micro-Batch Pipeline** | Push **12+ concurrent requests** through the sharded Organ at once (overlapping users inside the pipe), first on LAN, then with simulated WAN delay (`tc netem delay 30ms`). | Single-prompt speed, payments | Measure true latency vs. throughput curve; prove throughput stays alive despite slow hops. |
+| **Phase 3 — Passive Node Profiler & Organ Builder** | Run `helix-profile` on **Penelope, Chuck, Terry, and Sparkle** to continuously log free RAM/CPU/disk, uptime, and pairwise RTT matrix. | Payments, privacy | Auto-generated **Organ topology JSON** recommending safe shard placement (protecting Terry's PoB server). |
+| **Phase 4 — Chaos & Recovery (with `TestTownAgents`)** | Kill/pause a shard worker mid-batch, inject duplicate receipts, test **Sparkle** as independent observer/auditor + `2-of-3` quorum (`Penelope + Chuck + Sparkle`). | Payments | Clean failover or visible failure — zero silent fallback, zero double-counting. |
+| **Phase 5 — Replicate the Organ** | Stamp out the exact verified Organ blueprint onto a second group of machines (or spinnable guest/remote lab) + route closer prompts to closer Organs. | — | Proven **copy-the-perfect-check** scaling. |
+| **Phase 6 — Privacy (Midnight) & Micropayments (DIDz / Cardano)** | Re-attach the already-proven `job-auth.compact` bounded grants, `receipts.py` Ed25519 chains, `accounting.py` single-fee split, and batched Preprod settlement **around the Organ**. | Mainnet | End-to-end authorized, audited, paid **One Perfect Organ**. |
+
+---
+
+## 6. What Stays Honest Throughout
+- **Physics never bends:** Cross-internet serial hops are slow for a single prompt; **async micro-batching**, **regional Organs**, **Prefill/Decode splitting**, and **MoE sparsity** are how we work *around* physics rather than denying it.
+- **No pretending VMs or one operator = decentralization:** Always report **physical hosts, operators, sites, and VMs** separately.
+- **Private prompts stay local** until confidential compute (TEEs) or validated local sanitization is in place.

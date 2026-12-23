@@ -25,6 +25,8 @@ In our Qwen3 experiment, four computers cut the median time for 12 requests from
 
 > **TestWired** · Ember V_1 is our first assistant prototype. We test computing, permission and payment separately with synthetic requests and test funds. No Mainnet deployment or real customer payments.
 
+> **Current flagship goal — One Perfect Organ (`2026-12-22`):** *"We don't want to make a million perfect checks — we want to make one perfect check and copy that format a million times."* Our next focus is building **one** reproducible, truly disk-sharded multi-machine LLM **Organ** (no single worker holds the full model on disk) — ignoring latency and payments first, then clustering low-RTT Organs with passive node profiling, and finally re-attaching Midnight privacy and DIDz/Cardano micropayments. Read [**`docs/ONE_PERFECT_ORGAN.md`**](docs/ONE_PERFECT_ORGAN.md).
+
 ## How it works
 
 Imagine a university lab with 12 questions waiting and four computers free. Can it put all four to work, cap what its Ai assistant spends, and explain a disputed charge six months later?
@@ -185,11 +187,11 @@ The architecture tests also use `cryptography`. For the contract simulator, firs
 
 | Start here | Explore further |
 | --- | --- |
+| [**One Perfect Organ (flagship goal & theory)**](docs/ONE_PERFECT_ORGAN.md) | [Breakthrough ideas](docs/BREAKTHROUGH_IDEAS.md) · [Node roles and recovery](docs/NODE_ARCHITECTURE.md) |
 | [Meet Ember](docs/EMBER_V_1.md) | [Model comparison](docs/COMPUTE.md) · [Hosting plan](docs/TERRY_COMPUTE_PLAN.md) |
-| [Scientific report](docs/SCIENTIFIC_REPORT.md) | [Lab instructions](experiments/qwen/README.md) · [Earlier hardware comparison](https://github.com/bytewizard42i/HelixLLM/blob/2e2f179d86da5d44553c9a6d855fad01be8e35f0/README.md#why-small-to-medium-models-win-decentralized) |
-| [Architecture decisions](docs/ARCHITECTURE_DECISIONS.md) | [Node roles and recovery](docs/NODE_ARCHITECTURE.md) · [TestWired plan](docs/TESTWIRED_PLAN.md) · [Indexer feasibility](docs/INDEXER_FEASIBILITY.md) |
-| [Data access](docs/PUBLIC_GATEWAY_CONTRACT.md) | [Agent authority](docs/AGENT_AUTHORITY_INTEGRATION.md) · [Memory](docs/REALDEAL_AGENT_MEMORY_EVIDENCE.md) · [Vectors](docs/REALDEAL_VECTOR_EVIDENCE.md) |
-| [Compute and asset gaps](docs/COMPUTE_AND_ASSET_GAPS.md) | [199 real-world asset projects](docs/RWA_PROTOCOL_SCREEN.md) |
+| [Scientific report](docs/SCIENTIFIC_REPORT.md) | [Lab instructions](experiments/qwen/README.md) · [Compute first](docs/COMPUTE_FIRST.md) |
+| [Architecture decisions (ADR-001..014)](docs/ARCHITECTURE_DECISIONS.md) | [TestWired plan](docs/TESTWIRED_PLAN.md) · [Indexer feasibility](docs/INDEXER_FEASIBILITY.md) |
+| [Pre-Organ archive](docs/archive/pre-organ-era/README.md) | Older HelixCTW-era planning, 12-node proposal, RWA screen, gateway & memory docs |
 
 ---
 

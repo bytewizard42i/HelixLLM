@@ -133,6 +133,13 @@ Verified against `docs.midnight.network/relnotes/support-matrix` (via `midnight-
   - A router dispatches the **whole prompt once** to the 1–2 relevant specialists (**1–2 hops *per question***, not per token) and merges the final answer.
 - **Why it fits HelixLLM:** Avoids NVLink/interconnect bottlenecks, enables clean per-specialist manifests and Ed25519 signed receipts, splits **one** customer fee across router + specialists via `architecture/accounting.py`, and lets operators earn from **niche domain expertise** (not just raw FLOPS).
 
+### ADR-014: One Perfect Organ (Big Red Commerce Bank principle)
+
+- **Date:** 2026-12-22
+- **Ethos:** *"We don't want to make a million perfect checks — we want to make one perfect check and copy that format a million times."*
+- **Decision:** Build and verify **one reproducible, latency-agnostic, truly disk-sharded multi-machine Organ** first (where no single worker holds the whole model on disk), then optimize latency via micro-batching, regional low-RTT clustering, and passive 7–30 day node profiling (`helix-profile`), before re-attaching Midnight privacy and DIDz/Cardano micropayments.
+- **Full specification:** [ONE_PERFECT_ORGAN.md](ONE_PERFECT_ORGAN.md). Pre-Organ HelixCTW-era planning docs are preserved in [`archive/pre-organ-era/`](archive/pre-organ-era/).
+
 ---
 
 ## Resolved decisions (D-1..D-4)
