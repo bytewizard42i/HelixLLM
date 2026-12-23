@@ -39,6 +39,9 @@
 | **235B MoE** *(e.g., `Qwen3-235B-A22B` Q4)* | No | ~140 GB | **~152 GiB** | Max 27 GiB | **~70 GiB** | **217%** | **Need +82 GiB** *(~2× our cluster)* |
 | **405B** *(e.g., `Llama 3.1 405B` Q4)* | No | ~240 GB | **~256 GiB** | Max 27 GiB | **~70 GiB** | **366%** | **Need +186 GiB** *(~4× our cluster)* |
 | **671B** *(e.g., `DeepSeek-V3/R1` Q4)* | No | ~404 GB | **~430 GiB** | Max 27 GiB | **~70 GiB** | **614%** | **Need +360 GiB** *(~6–7× our cluster)* |
+| **1.6T MoE** *(`DeepSeek-V4-Pro`, 49B active, Q4 est.)* | No | ~960 GB | **~1,020 GiB** | Max 27 GiB | **~70 GiB** | **1,457%** | **Need +950 GiB** *(~15× our cluster; only 3.1% active/tok!)* |
+| **2.45T MoE** *(`Qwen3.8-2.4T-A95B`, 95B active, Q4 est.)* | No | ~1.47 TB | **~1,560 GiB** | Max 27 GiB | **~70 GiB** | **2,229%** | **Need +1,490 GiB** *(~22× our cluster; only 3.9% active/tok!)* |
+| **2.78T MoE** *(`Kimi K3.1 Pro`, 104B active, 896 exp.)* | No | ~1.56 TB | **~1,670 GiB** | Max 27 GiB | **~70 GiB** | **2,386%** | **Need +1,600 GiB** *(~24× our cluster; only 3.7% active/tok!)* |
 
 ---
 
