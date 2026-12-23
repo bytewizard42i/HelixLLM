@@ -64,6 +64,23 @@ A datacenter doesn't dedicate a whole rack to one user — **model weights are s
 
 ---
 
+## First `70B` Model on 3 Physical Hosts (`llama3.3:70b`, `39.60 GiB`)
+
+**No single computer in the house can hold or run `llama3.3:70b` alone.** On `2026-12-23`, we split all **80 layers (724 tensors, `F32`/`Q4_K`/`Q5_K`/`Q6_K`)** into **3 physics-optimal fat shards** with only **2 network hops per token (`32 KB`/hop)** and ran it live across `Penelope + Chuck + Terry` ([`phase-70b-three-host-organ.json`](experiments/evidence/phase-70b-three-host-organ.json)):
+
+| Stage | Physical Host | Layers (80 total) | Shard Size | Peak Worker RAM (`VmHWM`) |
+| --- | --- | --- | ---: | ---: |
+| `shard-0.bin` | **Penelope** | `[0, 12)` + `rope_freqs` + `token_embd` | **`6.52 GiB`** | `5.97 GiB` |
+| `shard-1.bin` | **Chuck** | **`[12, 56)` + `rope_freqs`** *(44 layers!)* | **`20.63 GiB`** | `20.64 GiB` |
+| `shard-2.bin` | **Terry** | `[56, 80)` + `rope_freqs` + `output_norm` + `output` | **`12.45 GiB`** | `12.45 GiB` |
+
+- **Prompt:** `"<|begin_of_text|>The capital of France is"` (`[128000, 791, 6864, 315, 9822, 374]`)
+- **Generated tokens:** `[264, 3363, 430]` → **`" a city that"`** *(coherent English!)*
+- **Warm decode speed:** **`3.87–3.89 s/token` (`~0.26 tok/s`)** · setup **`1.63 s`** · cold first prefill **`109.70 s`** (one-time disk page-in of `39.60 GiB`).
+- **Terry Proof or Bluff (`9.0.0`):** verified **`status: "ok"`** before and after.
+
+---
+
 ## Earlier baseline: Replicated full models
 
 Before pivoting to **One Perfect Organ** (Strategy A: true sharding), we benchmarked **Strategy B** (full weights on every machine, splitting concurrent requests across 1 -> 2 -> 3 -> 4 physical hosts). On a 12-request queue, adding a slower fourth machine (`Sparkle`) initially slowed the batch from `5.64 s` to `6.51 s` (straggler effect); **tail-aware scheduling** cut it to **`4.79 s` (`10.04 tok/s`, `1.76×`)**.

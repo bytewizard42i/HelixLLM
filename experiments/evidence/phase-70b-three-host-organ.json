@@ -1,0 +1,76 @@
+{
+  "any_single_host_can_run_alone": false,
+  "bytes_per_hop": 32768,
+  "gen_step_seconds": [
+    5.35,
+    3.87,
+    3.89
+  ],
+  "generated_tokens": [
+    264,
+    3363,
+    430
+  ],
+  "milestone": "FIRST_70B_THREE_PHYSICAL_HOST_TRUE_SHARDED_ORGAN",
+  "model": "llama3.3:70b",
+  "network_hops_per_token": 2,
+  "prompt_tokens": [
+    128000,
+    791,
+    6864,
+    315,
+    9822,
+    374
+  ],
+  "score_digests": [
+    "97e742b1dce77f32ceb3435a9e6a89c28f94fb45e7571de4664680a78d567050",
+    "af61c9ce59ad93c229d7705bd50047c8f0707dcb6d0141674cd17443401e260f",
+    "861dc7d84cacc92f615f9933ec79b2eab58e0f2ab8814e28b354164ad0b89794"
+  ],
+  "setup_seconds": 1.63,
+  "shards": [
+    {
+      "bytes": 6996623616,
+      "file": "shard-0.bin",
+      "gib": 6.52,
+      "host": "penelope",
+      "layers": [
+        0,
+        12
+      ],
+      "peak_rss_mib": 6115.4,
+      "sha256": "ee8792e26cb336ad588cddc6e9053696f95c5614bf873179657ed57174902b72",
+      "tensors": 110
+    },
+    {
+      "bytes": 22151102720,
+      "file": "shard-1.bin",
+      "gib": 20.63,
+      "host": "chuck",
+      "layers": [
+        12,
+        56
+      ],
+      "peak_rss_mib": 21131.7,
+      "sha256": "07c17bc9b964cae47f3fb0696b631747d99869f95ba0a531cedb5f72bbb1ffe9",
+      "tensors": 397
+    },
+    {
+      "bytes": 13364805888,
+      "file": "shard-2.bin",
+      "gib": 12.45,
+      "host": "terry",
+      "layers": [
+        56,
+        80
+      ],
+      "peak_rss_mib": 12752.8,
+      "sha256": "32fac39b8596250909460c2d45819b946d0596139dbbd1d8eef4039775c3a9cb",
+      "tensors": 219
+    }
+  ],
+  "terry_proof_after": "{\"status\":\"ok\",\"jobsProcessing\":0,\"jobsPending\":0,\"jobCapacity\":1,\"timestamp\":\"2026-12-23 19:57:36.937919262 +00:00:00\"}",
+  "terry_proof_before": "{\"status\":\"ok\",\"jobsProcessing\":0,\"jobsPending\":0,\"jobCapacity\":1,\"timestamp\":\"2026-12-23 19:54:55.333588952 +00:00:00\"}",
+  "total_elapsed_seconds": 158.02,
+  "total_shards_gib": 39.6
+}
