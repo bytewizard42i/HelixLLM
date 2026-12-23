@@ -1,0 +1,115 @@
+{
+  "all_score_digests_exact": true,
+  "all_tokens_exact": true,
+  "any_worker_holds_full_model": false,
+  "full_model_bytes": 2497280480,
+  "full_model_sha256": "3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f",
+  "model": "qwen3:4b",
+  "phase": "Phase 1 \u2014 True Disk-Sharded Organ (Penelope + Terry; Chuck offline)",
+  "setup_seconds": 0.924,
+  "shards": [
+    {
+      "bytes": 1043824128,
+      "file": "shard-0.bin",
+      "host": "penelope",
+      "layers": [
+        0,
+        12
+      ],
+      "mib": 995.47,
+      "peak_rss_mib": 698.5,
+      "percent_of_full_model": 41.8,
+      "sha256": "6298ca778def8ca8086ee47364545b5f009c0b440e9e1b4ef349985d69558ced",
+      "tensors": 133
+    },
+    {
+      "bytes": 709214208,
+      "file": "shard-1.bin",
+      "host": "penelope",
+      "layers": [
+        12,
+        24
+      ],
+      "mib": 676.36,
+      "peak_rss_mib": 682.4,
+      "percent_of_full_model": 28.4,
+      "sha256": "3cb4fd984c704b0fbc96a8cb654856e97b0b697129acf3c0657cef76026021b9",
+      "tensors": 132
+    },
+    {
+      "bytes": 1057351168,
+      "file": "shard-2.bin",
+      "host": "terry",
+      "layers": [
+        24,
+        36
+      ],
+      "mib": 1008.37,
+      "peak_rss_mib": 1015.2,
+      "percent_of_full_model": 42.3,
+      "sha256": "0d37bca48f4e47322d47ed6fde2f0b41033a44bcb3ef2159c7e24765b8c0800b",
+      "tensors": 134
+    }
+  ],
+  "terry_proof_after": "{\"status\":\"ok\",\"jobsProcessing\":0,\"jobsPending\":0,\"jobCapacity\":1,\"timestamp\":\"2026-12-23 06:55:24.503276518 +00:00:00\"}",
+  "terry_proof_before": "{\"status\":\"ok\",\"jobsProcessing\":0,\"jobsPending\":0,\"jobCapacity\":1,\"timestamp\":\"2026-12-23 06:54:15.738620084 +00:00:00\"}",
+  "trials": {
+    "France": {
+      "decode_tokens_per_second": 5.9997,
+      "elapsed_seconds": 1.113664,
+      "first_seconds": 0.613635,
+      "score_digests": [
+        "b1b47ff5f0516b0c2e628eef0064fce002b7ad00feadce144f430ba2f80d971f",
+        "ef25d48f6ae63d96c3b475d1e0c24ce343ade30f686d9c5a7bc3e98c02ce0c27",
+        "e726f0a2de32bf550f2db4c8df086c52c8cef2a5f1e353c1a43bc0cd89a1d5b7",
+        "5647368a1df25e7b7474dcb0d5222e3b6aba287bb08e4940f21e9300039a1cd0"
+      ],
+      "score_digests_equal": true,
+      "tokens": [
+        12095,
+        11,
+        323,
+        279
+      ],
+      "tokens_equal": true
+    },
+    "Germany": {
+      "decode_tokens_per_second": 5.9487,
+      "elapsed_seconds": 1.121877,
+      "first_seconds": 0.617569,
+      "score_digests": [
+        "24fa5e50d3b4d19220e806aebbb721ca219ae5388bf20df3269b0812ab8207cb",
+        "e1c69869c40ccbd72dd5e5fb9bc56ff3e997065bb8a4d002d73648f61ac8e3a8",
+        "bfba1efd5a415338c582ff2ef9a5316889ef2c53943869538145594b3d788f78",
+        "858e882e646187da7a800b904565a2560bf2fc6f7a464a230153eee2d75c5e3a"
+      ],
+      "score_digests_equal": true,
+      "tokens": [
+        19846,
+        11,
+        323,
+        279
+      ],
+      "tokens_equal": true
+    },
+    "Italy": {
+      "decode_tokens_per_second": 6.2335,
+      "elapsed_seconds": 1.097029,
+      "first_seconds": 0.615755,
+      "score_digests": [
+        "7bdaea15cbe0f377a2b45bbf873f069ef105b08f09397cf9e5e39b066f0b4089",
+        "b8e06d38e412f296863c44d86573373b9167f7ae0430082ba0a35c4c5d763401",
+        "f65acf0ec27e72acb76640326c3c4e86399be443bf6d3c47084c56aaf503d082",
+        "87833c7ec6fb18bc69f799a710e10007c7b0242dd7379da6e03814f72e40d3d7"
+      ],
+      "score_digests_equal": true,
+      "tokens": [
+        21718,
+        11,
+        323,
+        279
+      ],
+      "tokens_equal": true
+    }
+  }
+}
