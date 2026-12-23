@@ -20,25 +20,25 @@
 
 ## Local LLM Size Ladder (Q4 Quantized, Modest KV Cache)
 
-| Model | On Terry? | Est. Disk (Q4) | Est. RAM Needed | % of `70 GiB` Safe Pool | Fit / Over Capacity |
-| --- | :---: | ---: | ---: | ---: | --- |
-| `granite3.3:2b` | Yes | 1.5 GB | ~2.0 GiB | **3%** | Fits on 1 node easily |
-| `smollm2:1.7b` | Yes | 1.8 GB | ~2.2 GiB | **3%** | Fits on 1 node easily |
-| `llama3.2:3b` | Yes | 2.0 GB | ~2.6 GiB | **4%** | Fits on 1 node easily |
-| `phi4-mini:3.8b` | Yes | 2.5 GB | ~3.2 GiB | **5%** | Fits on 1 node easily |
-| **`qwen3:4b`** *(sharded today!)* | Yes | 2.5 GB | ~3.2 GiB | **5%** | **Verified 3-host True Sharded Organ** |
-| `nemotron-mini:4b` | Yes | 2.7 GB | ~3.4 GiB | **5%** | Fits on 1 node easily |
-| `gemma3:4b` | Yes | 3.4 GB | ~4.2 GiB | **6%** | Fits on 1 node easily |
-| `mistral:7b` | Yes | 4.4 GB | ~5.5 GiB | **8%** | Fits on 1 node easily |
-| `qwen2.5-coder:7b` | Yes | 4.7 GB | ~5.9 GiB | **8%** | Fits on 1 node easily |
-| `deepseek-r1:7b` | Yes | 4.7 GB | ~5.9 GiB | **8%** | Fits on 1 node easily |
-| **14B** *(e.g., `qwen2.5:14b`, `phi-4`)* | No | ~9 GB | ~11 GiB | **16%** | Fits on 1 node (or sharded) |
-| **32B** *(e.g., `qwen2.5-coder:32b`, `r1:32b`)* | No | ~20 GB | ~24 GiB | **34%** | Tight on 1 node; great 3-host Organ |
-| **70B** *(e.g., `llama3.3:70b` Q4)* | No | ~42 GB | **~48 GiB** | **69%** | **REQUIRES our sharded Organ** *(no single box we own can hold it)* |
-| **123B** *(e.g., `Mistral Large` Q4)* | No | ~72 GB | **~80 GiB** | **114%** | **+14% OVER** *(1 more 16–32 GB machine like Mauricio unlocks it)* |
-| **235B MoE** *(e.g., `Qwen3-235B-A22B` Q4)* | No | ~140 GB | **~152 GiB** | **217%** | **+117% OVER** *(needs ~2x our cluster)* |
-| **405B** *(e.g., `Llama 3.1 405B` Q4)* | No | ~240 GB | **~256 GiB** | **366%** | **+266% OVER** *(needs ~4x our cluster)* |
-| **671B** *(e.g., `DeepSeek-V3/R1` Q4)* | No | ~404 GB | **~430 GiB** | **614%** | **+514% OVER** *(needs ~6–7x our cluster)* |
+| Model | On Terry? | Est. Disk (Q4) | What We Would Need (RAM) | What We Have per Node (Safe) | What We Have as Cluster (Safe) | % of `70 GiB` Pool | Fit / Gap |
+| --- | :---: | ---: | ---: | --- | ---: | ---: | --- |
+| `granite3.3:2b` | Yes | 1.5 GB | ~2.0 GiB | 1.3–27 GiB *(3/4 hosts fit alone)* | ~70 GiB | **3%** | Fits on 1 node easily |
+| `smollm2:1.7b` | Yes | 1.8 GB | ~2.2 GiB | 1.3–27 GiB *(3/4 hosts fit alone)* | ~70 GiB | **3%** | Fits on 1 node easily |
+| `llama3.2:3b` | Yes | 2.0 GB | ~2.6 GiB | 1.3–27 GiB *(3/4 hosts fit alone)* | ~70 GiB | **4%** | Fits on 1 node easily |
+| `phi4-mini:3.8b` | Yes | 2.5 GB | ~3.2 GiB | 1.3–27 GiB *(3/4 hosts fit alone)* | ~70 GiB | **5%** | Fits on 1 node easily |
+| **`qwen3:4b`** *(sharded today!)* | Yes | 2.5 GB | ~3.2 GiB | 1.3–27 GiB *(3/4 hosts fit alone)* | ~70 GiB | **5%** | **Verified 3-host True Sharded Organ** |
+| `nemotron-mini:4b` | Yes | 2.7 GB | ~3.4 GiB | 1.3–27 GiB *(3/4 hosts fit alone)* | ~70 GiB | **5%** | Fits on 1 node easily |
+| `gemma3:4b` | Yes | 3.4 GB | ~4.2 GiB | 1.3–27 GiB *(3/4 hosts fit alone)* | ~70 GiB | **6%** | Fits on 1 node easily |
+| `mistral:7b` | Yes | 4.4 GB | ~5.5 GiB | 1.3–27 GiB *(3/4 hosts fit alone)* | ~70 GiB | **8%** | Fits on 1 node easily |
+| `qwen2.5-coder:7b` | Yes | 4.7 GB | ~5.9 GiB | 1.3–27 GiB *(3/4 hosts fit alone)* | ~70 GiB | **8%** | Fits on 1 node easily |
+| `deepseek-r1:7b` | Yes | 4.7 GB | ~5.9 GiB | 1.3–27 GiB *(3/4 hosts fit alone)* | ~70 GiB | **8%** | Fits on 1 node easily |
+| **14B** *(e.g., `qwen2.5:14b`, `phi-4`)* | No | ~9 GB | ~11 GiB | 1.3–27 GiB *(P, C, S fit alone)* | ~70 GiB | **16%** | Fits on 1 node (or sharded) |
+| **32B** *(e.g., `qwen2.5-coder:32b`, `r1:32b`)* | No | ~20 GB | ~24 GiB | 1.3–27 GiB *(P, C barely fit alone)* | ~70 GiB | **34%** | Tight on 1 node; great 3-host Organ |
+| **70B** *(e.g., `llama3.3:70b` Q4)* | No | ~42 GB | **~48 GiB** | **Max 27 GiB (none fit alone!)** | **~70 GiB** | **69%** | **REQUIRES our sharded Organ** (~22 GiB spare) |
+| **123B** *(e.g., `Mistral Large` Q4)* | No | ~72 GB | **~80 GiB** | Max 27 GiB | **~70 GiB** | **114%** | **Need +10 GiB** *(1 friend's 16–32 GB PC unlocks it!)* |
+| **235B MoE** *(e.g., `Qwen3-235B-A22B` Q4)* | No | ~140 GB | **~152 GiB** | Max 27 GiB | **~70 GiB** | **217%** | **Need +82 GiB** *(~2× our cluster)* |
+| **405B** *(e.g., `Llama 3.1 405B` Q4)* | No | ~240 GB | **~256 GiB** | Max 27 GiB | **~70 GiB** | **366%** | **Need +186 GiB** *(~4× our cluster)* |
+| **671B** *(e.g., `DeepSeek-V3/R1` Q4)* | No | ~404 GB | **~430 GiB** | Max 27 GiB | **~70 GiB** | **614%** | **Need +360 GiB** *(~6–7× our cluster)* |
 
 ---
 
