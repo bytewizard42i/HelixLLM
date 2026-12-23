@@ -1,7 +1,10 @@
 # One Perfect Organ — HelixLLM's Goal, Ethos & Theory
 
 **Date:** 2026-12-22
-**Status:** Active flagship direction (supersedes earlier HelixCTW-era planning archived in [`archive/pre-organ-era/`](archive/pre-organ-era/))
+**Status:** Active **POC MVP** flagship direction (supersedes earlier HelixCTW-era planning archived in [`archive/pre-organ-era/`](archive/pre-organ-era/))
+**Founding thesis article:** [`BRAVE_NEW_WORLD_II.md`](BRAVE_NEW_WORLD_II.md) *(John M. Santi — "Brave New World II: HelixCTW for Decentralized LLMs, RWAs, and Micropayments. The Future of DataCenters")*
+**POC MVP Scope:** **NO payments. NO privacy yet.** Focus 100% on proving **one perfect Organ** — taking a datacenter and splitting it across shared computers (4 live physical hosts today, optional spinnable guests for control-plane tests, and potential first external collaborator **Mauricio**).
+
 **Ethos (the Big Red Commerce Bank principle):**
 
 > **"We don't want to make a million perfect checks — we want to make *one* perfect check and copy that format a million times."**
@@ -86,20 +89,24 @@ All 10 manifests verified on disk:
   - Live **dual-Preprod `MATCHED`** evidence (`Cardano` + `Midnight`) & 5-way batched `43.20 tADA` settlement.
 - **Status of the "12 VMs":** Confirmed via live check (`virsh list --all` → `NO_LIBVIRT_VMS`) — there are **no persistent 12 VMs** on Terry right now. Terry has a **single proven disposable cold-start guest harness** (`experiments/qwen/guest.py`, 0.483 s boot/shutdown) that we can ramp (`3 → 6 → 12`) in reserved idle windows for control-plane testing only.
 
+- **Collaborator horizon:** **Mauricio** has offered interest in joining with additional resources — a strong candidate for our first **external, independent operator node** (using our outbound-only `architecture/pull_worker.py` with zero inbound port forwarding).
+
 ---
 
-## 5. Build Sequence — "One Perfect Organ" (Slow First, Then Fast, Then Private & Paid)
+## 5. Revised POC MVP Build Sequence — "One Perfect Organ" (No Payments, No Privacy Yet)
 
-We intentionally **decouple** the hard problems so each phase proves one clear claim:
+We intentionally defer **both payments and privacy** so every ounce of focus proves **one perfect, reproducible Organ** first:
 
-| Phase | Goal | What we deliberately ignore | Exit proof |
-| --- | --- | --- | --- |
-| **Phase 1 — True Sharded Organ** *(Next!)* | Split one model (`qwen3:4b`, then a **7B** from Terry) into **separate physical shard files** across `Penelope + Chuck + Terry` (e.g., layers `0–11`, `12–23`, `24–35`). **Delete the other shards from each worker's directory.** | Latency, payments, privacy | **Exact same output** produced when **literally no single worker holds the whole model on disk**. |
-| **Phase 2 — Async Micro-Batch Pipeline** | Push **12+ concurrent requests** through the sharded Organ at once (overlapping users inside the pipe), first on LAN, then with simulated WAN delay (`tc netem delay 30ms`). | Single-prompt speed, payments | Measure true latency vs. throughput curve; prove throughput stays alive despite slow hops. |
-| **Phase 3 — Passive Node Profiler & Organ Builder** | Run `helix-profile` on **Penelope, Chuck, Terry, and Sparkle** to continuously log free RAM/CPU/disk, uptime, and pairwise RTT matrix. | Payments, privacy | Auto-generated **Organ topology JSON** recommending safe shard placement (protecting Terry's PoB server). |
-| **Phase 4 — Chaos & Recovery (with `TestTownAgents`)** | Kill/pause a shard worker mid-batch, inject duplicate receipts, test **Sparkle** as independent observer/auditor + `2-of-3` quorum (`Penelope + Chuck + Sparkle`). | Payments | Clean failover or visible failure — zero silent fallback, zero double-counting. |
-| **Phase 5 — Replicate the Organ** | Stamp out the exact verified Organ blueprint onto a second group of machines (or spinnable guest/remote lab) + route closer prompts to closer Organs. | — | Proven **copy-the-perfect-check** scaling. |
-| **Phase 6 — Privacy (Midnight) & Micropayments (DIDz / Cardano)** | Re-attach the already-proven `job-auth.compact` bounded grants, `receipts.py` Ed25519 chains, `accounting.py` single-fee split, and batched Preprod settlement **around the Organ**. | Mainnet | End-to-end authorized, audited, paid **One Perfect Organ**. |
+| Phase | Goal | Exit proof |
+| --- | --- | --- |
+| **Phase 1 — True Sharded Organ** *(Next!)* | Split one model (`qwen3:4b`, then a **7B** from Terry) into **separate physical shard files** across `Penelope + Chuck + Terry` (e.g., layers `0–11`, `12–23`, `24–35`). **Delete the other shards from each worker's directory.** | **Exact same output** produced when **literally no single worker holds the whole model on disk** — no matter how slow. |
+| **Phase 2 — Async Micro-Batch Pipeline** | Push **12+ concurrent requests** through the sharded Organ simultaneously (overlapping users inside the pipe), first on LAN, then with simulated WAN delay (`tc netem delay 30ms`). | Measured latency vs. throughput curve showing throughput stays alive across slow hops. |
+| **Phase 3 — Passive Node Profiler + External Node (Mauricio)** | Run `helix-profile` on **Penelope, Chuck, Terry, and Sparkle** (free RAM/CPU/disk, uptime, pairwise RTT matrix) to auto-generate Organ topology JSON; enroll one external WAN node (e.g., **Mauricio**) via `pull_worker.py`. | Reproducible Organ manifest + real external-operator telemetry. |
+| **Phase 4 — Chaos, Recovery & Copy the Organ** | Kill/pause a shard worker mid-batch (`TestTownAgents`), verify **Sparkle** as independent observer + `2-of-3` quorum (`Penelope + Chuck + Sparkle`), then stamp the exact verified Organ blueprint onto a second group/lab. | Clean failover or visible failure; zero silent fallback; proven **1 check -> copy N times** format. |
+
+**Explicitly parked for Post-MVP (already prototyped and preserved):**
+- **Privacy & authorization** (Midnight `contracts/job-auth.compact`, local PII sanitization)
+- **Micropayments & fee settlement** (DIDz, `architecture/accounting.py`, Cardano batched payouts)
 
 ---
 
