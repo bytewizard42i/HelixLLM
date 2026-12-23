@@ -1,0 +1,61 @@
+{
+  "any_worker_holds_full_model": false,
+  "hosts": {
+    "shard-0": "penelope",
+    "shard-1": "penelope",
+    "shard-2": "terry"
+  },
+  "model": "qwen3:4b",
+  "peak_rss_mib": {
+    "shard-0": 700.6,
+    "shard-1": 684.0,
+    "shard-2": 1016.7
+  },
+  "phase": "Phase 2 \u2014 Async Micro-Batch Pipeline (True Disk-Sharded Organ)",
+  "results": {
+    "lan_pipelined": {
+      "all_score_digests_exact": true,
+      "all_tokens_exact": true,
+      "batch_seconds": 8.233,
+      "concurrency": 3,
+      "hop_delay_ms": 0,
+      "median_request_seconds": 2.045,
+      "requests": 12,
+      "tokens_per_second": 5.83
+    },
+    "lan_serial": {
+      "all_score_digests_exact": true,
+      "all_tokens_exact": true,
+      "batch_seconds": 18.244,
+      "concurrency": 1,
+      "hop_delay_ms": 0,
+      "median_request_seconds": 1.562,
+      "requests": 12,
+      "tokens_per_second": 2.631
+    },
+    "speedup_lan_pipe_vs_serial": 2.216,
+    "speedup_wan30_pipe_vs_serial": 2.303,
+    "wan30_pipelined": {
+      "all_score_digests_exact": true,
+      "all_tokens_exact": true,
+      "batch_seconds": 8.35,
+      "concurrency": 3,
+      "hop_delay_ms": 30,
+      "median_request_seconds": 2.062,
+      "requests": 12,
+      "tokens_per_second": 5.748
+    },
+    "wan30_serial": {
+      "all_score_digests_exact": true,
+      "all_tokens_exact": true,
+      "batch_seconds": 19.234,
+      "concurrency": 1,
+      "hop_delay_ms": 30,
+      "median_request_seconds": 1.595,
+      "requests": 12,
+      "tokens_per_second": 2.496
+    }
+  },
+  "terry_proof_after": "{\"status\":\"ok\",\"jobsProcessing\":0,\"jobsPending\":0,\"jobCapacity\":1,\"timestamp\":\"2026-12-23 07:10:57.545593784 +00:00:00\"}",
+  "terry_proof_before": "{\"status\":\"ok\",\"jobsProcessing\":0,\"jobsPending\":0,\"jobCapacity\":1,\"timestamp\":\"2026-12-23 07:09:50.862290801 +00:00:00\"}"
+}

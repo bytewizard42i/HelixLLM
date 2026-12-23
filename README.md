@@ -57,6 +57,7 @@ A datacenter doesn't dedicate a whole rack to one user — **model weights are s
 - **Germany:** `tokens_equal=True`, `score_digests_equal=True`, `first=0.62 s`, `decode=5.95 tok/s`
 - **Italy:** `tokens_equal=True`, `score_digests_equal=True`, `first=0.62 s`, `decode=6.23 tok/s`
 - **Terry Proof or Bluff (`9.0.0`):** verified `status: "ok"` before and after (capped `MemoryMax=4G`, `Nice=15`).
+- **Phase 2 (Async Micro-Batch Pipeline, verified live!):** Overlapping 3 users inside ONE loaded shard (`pipe_worker.cpp`, shared weights + separate KV-cache slots) jumped **true sharded Organ throughput** from **`2.63 -> 5.83 tok/s` (`2.22×`)** on LAN and **`2.50 -> 5.75 tok/s` (`2.30×`)** with `+30 ms`/hop simulated WAN delay — **48/48 exact tokens & full score digests**, WAN delay cost only **`1.4%`** throughput! ([`phase2-microbatch-pipeline.json`](experiments/evidence/phase2-microbatch-pipeline.json)).
 - Chuck (`192.168.1.101`) was asleep during this run; re-running [`split_and_run_organ.py`](experiments/organ/split_and_run_organ.py) moves `shard-1.bin` onto Chuck for the full 3-physical-host Organ.
 
 ---
