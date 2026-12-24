@@ -113,6 +113,29 @@ Test a synthetic document with planted fake names/account numbers: verify a loca
 
 ---
 
+## Idea 6 — Phone Mesh Organs ("One Perfect Organ — in Pockets")
+
+### Why phones are stronger than most people think
+- Modern flagship phones carry **8–16 GB of fast unified LPDDR5X RAM (~50–70 GB/s)** — faster memory bandwidth than older desktop DDR4 — plus dedicated NPUs/GPUs (Apple Neural Engine, Snapdragon Hexagon, Metal/Vulkan).
+- Just **15–20 nearby phones** in a room represent **~160–240 GB of pooled fast memory** — enough to hold a **`123B–235B` MoE model** with zero cloud infrastructure.
+- Direct peer-to-peer radios (**Wi-Fi Direct / Wi-Fi Aware / local hotspot**) deliver **`<2–5 ms` RTT and 200–600 Mbps** with **zero cell towers and zero internet**.
+
+### Killer real-world use cases
+1. **Off-grid / disaster emergency AI:** Hurricanes, blackouts, rural areas, search-and-rescue — nearby phones auto-form a local mesh Organ running medical triage, translation, or survival reference models with zero grid and zero overlords.
+2. **"Room Organ" (classrooms, conferences, hospitals, ships):** Everyone in the room pools spare phone RAM over local Wi-Fi to share a local AI with zero API bills and data that never leaves the building.
+3. **Nightstand Mode (Folding@Home for AI):** Phones automatically opt into an Organ *only* when **plugged in, on Wi-Fi, screen off, and below thermal threshold**.
+
+### Honest hurdles & design implications
+- **Battery & heat:** Sustained dense matmuls throttle thin devices — favor charging-only mode for community pools and short bursts for emergencies.
+- **OS background limits:** Android foreground services and Wi-Fi locks are more permissive than iOS background execution.
+- **High churn (people walk away):** Phones leave continuously, making **redundant shard placement** and our Phase 4 **Operation "Oh Shit" recovery** mandatory.
+- **Radio congestion:** Works best with **4–12 fat stages** (or sparse MoE experts) rather than 50+ serial phone hops.
+
+### First small experiment (when ready)
+Run a pure-local profiler check (`helix_profile.py` adapted for battery/thermal/RSSI) across **2–3 Android phones** on a local Wi-Fi hotspot hosting one tiny sharded model (`smollm2:1.7b` or `qwen3:4b`) with zero internet access, plus a deliberate walk-away disconnect drill.
+
+---
+
 ## Suggested Order to Explore After `TestWired`
 
 1. **Idea 5** (local PII sanitizer + `pull_worker.py`) — unlocks real private-document demos immediately without waiting for TEEs.
