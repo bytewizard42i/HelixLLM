@@ -1,19 +1,48 @@
 {
   "any_single_host_can_run_alone": false,
   "bytes_per_hop": 32768,
+  "decoded_text": "The capital of France is a city that is steeped in history, art, fashion, and culture.",
+  "first_3_score_digests_match_single_thread": true,
   "gen_step_seconds": [
-    5.35,
-    3.87,
-    3.89
+    1.96,
+    1.82,
+    1.91,
+    1.78,
+    1.79,
+    1.9,
+    2.86,
+    2.76,
+    2.43,
+    2.47,
+    2.3,
+    2.37,
+    2.33,
+    2.3,
+    2.33,
+    2.36
   ],
   "generated_tokens": [
     264,
     3363,
-    430
+    430,
+    374,
+    32366,
+    291,
+    304,
+    3925,
+    11,
+    1989,
+    11,
+    11401,
+    11,
+    323,
+    7829,
+    13
   ],
   "milestone": "FIRST_70B_THREE_PHYSICAL_HOST_TRUE_SHARDED_ORGAN",
   "model": "llama3.3:70b",
   "network_hops_per_token": 2,
+  "openmp_multithreaded": true,
   "prompt_tokens": [
     128000,
     791,
@@ -25,9 +54,22 @@
   "score_digests": [
     "97e742b1dce77f32ceb3435a9e6a89c28f94fb45e7571de4664680a78d567050",
     "af61c9ce59ad93c229d7705bd50047c8f0707dcb6d0141674cd17443401e260f",
-    "861dc7d84cacc92f615f9933ec79b2eab58e0f2ab8814e28b354164ad0b89794"
+    "861dc7d84cacc92f615f9933ec79b2eab58e0f2ab8814e28b354164ad0b89794",
+    "d6ea97e26701a126eede5d434fff0be83c9ebe73af01f44cc10e39486a2239ad",
+    "b552f3bcb3e461ed545aa9ddbee861f28f0f1ca4d932b4867880b2d0d09e6080",
+    "f929192b8a992420d028386a944bc01e2d6142e9b01a57e9694a0240f4c0b92a",
+    "b731fb0a5cfdb64f18a69df4a17e1ea840fd0b555fbb0420cc44534c20d5521a",
+    "fd1969ea37eb64501d327fd588573a32c8cc6d8d7201d860b97034cae7ec769f",
+    "5f71830be0606ff1d2000a285b2f3149e411ad605c2a0292a84c9dbee46d2f80",
+    "1639b27c7865ab308fd69e8954120f04ce551c3f5ef46d6c0d31147e502cce19",
+    "8acb5456a6c31b0d0a61e94a3e6133175059403ca63c5922bf0cf6ee85c86c34",
+    "4978f80f9aaa9bb398e968b85a32ce42a5a8a8dabe2ffa579be65c6fc4c6ba68",
+    "2da4372ec9f1c465e7aaa26b47e07631748d1fa66c919d1ec38992c7e0d690d2",
+    "4f42bd113d552a3b687ec137916ee9a90d74ca047fc5b73fd6908893209c63e5",
+    "7c1587022d9cd1fcfc4f8948607227c95078e11455d519b472b011d78b76f239",
+    "80dee7c3eaf05da299bca7875a841ab77629f0b9de64b49f3ae8f0c566c54980"
   ],
-  "setup_seconds": 1.63,
+  "setup_seconds": 1.24,
   "shards": [
     {
       "bytes": 6996623616,
@@ -38,7 +80,7 @@
         0,
         12
       ],
-      "peak_rss_mib": 6115.4,
+      "peak_rss_mib": 6118.1,
       "sha256": "ee8792e26cb336ad588cddc6e9053696f95c5614bf873179657ed57174902b72",
       "tensors": 110
     },
@@ -51,7 +93,7 @@
         12,
         56
       ],
-      "peak_rss_mib": 21131.7,
+      "peak_rss_mib": 21137.9,
       "sha256": "07c17bc9b964cae47f3fb0696b631747d99869f95ba0a531cedb5f72bbb1ffe9",
       "tensors": 397
     },
@@ -64,13 +106,13 @@
         56,
         80
       ],
-      "peak_rss_mib": 12752.8,
+      "peak_rss_mib": 12755.6,
       "sha256": "32fac39b8596250909460c2d45819b946d0596139dbbd1d8eef4039775c3a9cb",
       "tensors": 219
     }
   ],
-  "terry_proof_after": "{\"status\":\"ok\",\"jobsProcessing\":0,\"jobsPending\":0,\"jobCapacity\":1,\"timestamp\":\"2026-12-23 19:57:36.937919262 +00:00:00\"}",
-  "terry_proof_before": "{\"status\":\"ok\",\"jobsProcessing\":0,\"jobsPending\":0,\"jobCapacity\":1,\"timestamp\":\"2026-12-23 19:54:55.333588952 +00:00:00\"}",
-  "total_elapsed_seconds": 158.02,
+  "terry_proof_after": "{\"status\":\"ok\",\"jobsProcessing\":0,\"jobsPending\":0,\"jobCapacity\":1,\"timestamp\":\"2026-12-24 00:00:27.01486037 +00:00:00\"}",
+  "terry_proof_before": "{\"status\":\"ok\",\"jobsProcessing\":0,\"jobsPending\":0,\"jobCapacity\":1,\"timestamp\":\"2026-12-23 23:57:53.786758295 +00:00:00\"}",
+  "total_elapsed_seconds": 150.64,
   "total_shards_gib": 39.6
 }

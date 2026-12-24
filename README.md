@@ -75,8 +75,8 @@ A datacenter doesn't dedicate a whole rack to one user — **model weights are s
 | `shard-2.bin` | **Terry** | `[56, 80)` + `rope_freqs` + `output_norm` + `output` | **`12.45 GiB`** | `12.45 GiB` |
 
 - **Prompt:** `"<|begin_of_text|>The capital of France is"` (`[128000, 791, 6864, 315, 9822, 374]`)
-- **Generated tokens:** `[264, 3363, 430]` → **`" a city that"`** *(coherent English!)*
-- **Warm decode speed:** **`3.87–3.89 s/token` (`~0.26 tok/s`)** · setup **`1.63 s`** · cold first prefill **`109.70 s`** (one-time disk page-in of `39.60 GiB`).
+- **Live OpenMP output (16 tokens):** **`"The capital of France is a city that is steeped in history, art, fashion, and culture."`**
+- **Warm decode speed:** **`1.78–1.96 s/token` (`~0.56 tok/s`, `2.2×` faster than single-threaded `3.87 s/token`)** · first 3 full 128,256-element score-vector SHA-256 digests matched single-threaded **byte-for-byte** · setup **`1.24 s`** · cold first prefill **`106.67 s`**.
 - **Terry Proof or Bluff (`9.0.0`):** verified **`status: "ok"`** before and after.
 
 ---

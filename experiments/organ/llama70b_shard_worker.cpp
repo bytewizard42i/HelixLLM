@@ -73,6 +73,7 @@ struct Tensor {
         quantize_row_q8_K(input.data(), packed, columns);
         auto dot = bits == 4 ? ggml_vec_dot_q4_K_q8_K : (bits == 5 ? ggml_vec_dot_q5_K_q8_K : ggml_vec_dot_q6_K_q8_K);
         Values output(rows);
+        #pragma omp parallel for schedule(static) if(rows >= 256)
         for (int i = 0; i < rows; ++i)
             dot(columns, &output[i], 0, data + size_t(i) * stride, 0, packed, 0, 1);
         return output;
