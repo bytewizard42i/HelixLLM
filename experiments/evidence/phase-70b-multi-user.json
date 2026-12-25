@@ -1,0 +1,63 @@
+{
+  "milestone": "70B_MULTI_USER_SHARED_WEIGHT_ORGAN",
+  "model": "llama3.3:70b",
+  "concurrent_users": 3,
+  "gen_tokens_per_user": 8,
+  "total_generated_tokens": 24,
+  "total_elapsed_seconds": 76.2,
+  "france_matches_single_user_byte_for_byte": true,
+  "peak_rss_mib": {
+    "penelope": 6120.0,
+    "chuck": 21144.4,
+    "terry": 12759.3
+  },
+  "results": [
+    {
+      "slot": 0,
+      "name": "slot_0_france",
+      "tokens": [
+        264,
+        3363,
+        430,
+        374,
+        32366,
+        291,
+        304,
+        3925
+      ],
+      "output": "The capital of France is a city that is steeped in history"
+    },
+    {
+      "slot": 1,
+      "name": "slot_1_japan",
+      "tokens": [
+        264,
+        3363,
+        1093,
+        912,
+        1023,
+        11,
+        264,
+        27387
+      ],
+      "output": "The capital of Japan is a city like no other, a fascinating"
+    },
+    {
+      "slot": 2,
+      "name": "slot_2_germany",
+      "tokens": [
+        20437,
+        13,
+        20437,
+        374,
+        264,
+        3363,
+        449,
+        264
+      ],
+      "output": "The capital of Germany is Berlin. Berlin is a city with a"
+    }
+  ],
+  "terry_proof_before": "{\"status\":\"ok\",\"jobsProcessing\":0,\"jobsPending\":0,\"jobCapacity\":1,\"timestamp\":\"2026-12-25 23:37:51.169983635 +00:00:00\"}",
+  "terry_proof_after": "{\"status\":\"ok\",\"jobsProcessing\":0,\"jobsPending\":0,\"jobCapacity\":1,\"timestamp\":\"2026-12-25 23:39:08.878917056 +00:00:00\"}"
+}

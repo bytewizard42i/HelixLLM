@@ -77,6 +77,12 @@ A datacenter doesn't dedicate a whole rack to one user — **model weights are s
 - **Prompt:** `"<|begin_of_text|>The capital of France is"` (`[128000, 791, 6864, 315, 9822, 374]`)
 - **Live OpenMP output (16 tokens):** **`"The capital of France is a city that is steeped in history, art, fashion, and culture."`**
 - **Warm decode speed:** **`1.78–1.96 s/token` (`~0.56 tok/s`, `2.2×` faster than single-threaded `3.87 s/token`)** · first 3 full 128,256-element score-vector SHA-256 digests matched single-threaded **byte-for-byte** · setup **`1.24 s`** · cold first prefill **`106.67 s`**.
+- **Interactive CLI (`ask70b.py`) verified live:** `"The capital of Japan is a city like no other, a fascinating blend of traditional and"`
+- **3-user concurrent shared-weight `70B` verified live (`llama70b_pipe_worker.cpp`, [`phase-70b-multi-user.json`](experiments/evidence/phase-70b-multi-user.json)):**
+  - `SLOT 0:` *"The capital of France is a city that is steeped in history"* (**`FRANCE_BYTE_EXACT_MATCH: True`** — zero KV-cache bleed!)
+  - `SLOT 1:` *"The capital of Japan is a city like no other, a fascinating"*
+  - `SLOT 2:` *"The capital of Germany is Berlin. Berlin is a city with a"*
+  - **Extra RAM for 2 additional concurrent users:** **`+1.9 MiB` Penelope · `+6.5 MiB` Chuck · `+3.7 MiB` Terry** (`+12.1 MiB` total across the whole 39.60 GiB model!) · **`76.2 s` total** (`1.95 s`/pass).
 - **Terry Proof or Bluff (`9.0.0`):** verified **`status: "ok"`** before and after.
 
 ---
