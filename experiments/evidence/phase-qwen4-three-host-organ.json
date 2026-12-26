@@ -1,0 +1,70 @@
+{
+  "milestone": "QWEN4_THREE_HOST_ORGAN",
+  "model": "qwen4:latest",
+  "architecture": "qwen4exp",
+  "total_shards_gib": 33.59,
+  "prompt": "The capital of France is",
+  "generated_tokens": [
+    9338,
+    9338,
+    9338,
+    9338,
+    9338,
+    9338,
+    9338,
+    9338,
+    9338,
+    9338,
+    9338,
+    9338
+  ],
+  "decoded_text": "The capital of France is France France France France France France France France France France France France",
+  "score_digests": [
+    "4c83621f8ddb4c32c4ed48ad4d26e06a188f2fd0e252f5ca0f063bb200806a02",
+    "13f47664bd267e670a0840fc6f79accda80bf9957fbdacdbb635919d1b66bcd2",
+    "b7a421bf521dbfce225477b043e2b373476875ee603f0a27386b56f463956e23",
+    "3de5acfcd328421e87d9698852c9f84a28b297136d5e6f35d158c035b8b0308b",
+    "97e43cb513a36771e8fe5f4482e16412edfbd81c047cdf61d44ff2c362a5cf77",
+    "95c7ae06fb22484325c201cc3d4cb6e384b7be02677bfe13cae13455cff0b453",
+    "7f7c742116efa9abb944c379b34e4d654cb7c5ac5f37dd1eb6687590f3c9db6e",
+    "4017ab0420b6af5d8edb05b8add10b71254d69bf72850cba3d51477bb9f4d3f7",
+    "13ab6c1c8b63e34db168af446236f285f7d66137a753831af2766502a88b7903",
+    "c71751a9f79172d374787787934861333917f362b4556be12d9aae8595210c23",
+    "b42ce05bba30d00a5ab47839838fce55b4c5ea60701a3f6eb2e08594be108fc6",
+    "d06a1087e36f6c137353d5f4b8da0856e61c965a3c25b50f0d6ae754e818b009"
+  ],
+  "gen_step_seconds": [
+    2.846,
+    1.275,
+    1.354,
+    1.393,
+    1.01,
+    1.639,
+    3.28,
+    1.374,
+    1.167,
+    1.212,
+    1.185,
+    1.082
+  ],
+  "total_seconds": 27.04,
+  "peak_rss_mib": {
+    "terry_ngram": 5.0,
+    "penelope": 1279.7,
+    "chuck": 2537.5
+  },
+  "terry_proof_before": {
+    "status": "ok",
+    "jobsProcessing": 0,
+    "jobsPending": 0,
+    "jobCapacity": 1,
+    "timestamp": "2026-12-26 22:02:51.178897503 +00:00:00"
+  },
+  "terry_proof_after": {
+    "status": "ok",
+    "jobsProcessing": 0,
+    "jobsPending": 0,
+    "jobCapacity": 1,
+    "timestamp": "2026-12-26 22:03:19.394388015 +00:00:00"
+  }
+}
