@@ -419,6 +419,9 @@ int main(int argc, char **argv) {
 
     std::vector<float> res_hc(HC_DIM), mixed(N_EMBD), blk_out(N_EMBD), ffn_out(N_EMBD);
     std::vector<float> ple_emb(PLE_DIM), logits(N_VOCAB);
+    // PLE dilated causal conv history for layer 1: (kern-1)*dilation = (4-1)*3 = 9 frames of HC_DIM
+    static constexpr int PLE_KERN = 4, PLE_DIL = 3, PLE_HIST = (PLE_KERN - 1) * PLE_DIL;
+    std::vector<float> ple_conv_hist(is_first ? (size_t)PLE_HIST * HC_DIM : 0, 0.0f);
     float inject[HC];
 
     while (true) {
@@ -461,7 +464,39 @@ int main(int argc, char **argv) {
 
         for (int il = layer_start; il < std::min(layer_end, N_TRUNK); ++il) {
             const std::string p = "blk." + std::to_string(il) + ".";
-            (void)PLE_LAYER;  // PLE projection weights hook ready for next verification pass
+            if (il == PLE_LAYER && is_first && sc.has(p + "ple_key.weight")) {
+                // Exact PLE fusion (qwen4exp.cpp:1793-1875)
+                std::vector<float> pkey(HC_DIM), pval(N_EMBD), pkn(HC_DIM), pqn(HC_DIM), pgated(HC_DIM), pnorm(HC_DIM);
+                matvec(sc.base, sc.get(p + "ple_key.weight"), ple_emb.data(), pkey.data(), HC_DIM, PLE_DIM);
+                matvec(sc.base, sc.get(p + "ple_value.weight"), ple_emb.data(), pval.data(), N_EMBD, PLE_DIM);
+                const float *w_nk = sc.f32(p + "ple_norm_key.weight");
+                const float *w_nq = sc.f32(p + "ple_norm_query.weight");
+                const float *w_nc = sc.f32(p + "ple_norm_conv.weight");
+                const float inv_sq = 1.0f / std::sqrt((float)N_EMBD);
+                for (int c = 0; c < HC; ++c) {
+                    rms_norm(pkey.data() + c * N_EMBD, w_nk + c * N_EMBD, pkn.data() + c * N_EMBD, N_EMBD);
+                    rms_norm(res_hc.data() + c * N_EMBD, w_nq + c * N_EMBD, pqn.data() + c * N_EMBD, N_EMBD);
+                    float s = 0.0f;
+                    for (int i = 0; i < N_EMBD; ++i) s += pkn[c * N_EMBD + i] * pqn[c * N_EMBD + i];
+                    s *= inv_sq;
+                    const float mag = std::sqrt(std::max(std::fabs(s), 1e-6f));
+                    const float gate = sigmoid((s >= 0.0f ? 1.0f : -1.0f) * mag);
+                    for (int i = 0; i < N_EMBD; ++i) pgated[c * N_EMBD + i] = pval[i] * gate;
+                    rms_norm(pgated.data() + c * N_EMBD, w_nc + c * N_EMBD, pnorm.data() + c * N_EMBD, N_EMBD);
+                }
+                const uint16_t *cw = reinterpret_cast<const uint16_t *>(sc.base + sc.get(p + "ple_conv1d.weight").offset);
+                for (int ch = 0; ch < HC_DIM; ++ch) {
+                    float acc = f16_to_f32(cw[ch * PLE_KERN + (PLE_KERN - 1)]) * pnorm[ch];
+                    for (int k = 0; k < PLE_KERN - 1; ++k) {
+                        const int hist_idx = PLE_HIST - (PLE_KERN - 1 - k) * PLE_DIL;
+                        acc += f16_to_f32(cw[ch * PLE_KERN + k]) * ple_conv_hist[(size_t)hist_idx * HC_DIM + ch];
+                    }
+                    res_hc[ch] += acc;
+                }
+                // Shift causal conv history left by 1 frame and store pnorm at the tail
+                std::memmove(ple_conv_hist.data(), ple_conv_hist.data() + HC_DIM, (size_t)(PLE_HIST - 1) * HC_DIM * sizeof(float));
+                std::memcpy(ple_conv_hist.data() + (size_t)(PLE_HIST - 1) * HC_DIM, pnorm.data(), HC_DIM * sizeof(float));
+            }
             hc_mix(sc, res_hc.data(), p + "hc_attn_norm.weight", p + "hc_attn_down_inject.weight", p + "hc_attn_up.weight", mixed.data(), inject);
 
             if ((il + 1) % FULL_ATTN_INTERVAL != 0) {
