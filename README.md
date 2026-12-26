@@ -26,7 +26,7 @@
 >
 > **POC MVP ethos (Big Red Commerce Bank principle):** *"We don't want to make a million perfect checks — we want to make **one** perfect check and copy that format a million times."*
 >
-> **Current focus (`2026-12-22`):** **No payments. No privacy yet.** First build **one perfect Organ** — a reproducible, self-profiling, truly disk-sharded multi-computer LLM module where **no single worker holds the whole model on disk** — then hide latency with micro-batching, form regional low-RTT Organs, add an external node (**Mauricio**), and finally re-attach our already-prototyped Midnight privacy and DIDz/Cardano micropayments. Read [**`docs/ONE_PERFECT_ORGAN.md`**](docs/ONE_PERFECT_ORGAN.md).
+> **Current focus (`2026-12-26`):** **No payments. No privacy yet.** All **4/4 One Perfect Organ POC MVP phases** are verified live on `qwen3:4b`, **`Llama 3.3 70B` (`39.60 GiB`)** runs live across 3 physical hosts (including **3 concurrent users** for just **`+12.1 MiB`** extra RAM!), and **`Qwen4-35B-A3B` (`33.590 GiB` hybrid SSM + MoE + n-gram)** is extracted, running live across 3 hosts at **`~1.0–1.4 s/token`** in **`~4.4 GiB` total RAM** (math-parity pass WIP). Companion node-operator UI lives in the private `HelixLLM-interface` repo. Read [**`docs/ONE_PERFECT_ORGAN.md`**](docs/ONE_PERFECT_ORGAN.md).
 
 > **TestWired** · Ember V_1 uses synthetic public workloads and free test networks. No Mainnet deployment or real customer payments.
 
@@ -87,6 +87,23 @@ A datacenter doesn't dedicate a whole rack to one user — **model weights are s
 
 ---
 
+## Next-Gen Hybrid MoE: `Qwen4-35B-A3B` (`qwen4exp`, `33.590 GiB`, parity WIP)
+
+On `2026-12-26`, we extracted and ran **`qwen4:latest`** (`912` tensors, `40` trunk layers: `30` linear Gated DeltaNet SSM + `10` full GQA attention, **`256/8` sparse MoE**, Hyper-Connections, `1M` context, `Apache 2.0`) by **separating the dictionary from the thinking** ([`docs/QWEN4_ORGAN_ARCHITECTURE.md`](docs/QWEN4_ORGAN_ARCHITECTURE.md)):
+
+| Shard | Physical Host | Contents | Verified Size | Live Peak RAM (`VmHWM`) |
+| --- | --- | --- | ---: | ---: |
+| `qwen4-ngram.bin` | **Terry** *(or Sparkle)* | `per_layer_token_embd.weight` (`Q5_0`, **pure lookup — zero matmul!**) | **`13.113 GiB`** (`39%`) | **`5.0 MiB`** |
+| `qwen4-shard-0.bin` | **Penelope** | `token_embd` + layers `[0, 14)` + PLE layer 1 | **`7.101 GiB`** | **`1.37 GiB`** |
+| `qwen4-shard-1.bin` | **Chuck** | layers `[14, 40)` + `output` + `hc` | **`13.376 GiB`** | **`3.01 GiB`** |
+
+- **Speed:** **`1.12–1.74 s/token`** (`1.01 s/token` best observed) with tiny **`8 KB`/hop** transfers (**`4×` smaller** than `Llama 3.3 70B`!).
+- **Total resident RAM:** only **`~3.7–4.4 GiB`** across all 3 PCs (`~9×` less than dense `70B`!).
+- **Terry Proof or Bluff (`9.0.0`):** verified **`status: "ok"`** before and after.
+- **Honest status (WIP):** First-draft `qwen4_shard_worker.cpp` produces finite logits and progressed from `"France France..."` → `"France is France is..."` after fixing packed `[Q | gate]` attention heads; remaining math-parity debugging against `llama.cpp`'s `qwen4exp.cpp` continues before retiring `llama3.3:70b`. Evidence: [`phase-qwen4-three-host-organ.json`](experiments/evidence/phase-qwen4-three-host-organ.json).
+
+---
+
 ## Earlier baseline: Replicated full models
 
 Before pivoting to **One Perfect Organ** (Strategy A: true sharding), we benchmarked **Strategy B** (full weights on every machine, splitting concurrent requests across 1 -> 2 -> 3 -> 4 physical hosts). On a 12-request queue, adding a slower fourth machine (`Sparkle`) initially slowed the batch from `5.64 s` to `6.51 s` (straggler effect); **tail-aware scheduling** cut it to **`4.79 s` (`10.04 tok/s`, `1.76×`)**.
@@ -133,12 +150,12 @@ Both **privacy/authorization** and **micropayments/settlement** are **intentiona
 
 ---
 
-## Open questions (POC MVP roadmap)
+## Current roadmap (next milestones)
 
-1. **Move `shard-1.bin` onto Chuck** — complete the 3-physical-host True Sharded Organ (and repeat with one of the **7B** models stored on Terry).
-2. **Phase 2 — Async micro-batch pipeline:** Overlap 12+ requests inside the sharded Organ on LAN and under simulated WAN delay (`tc netem delay 30ms`).
-3. **Phase 3 — Passive node profiler (`helix-profile`) + external node:** Log real free RAM/CPU/disk, uptime, and pairwise RTT over 7–30 days; onboard **Mauricio** via outbound-only [`pull_worker.py`](architecture/pull_worker.py).
-4. **Phase 4 — Chaos, recovery & copy the Organ:** Test mid-batch shard loss with `TestTownAgents`, verify with `Sparkle` as independent observer, then replicate the verified Organ blueprint.
+- **Done:** All **4/4 One Perfect Organ POC MVP phases** on `qwen3:4b` (true 3-host disk shard, micro-batch pipeline, passive profiler/auto-builder, `SIGKILL` chaos/recovery + blueprint) and **live 3-host `Llama 3.3 70B`** (single-user + 3 concurrent users for `+12.1 MiB` extra RAM).
+1. **Finish `Qwen4-35B-A3B` math parity** (`qwen4_shard_worker.cpp`) so it generates clean, coherent sentences at `~1 s/token` in `~4 GiB` total RAM — then retire `llama3.3:70b` weights/shards if desired (keeping all `phase-70b-*.json` receipts).
+2. **Onboard an external independent operator (Mauricio):** Use [`docs/MAURICIO_ONBOARDING.md`](docs/MAURICIO_ONBOARDING.md) + outbound-only [`pull_worker.py`](architecture/pull_worker.py) to move from *distributed* (1 house/operator) to truly *decentralized* and unlock **`123B`** / **`DeepSeek-V4-Flash` (3-bit, `103 GB`)**.
+3. **Node operator UI (`HelixLLM-interface`):** Evolve the local-only dashboard (capacity profiler, share limits, peer probe, `Ask My Organ`) before re-attaching Post-MVP **Midnight privacy** and **batched Cardano micropayments** (ADR-012 / ADR-014).
 
 ---
 
@@ -151,6 +168,7 @@ python3 -B experiments/qwen/verify.py                                          #
 python3 -B experiments/qwen/burst.py --verify experiments/evidence/penelope-burst.json
 python3 -B experiments/qwen/two_host_burst.py verify experiments/evidence/penelope-chuck-burst.json
 python3 -B -m unittest discover -s experiments/qwen -v                         # 19/19
+python3 -B -m unittest discover -s experiments/organ -v                        # organ_builder tests
 python3 -B -m unittest discover -s architecture -v                             # 19/19
 python3 -B -m unittest discover -s anchors -v                                  # 7/7
 (cd contracts && npm test)                                                     # 6/6 (Compact 0.29 / runtime 0.22.0)
@@ -166,7 +184,7 @@ python3 -B scripts/full_testwired_showcase.py                                  #
 | Start here | Explore further |
 | --- | --- |
 | [**One Perfect Organ (POC MVP goal & theory)**](docs/ONE_PERFECT_ORGAN.md) | [**Brave New World II (founding thesis)**](docs/BRAVE_NEW_WORLD_II.md) · [Model size ladder](docs/MODEL_SIZE_LADDER.md) · [Breakthrough ideas](docs/BREAKTHROUGH_IDEAS.md) |
-| [Meet Ember](docs/EMBER_V_1.md) | [Model comparison](docs/COMPUTE.md) · [Terry hosting plan](docs/TERRY_COMPUTE_PLAN.md) |
+| [Meet Ember](docs/EMBER_V_1.md) | [Qwen4 Organ architecture](docs/QWEN4_ORGAN_ARCHITECTURE.md) · [Mauricio onboarding](docs/MAURICIO_ONBOARDING.md) · [Model comparison](docs/COMPUTE.md) · [Terry hosting plan](docs/TERRY_COMPUTE_PLAN.md) |
 | [Scientific report](docs/SCIENTIFIC_REPORT.md) | [Lab instructions](experiments/qwen/README.md) · [Compute first](docs/COMPUTE_FIRST.md) |
 | [Architecture decisions (ADR-001..014)](docs/ARCHITECTURE_DECISIONS.md) | [TestWired plan](docs/TESTWIRED_PLAN.md) · [Indexer feasibility](docs/INDEXER_FEASIBILITY.md) |
 | [Pre-Organ archive](docs/archive/pre-organ-era/README.md) | Older HelixCTW-era planning, 12-node proposal, RWA screen, gateway & memory docs |

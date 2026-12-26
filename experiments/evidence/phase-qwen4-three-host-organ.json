@@ -6,65 +6,65 @@
   "prompt": "The capital of France is",
   "generated_tokens": [
     9338,
+    369,
     9338,
+    369,
     9338,
+    369,
     9338,
+    369,
     9338,
+    369,
     9338,
-    9338,
-    9338,
-    9338,
-    9338,
-    9338,
-    9338
+    369
   ],
-  "decoded_text": "The capital of France is France France France France France France France France France France France France",
+  "decoded_text": "The capital of France is France is France is France is France is France is France is",
   "score_digests": [
-    "4c83621f8ddb4c32c4ed48ad4d26e06a188f2fd0e252f5ca0f063bb200806a02",
-    "13f47664bd267e670a0840fc6f79accda80bf9957fbdacdbb635919d1b66bcd2",
-    "b7a421bf521dbfce225477b043e2b373476875ee603f0a27386b56f463956e23",
-    "3de5acfcd328421e87d9698852c9f84a28b297136d5e6f35d158c035b8b0308b",
-    "97e43cb513a36771e8fe5f4482e16412edfbd81c047cdf61d44ff2c362a5cf77",
-    "95c7ae06fb22484325c201cc3d4cb6e384b7be02677bfe13cae13455cff0b453",
-    "7f7c742116efa9abb944c379b34e4d654cb7c5ac5f37dd1eb6687590f3c9db6e",
-    "4017ab0420b6af5d8edb05b8add10b71254d69bf72850cba3d51477bb9f4d3f7",
-    "13ab6c1c8b63e34db168af446236f285f7d66137a753831af2766502a88b7903",
-    "c71751a9f79172d374787787934861333917f362b4556be12d9aae8595210c23",
-    "b42ce05bba30d00a5ab47839838fce55b4c5ea60701a3f6eb2e08594be108fc6",
-    "d06a1087e36f6c137353d5f4b8da0856e61c965a3c25b50f0d6ae754e818b009"
+    "279f0902ecf5186c888048d5dca277d9094cc2e196107884a0ca22cd04d975b7",
+    "072910dcd63b0dd3b97c1cd15d31affbbf5f04cbeba49633dfd2f5074e9b9016",
+    "743d4a6e25b0312a90ae991922e77e5a80261ff06dc449603d563a87469a13c0",
+    "d94f7e1b83d088eac3b801fee02833b85dd0f2285eafdb5f89a8c6eb4564d79c",
+    "027fb04ac9e1a1330ac32d8ec2999b24620ea30c4fd0736f43d2a4cf9120a67a",
+    "9deebc3760d9e728537b3aa387e28d7fde5a12f720d4c4ba990fbe4d301a0c5a",
+    "f21676f917582b0afe155dc935278a232f32a4cd6bb4d91dbe2b2584fbe608b9",
+    "4fc688c41047b26fd2bd05d62f9decd9f6394e343c44ef1a9a7ddb768f7bd816",
+    "3a866a2b056c975e622406fa7636dcd3875e9f7904694cb282e8975806f0c45f",
+    "834fca97650a8e3134990fe4f30fdd7c01a77936ab098e8c8ab73967b50ca7a6",
+    "12b5208995b1181c220fe59bcabf1476d1f9ba58c4a9ee89c1fe5fc2d6553894",
+    "d834db0fbefb49abee424e0e01a45f3b741a5b1c4e9275af1bb627cbdb2867ae"
   ],
   "gen_step_seconds": [
-    2.846,
-    1.275,
-    1.354,
-    1.393,
-    1.01,
-    1.639,
-    3.28,
-    1.374,
-    1.167,
-    1.212,
-    1.185,
-    1.082
+    3.199,
+    2.681,
+    1.768,
+    1.681,
+    1.603,
+    1.343,
+    1.737,
+    1.565,
+    1.117,
+    1.862,
+    1.481,
+    1.327
   ],
-  "total_seconds": 27.04,
+  "total_seconds": 38.82,
   "peak_rss_mib": {
     "terry_ngram": 5.0,
-    "penelope": 1279.7,
-    "chuck": 2537.5
+    "penelope": 1404.8,
+    "chuck": 3086.1
   },
   "terry_proof_before": {
     "status": "ok",
     "jobsProcessing": 0,
     "jobsPending": 0,
     "jobCapacity": 1,
-    "timestamp": "2026-12-26 22:02:51.178897503 +00:00:00"
+    "timestamp": "2026-12-26 22:20:44.138266175 +00:00:00"
   },
   "terry_proof_after": {
     "status": "ok",
     "jobsProcessing": 0,
     "jobsPending": 0,
     "jobCapacity": 1,
-    "timestamp": "2026-12-26 22:03:19.394388015 +00:00:00"
+    "timestamp": "2026-12-26 22:21:23.854983794 +00:00:00"
   }
 }

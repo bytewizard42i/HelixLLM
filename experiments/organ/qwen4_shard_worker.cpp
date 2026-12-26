@@ -557,15 +557,20 @@ int main(int argc, char **argv) {
                 }
                 matvec(sc.base, sc.get(p + "ssm_out.weight"), ssm_y.data(), blk_out.data(), N_EMBD, SSM_D_INNER);
             } else {
-                // Full GQA Attention layer
-                std::vector<float> q(ATTN_Q_DIM), k(ATTN_KV_DIM), v(ATTN_KV_DIM);
-                matvec(sc.base, sc.get(p + "attn_q.weight"), mixed.data(), q.data(), ATTN_Q_DIM, N_EMBD);
+                // Full GQA Attention layer (qwen4exp.cpp:1345-1414)
+                // attn_q.weight packs [Q (256) | gate (256)] per head -> 16 * 512 = 8192 rows!
+                std::vector<float> q_full(ATTN_Q_DIM * 2), q(ATTN_Q_DIM), q_gate(ATTN_Q_DIM), k(ATTN_KV_DIM), v(ATTN_KV_DIM);
+                matvec(sc.base, sc.get(p + "attn_q.weight"), mixed.data(), q_full.data(), ATTN_Q_DIM * 2, N_EMBD);
                 matvec(sc.base, sc.get(p + "attn_k.weight"), mixed.data(), k.data(), ATTN_KV_DIM, N_EMBD);
                 matvec(sc.base, sc.get(p + "attn_v.weight"), mixed.data(), v.data(), ATTN_KV_DIM, N_EMBD);
+                for (int h = 0; h < ATTN_Q_HEADS; ++h) {
+                    std::memcpy(q.data() + h * ATTN_HEAD_DIM, q_full.data() + h * ATTN_HEAD_DIM * 2, ATTN_HEAD_DIM * sizeof(float));
+                    std::memcpy(q_gate.data() + h * ATTN_HEAD_DIM, q_full.data() + h * ATTN_HEAD_DIM * 2 + ATTN_HEAD_DIM, ATTN_HEAD_DIM * sizeof(float));
+                }
                 const float *qn = sc.f32(p + "attn_q_norm.weight"), *kn = sc.f32(p + "attn_k_norm.weight");
                 for (int h = 0; h < ATTN_Q_HEADS; ++h) rms_norm(q.data() + h * ATTN_HEAD_DIM, qn, q.data() + h * ATTN_HEAD_DIM, ATTN_HEAD_DIM);
                 for (int h = 0; h < ATTN_KV_HEADS; ++h) rms_norm(k.data() + h * ATTN_HEAD_DIM, kn, k.data() + h * ATTN_HEAD_DIM, ATTN_HEAD_DIM);
-                // Partial RoPE on first ROPE_DIM elements
+                // Partial NeoX RoPE on first ROPE_DIM elements
                 for (int i = 0; i < ROPE_DIM / 2; ++i) {
                     const float freq = 1.0f / std::pow(ROPE_BASE, (float)(2 * i) / (float)ROPE_DIM);
                     const float ca = std::cos((float)pos * freq), sa = std::sin((float)pos * freq);
@@ -605,6 +610,8 @@ int main(int argc, char **argv) {
                         for (int d = 0; d < ATTN_HEAD_DIM; ++d) ao[h * ATTN_HEAD_DIM + d] += w * vt[d];
                     }
                 }
+                // Per-head sigmoid output gate (qwen4exp.cpp:1404-1407)
+                for (int i = 0; i < ATTN_Q_DIM; ++i) ao[i] *= sigmoid(q_gate[i]);
                 matvec(sc.base, sc.get(p + "attn_output.weight"), ao.data(), blk_out.data(), N_EMBD, ATTN_Q_DIM);
             }
             hc_combine(res_hc.data(), blk_out.data(), inject);
