@@ -26,7 +26,7 @@
 >
 > **POC MVP ethos (Big Red Commerce Bank principle):** *"We don't want to make a million perfect checks — we want to make **one** perfect check and copy that format a million times."*
 >
-> **Current focus (`2026-12-26`):** **No payments. No privacy yet.** All **4/4 One Perfect Organ POC MVP phases** are verified live on `qwen3:4b`, **`Llama 3.3 70B` (`39.60 GiB`)** runs live across 3 physical hosts (including **3 concurrent users** for just **`+12.1 MiB`** extra RAM!), and **`Qwen4-35B-A3B` (`33.590 GiB` hybrid SSM + MoE + n-gram)** is extracted, running live across 3 hosts at **`~1.0–1.4 s/token`** in **`~4.4 GiB` total RAM** (math-parity pass WIP). Companion node-operator UI lives in the private `HelixLLM-interface` repo. Read [**`docs/ONE_PERFECT_ORGAN.md`**](docs/ONE_PERFECT_ORGAN.md).
+> **Current focus (`2026-12-26`):** **No payments. No privacy yet.** All **4/4 One Perfect Organ POC MVP phases** are verified live on `qwen3:4b`, **`Llama 3.3 70B` (`39.60 GiB`)** runs live across 3 physical hosts (including **3 concurrent users** for just **`+12.1 MiB`** extra RAM!), and **`Qwen4-35B-A3B` (`33.590 GiB` hybrid SSM + MoE + n-gram)** is **VERIFIED LIVE** across 3 hosts — saying **`"The capital of France is Paris."`** at **`1.49–2.55 s/token`** in only **`5.7 GiB` total RAM**! Companion node-operator UI lives in the private `HelixLLM-interface` repo. Read [**`docs/ONE_PERFECT_ORGAN.md`**](docs/ONE_PERFECT_ORGAN.md).
 
 > **TestWired** · Ember V_1 uses synthetic public workloads and free test networks. No Mainnet deployment or real customer payments.
 
@@ -87,20 +87,21 @@ A datacenter doesn't dedicate a whole rack to one user — **model weights are s
 
 ---
 
-## Next-Gen Hybrid MoE: `Qwen4-35B-A3B` (`qwen4exp`, `33.590 GiB`, parity WIP)
+## Next-Gen Hybrid MoE: `Qwen4-35B-A3B` (`qwen4exp`, `33.590 GiB`) — VERIFIED LIVE!
 
 On `2026-12-26`, we extracted and ran **`qwen4:latest`** (`912` tensors, `40` trunk layers: `30` linear Gated DeltaNet SSM + `10` full GQA attention, **`256/8` sparse MoE**, Hyper-Connections, `1M` context, `Apache 2.0`) by **separating the dictionary from the thinking** ([`docs/QWEN4_ORGAN_ARCHITECTURE.md`](docs/QWEN4_ORGAN_ARCHITECTURE.md)):
 
 | Shard | Physical Host | Contents | Verified Size | Live Peak RAM (`VmHWM`) |
 | --- | --- | --- | ---: | ---: |
 | `qwen4-ngram.bin` | **Terry** *(or Sparkle)* | `per_layer_token_embd.weight` (`Q5_0`, **pure lookup — zero matmul!**) | **`13.113 GiB`** (`39%`) | **`5.0 MiB`** |
-| `qwen4-shard-0.bin` | **Penelope** | `token_embd` + layers `[0, 14)` + PLE layer 1 | **`7.101 GiB`** | **`1.37 GiB`** |
-| `qwen4-shard-1.bin` | **Chuck** | layers `[14, 40)` + `output` + `hc` | **`13.376 GiB`** | **`3.01 GiB`** |
+| `qwen4-shard-0.bin` | **Penelope** | `token_embd` + layers `[0, 14)` + PLE layer 1 | **`7.101 GiB`** | **`1.86 GiB`** |
+| `qwen4-shard-1.bin` | **Chuck** | layers `[14, 40)` + `output` + `hc` | **`13.376 GiB`** | **`3.79 GiB`** |
 
-- **Speed:** **`1.12–1.74 s/token`** (`1.01 s/token` best observed) with tiny **`8 KB`/hop** transfers (**`4×` smaller** than `Llama 3.3 70B`!).
-- **Total resident RAM:** only **`~3.7–4.4 GiB`** across all 3 PCs (`~9×` less than dense `70B`!).
-- **Terry Proof or Bluff (`9.0.0`):** verified **`status: "ok"`** before and after.
-- **Honest status (WIP):** First-draft `qwen4_shard_worker.cpp` produces finite logits and progressed from `"France France..."` → `"France is France is..."` after fixing packed `[Q | gate]` attention heads; remaining math-parity debugging against `llama.cpp`'s `qwen4exp.cpp` continues before retiring `llama3.3:70b`. Evidence: [`phase-qwen4-three-host-organ.json`](experiments/evidence/phase-qwen4-three-host-organ.json).
+- **Live 16-token output:** **`"The capital of France is Paris. The capital of France is not London. In the context of formal"`**
+- **Speed:** **`1.49–2.55 s/token`** with tiny **`8 KB`/hop** transfers (**`4×` smaller** than `Llama 3.3 70B`!).
+- **Total resident RAM:** only **`5.7 GiB`** across all 3 PCs (`~7×` less than dense `70B`!).
+- **Root-cause fixes verified against `llama.cpp` source:** PLE residual returns `hidden + gated_value + silu(conv_out)` (`qwen4exp.cpp:1876`), and `gated_delta_net` maps value head `v` to key head **`v % 16`** (not `v / 2`).
+- **Terry Proof or Bluff (`9.0.0`):** verified **`status: "ok"`** before and after. Evidence: [`phase-qwen4-three-host-organ.json`](experiments/evidence/phase-qwen4-three-host-organ.json).
 
 ---
 
@@ -162,8 +163,8 @@ Today we take existing monolithic models and split them across **one Organ**. Ev
 
 ## Current roadmap (next milestones)
 
-- **Done:** All **4/4 One Perfect Organ POC MVP phases** on `qwen3:4b` (true 3-host disk shard, micro-batch pipeline, passive profiler/auto-builder, `SIGKILL` chaos/recovery + blueprint) and **live 3-host `Llama 3.3 70B`** (single-user + 3 concurrent users for `+12.1 MiB` extra RAM).
-1. **Finish `Qwen4-35B-A3B` math parity** (`qwen4_shard_worker.cpp`) so it generates clean, coherent sentences at `~1 s/token` in `~4 GiB` total RAM — then retire `llama3.3:70b` weights/shards if desired (keeping all `phase-70b-*.json` receipts).
+- **Done:** All **4/4 One Perfect Organ POC MVP phases** on `qwen3:4b`, **live 3-host `Llama 3.3 70B`** (single-user + 3 concurrent users for `+12.1 MiB` extra RAM), and **live 3-host `Qwen4-35B-A3B`** (`"The capital of France is Paris."`, `5.7 GiB` total RAM, `1.49–2.55 s/token`).
+1. **Byte-level logit parity vs. `llama.cpp` (`llama-eval-callback`)** on Chuck — gold-standard check before optionally retiring `llama3.3:70b` weights/shards (keeping all `phase-70b-*.json` receipts).
 2. **Onboard an external independent operator (Mauricio):** Use [`docs/MAURICIO_ONBOARDING.md`](docs/MAURICIO_ONBOARDING.md) + outbound-only [`pull_worker.py`](architecture/pull_worker.py) to move from *distributed* (1 house/operator) to truly *decentralized* and unlock **`123B`** / **`DeepSeek-V4-Flash` (3-bit, `103 GB`)**.
 3. **Node operator UI (`HelixLLM-interface`):** Evolve the local-only dashboard (capacity profiler, share limits, peer probe, `Ask My Organ`) before re-attaching Post-MVP **Midnight privacy** and **batched Cardano micropayments** (ADR-012 / ADR-014).
 

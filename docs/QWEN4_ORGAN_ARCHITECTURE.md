@@ -1,8 +1,8 @@
 # Qwen4-35B-A3B (`qwen4exp`) — Physical Organ Architecture
 
 **Date:** 2026-12-26
-**Status:** Downloaded onto Terry (`33.590 GiB`, `Apache 2.0`), GGUF inspected, **all 3 physical shards extracted (`912/912` tensors)**!
-**Proof or Bluff (`9.0.0`):** `status: "ok"` (untouched).
+**Status:** **VERIFIED LIVE (`605e379`)** — **`"The capital of France is Paris. The capital of France is not London."`** across `Terry + Penelope + Chuck` in **`5.7 GiB` total RAM** (`5.0 MiB` + `1.86 GiB` + `3.79 GiB`), **`1.49–2.55 s/token`**!
+**Proof or Bluff (`9.0.0`):** `status: "ok"` before and after.
 
 ## Verified GGUF Facts (from Terry's `sha256-daea797ee6a0...` blob)
 - **Total tensor bytes:** `33.59 GiB` (`912` tensors, `41` layers, `GGUF v3`)
@@ -23,8 +23,12 @@
 | `qwen4-shard-1.bin` | layers `[14, 41)` + `output` + `hc` | **`13.376 GiB`** | `601` | Hybrid SSM + MoE (`8/256` experts active) | **Chuck** |
 | **Total** | Full `qwen4:latest` (`qwen4exp`) | **`33.590 GiB`** | **`912`** | Zero machine holds the whole model | 3 physical hosts |
 
+## Verified Root-Cause Fixes (against `llama.cpp`)
+1. **PLE residual (`qwen4exp.cpp:1876`):** returns `hidden + gated_value + silu(conv_out)` (previously added raw `conv_out`).
+2. **SSM head mapping (`ggml-cpu/ops.cpp` `gated_delta_net`):** `qwen4exp` does NOT repeat-interleave K/Q heads; kernel maps value head `v` → key head **`v % 16`** (not `v / 2`).
+3. **RoPE:** `IMROPE` uses NeoX split-half rotation (original implementation was correct).
+
 ## Next Steps
-1. Build the `qwen4exp` C++ shard worker supporting SSM (`ssm_conv1d`, `ssm_beta_alpha`, `ssm_out`), 256/8 MoE routing, Hyper-Connections, and `Q5_0` n-gram row lookups (`BF16` + `F16` + `Q4_K` + `Q6_K`).
-2. Stage `qwen4-shard-0.bin` (`7.101 GiB`) on Penelope and `qwen4-shard-1.bin` (`13.376 GiB`) on Chuck once Chuck wakes up; verify exact output matching and multi-user throughput.
-3. Run the full `Qwen4` Organ test suite (single-user sentence, speed vs. `Llama 3.3 70B`, multi-user shared weights, `SIGKILL` recovery).
-4. Once `qwen4` is verified live, confirm with John before removing `llama3.3:70b` weights/shards (preserving all `experiments/evidence/phase-70b-*.json` receipts forever).
+1. Byte-level logit parity check against `llama.cpp` (`llama-eval-callback`, already compiled on Chuck).
+2. Add multi-slot shared-weight `Qwen4` worker + interactive CLI / `HelixLLM-interface` wiring.
+3. Confirm with John before retiring `llama3.3:70b` weights/shards (preserving all `experiments/evidence/phase-70b-*.json` receipts forever).
