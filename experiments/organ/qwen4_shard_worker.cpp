@@ -491,7 +491,8 @@ int main(int argc, char **argv) {
                         const int hist_idx = PLE_HIST - (PLE_KERN - 1 - k) * PLE_DIL;
                         acc += f16_to_f32(cw[ch * PLE_KERN + k]) * ple_conv_hist[(size_t)hist_idx * HC_DIM + ch];
                     }
-                    res_hc[ch] += acc;
+                    // qwen4exp.cpp:1876 -> hidden + gated_value + silu(conv_out)
+                    res_hc[ch] += pgated[ch] + silu(acc);
                 }
                 // Shift causal conv history left by 1 frame and store pnorm at the tail
                 std::memmove(ple_conv_hist.data(), ple_conv_hist.data() + HC_DIM, (size_t)(PLE_HIST - 1) * HC_DIM * sizeof(float));
