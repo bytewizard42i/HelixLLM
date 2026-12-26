@@ -34,8 +34,11 @@
 | `deepseek-r1:7b` | Yes | 4.7 GB | ~5.9 GiB | 1.3–27 GiB *(3/4 hosts fit alone)* | ~70 GiB | **8%** | Fits on 1 node easily |
 | **14B** *(e.g., `qwen2.5:14b`, `phi-4`)* | No | ~9 GB | ~11 GiB | 1.3–27 GiB *(P, C, S fit alone)* | ~70 GiB | **16%** | Fits on 1 node (or sharded) |
 | **32B** *(e.g., `qwen2.5-coder:32b`, `r1:32b`)* | No | ~20 GB | ~24 GiB | 1.3–27 GiB *(P, C barely fit alone)* | ~70 GiB | **34%** | Tight on 1 node; great 3-host Organ |
-| **70B** *(e.g., `llama3.3:70b` Q4)* | No | ~42 GB | **~48 GiB** | **Max 27 GiB (none fit alone!)** | **~70 GiB** | **69%** | **REQUIRES our sharded Organ** (~22 GiB spare) |
+| **`qwen4`** *(`Qwen4-35B-A3B` MoE + 20B n-gram table)* | Pulling | **36.98 GB** | **~40 GiB** | **Max 27 GiB (none fit alone!)** | **~70 GiB** | **57%** | **NEXT TARGET** *(only ~3B active/token!)* |
+| **`qwen3-next:80b`** *(`80B-A3B` MoE)* | No | ~48–50 GB | **~54 GiB** | **Max 27 GiB (none fit alone!)** | **~70 GiB** | **77%** | Fits our Organ *(only ~3B active/token!)* |
+| **`llama3.3:70b`** *(dense Q4)* | **Yes** | 42.5 GB (`39.60 GiB`) | **~48 GiB** | **Max 27 GiB (none fit alone!)** | **~70 GiB** | **69%** | **Verified 3-host Organ** (`a680faf`, 3 users @ `+12.1 MiB`!) |
 | **123B** *(e.g., `Mistral Large` Q4)* | No | ~72 GB | **~80 GiB** | Max 27 GiB | **~70 GiB** | **114%** | **Need +10 GiB** *(1 friend's 16–32 GB PC unlocks it!)* |
+| **`DeepSeek-V4-Flash`** *(284B-A13B MoE, MIT)* | No | 82.5 GB (1b) / **103 GB (3b)** / 155 GB (Q4) | **~88–162 GiB** | Max 27 GiB | **~70 GiB** | **126–231%** | **1–2 more 32 GB friends unlock 3-bit!** *(only 4.6% active/tok; ~3.7 GB KV @ 1M!)* |
 | **235B MoE** *(e.g., `Qwen3-235B-A22B` Q4)* | No | ~140 GB | **~152 GiB** | Max 27 GiB | **~70 GiB** | **217%** | **Need +82 GiB** *(~2× our cluster)* |
 | **405B** *(e.g., `Llama 3.1 405B` Q4)* | No | ~240 GB | **~256 GiB** | Max 27 GiB | **~70 GiB** | **366%** | **Need +186 GiB** *(~4× our cluster)* |
 | **671B** *(e.g., `DeepSeek-V3/R1` Q4)* | No | ~404 GB | **~430 GiB** | Max 27 GiB | **~70 GiB** | **614%** | **Need +360 GiB** *(~6–7× our cluster)* |
@@ -47,6 +50,11 @@
 
 ## Key Takeaways
 
-- **70B is the killer demo target:** Literally impossible on any single computer in the cluster (Chuck's safe ceiling is `~27 GiB`), yet fits comfortably at **~69%** of our pooled **One Perfect Organ**.
-- **123B is one collaborator away:** Adding a single 16–32 GB machine (e.g., **Mauricio**) crosses the ~80 GiB threshold.
-- **Caveats:** Sizes above `7B` are Q4 planning estimates; exact RAM depends on quantization and KV-cache context length. The 10 models on Terry are verified on disk (~30.2 GB total).
+- **Dense `70B` proved the hard case (`a680faf`):** `llama3.3:70b` (`39.60 GiB`) runs across `Penelope + Chuck + Terry` (2 hops/token, `32 KB`/hop, `1.78–1.96 s/token`, **3 concurrent users** for just **`+12.1 MiB`** extra RAM).
+- **Sparse MoE is where HelixLLM flies:** **Buy capacity, spend it on sparsity.** **`qwen4`** (`36.98 GB`, `~3B` active/token) and **`qwen3-next:80b`** (`~50 GB`, `~3B` active/token) fit inside our current Organ while doing **~10–20× less work per token** than dense `70B`.
+- **`DeepSeek-V4-Flash` (284B-A13B, MIT):** Only **`13B` active (4.6%)** with a tiny **`3.7 GB` KV cache at 1M context**. 3-bit (`103 GB`) unlocks with **1–2 more 32 GB friends**; lossless Q8 (`161.9 GB`) is only `+7 GB` larger than Q4 (`155.1 GB`).
+- **Terminology & honesty notes (Esco's Space):**
+  - Say **distributed** (3 separate physical PCs, 1 operator/house/LAN) today — **decentralized** once independent operators/sites (e.g., Mauricio) join.
+  - Don't claim home PCs match an **8× H100 server** (~$250–400k, ~10.2 kW, 50–100+ tok/s) on speed; prove **memory pooling without a warehouse or API**.
+  - **"Abliterated" models** (weight-level refusal removal) are just GGUF weights architecturally; HelixLLM keeps public POC benchmarks on standard mainstream open weights (`qwen3`, `qwen4`, `llama3.3`).
+- **Caveats:** Sizes above `7B` are planning estimates except verified pulls (`llama3.3:70b` = `39.60 GiB`, `qwen4` = `36.98 GB` pulling). The original 10 models on Terry are verified on disk (~30.2 GB total).
