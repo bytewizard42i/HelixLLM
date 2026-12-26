@@ -535,7 +535,7 @@ int main(int argc, char **argv) {
                 std::vector<float> ssm_y(SSM_D_INNER);
                 const float q_scale = 1.0f / std::sqrt((float)SSM_D_STATE);
                 for (int vh = 0; vh < SSM_V_HEADS; ++vh) {
-                    const int kh = vh * SSM_K_HEADS / SSM_V_HEADS;
+                    const int kh = vh % SSM_K_HEADS;  // ggml gated_delta_net: iq1 = iv1 % neq1 (no repeat_interleave in qwen4exp)
                     const float beta = sigmoid(ba[vh]);
                     const float decay = std::exp(softplus(ba[SSM_V_HEADS + vh] + ssm_dt[vh]) * ssm_a[vh]);
                     const float *q = qkv.data() + kh * SSM_D_STATE;
