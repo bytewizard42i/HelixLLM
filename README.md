@@ -174,3 +174,7 @@ python3 -B scripts/full_testwired_showcase.py                                  #
 ---
 
 **Contributing** · Keep model weights, personal conversations, credentials and signing keys out of Git. Review each model's license before redistribution or paid use.
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
