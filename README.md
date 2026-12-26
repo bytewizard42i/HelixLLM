@@ -150,6 +150,16 @@ Both **privacy/authorization** and **micropayments/settlement** are **intentiona
 
 ---
 
+## The Constellation Model (future vision)
+
+Today we take existing monolithic models and split them across **one Organ**. Eventually, **LLMs can be designed from the ground up for distributed and decentralized systems** — where each **Organ** specializes in what it does best, and a coordinator routes work across them like stars in a **Constellation**:
+
+- **Different Organs, different strengths:** One Organ holds a **giant lookup dictionary** (like `Qwen4`'s `13.113 GiB` n-gram table — low-CPU / older hardware welcome!), another runs **fast sparse MoE reasoning**, another handles **coding, math, vision, or domain knowledge**, and another serves **local memory or verification**.
+- **Right hardware for each role:** High-bandwidth nodes take heavy compute; high-RAM nodes hold large sparse experts; older or edge devices serve pure lookups, auditing, or lightweight routing.
+- **No single point of control or failure:** Individual Organs can be upgraded, swapped, replicated, or chosen for their best attributes without retraining or moving one giant monolith — **free-range LLMs, built for the network instead of squeezed onto it.**
+
+---
+
 ## Current roadmap (next milestones)
 
 - **Done:** All **4/4 One Perfect Organ POC MVP phases** on `qwen3:4b` (true 3-host disk shard, micro-batch pipeline, passive profiler/auto-builder, `SIGKILL` chaos/recovery + blueprint) and **live 3-host `Llama 3.3 70B`** (single-user + 3 concurrent users for `+12.1 MiB` extra RAM).
