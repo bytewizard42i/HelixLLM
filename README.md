@@ -153,11 +153,17 @@ Both **privacy/authorization** and **micropayments/settlement** are **intentiona
 
 ## The Constellation Model (future vision)
 
-Today we take existing monolithic models and split them across **one Organ**. Eventually, **LLMs can be designed from the ground up for distributed and decentralized systems** — where each **Organ** specializes in what it does best, and a coordinator routes work across them like stars in a **Constellation**:
+Today we take existing monolithic models and split them across **one Organ** — where each computer acts as a specialized organ/cell carrying the role it fits best (e.g., **Terry** serving `Qwen4`'s `13.113 GiB` lookup dictionary at `5.0 MiB` RAM while **Penelope** and **Chuck** run the thinking layers). At a vastly larger scale, **LLMs can be designed from the ground up for distributed and decentralized systems**, where **Organs are organized by abilities and traits** and called upon dynamically in a **Constellation** format for a particular purpose, effect, or result:
 
-- **Different Organs, different strengths:** One Organ holds a **giant lookup dictionary** (like `Qwen4`'s `13.113 GiB` n-gram table — low-CPU / older hardware welcome!), another runs **fast sparse MoE reasoning**, another handles **coding, math, vision, or domain knowledge**, and another serves **local memory or verification**.
+- **Different Organs, different strengths:** One Organ holds a **giant lookup dictionary** (low-CPU / older hardware welcome!), another runs **fast sparse MoE reasoning**, another handles **coding, math, vision, or domain knowledge**, and another serves **local memory or verification**.
 - **Right hardware for each role:** High-bandwidth nodes take heavy compute; high-RAM nodes hold large sparse experts; older or edge devices serve pure lookups, auditing, or lightweight routing.
 - **No single point of control or failure:** Individual Organs can be upgraded, swapped, replicated, or chosen for their best attributes without retraining or moving one giant monolith — **free-range LLMs, built for the network instead of squeezed onto it.**
+- **Progress already proved:** True disk sharding, dictionary-vs-thinking separation (`Qwen4`), passive trait profiling (`helix_profile.py` + `organ_builder.py`), latency hiding (`pipe_worker.cpp`), and loud `SIGKILL` recovery (`Phase 4`).
+- **Known hurdles at massive scale (parked — not blocking the POC):**
+  1. **Inter-Organ latency:** Coarse per-task routing works over WAN; tight per-token layer hops must stay inside low-RTT local Organs.
+  2. **Trust & privacy:** Open networks need bounded authorization, auditing/verification, and privacy boundaries (Post-MVP Midnight + TEEs).
+  3. **Churn:** Nodes go offline constantly — requires redundant Organs, health checks, and fast failover.
+  4. **Economics & abuse prevention:** Fair contributor payouts without a central overlord (Post-MVP batched vouchers).
 
 ---
 
