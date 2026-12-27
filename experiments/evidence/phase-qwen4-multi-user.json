@@ -1,0 +1,75 @@
+{
+  "milestone": "QWEN4_MULTI_USER_SHARED_WEIGHT_ORGAN",
+  "model": "qwen4:latest",
+  "concurrent_users": 3,
+  "gen_tokens_per_user": 8,
+  "total_generated_tokens": 24,
+  "total_elapsed_seconds": 86.76,
+  "france_matches_single_user_byte_for_byte": true,
+  "peak_rss_mib": {
+    "terry_ngram": 4.9,
+    "penelope": 2516.8,
+    "chuck": 4918.1
+  },
+  "results": [
+    {
+      "slot": 0,
+      "name": "slot_0_france",
+      "tokens": [
+        11751,
+        13,
+        561,
+        6511,
+        314,
+        9338,
+        369,
+        524
+      ],
+      "output": "The capital of France is Paris. The capital of France is not"
+    },
+    {
+      "slot": 1,
+      "name": "slot_1_japan",
+      "tokens": [
+        1076,
+        198,
+        32,
+        13,
+        25358,
+        417,
+        13,
+        48502
+      ],
+      "output": "The capital of Japan is...\nA. Tokyo B. Seoul"
+    },
+    {
+      "slot": 2,
+      "name": "slot_2_germany",
+      "tokens": [
+        19241,
+        13,
+        271,
+        4639,
+        579,
+        4252,
+        0,
+        2972
+      ],
+      "output": "The capital of Germany is Berlin.\n\nThat's correct! **"
+    }
+  ],
+  "terry_proof_before": {
+    "status": "ok",
+    "jobsProcessing": 0,
+    "jobsPending": 0,
+    "jobCapacity": 1,
+    "timestamp": "2026-12-27 00:46:28.636049317 +00:00:00"
+  },
+  "terry_proof_after": {
+    "status": "ok",
+    "jobsProcessing": 0,
+    "jobsPending": 0,
+    "jobCapacity": 1,
+    "timestamp": "2026-12-27 00:47:57.422891218 +00:00:00"
+  }
+}

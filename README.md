@@ -102,6 +102,12 @@ On `2026-12-26`, we extracted and ran **`qwen4:latest`** (`912` tensors, `40` tr
 - **Total resident RAM:** only **`5.7 GiB`** across all 3 PCs (`~7×` less than dense `70B`!).
 - **Root-cause fixes verified against `llama.cpp` source:** PLE residual returns `hidden + gated_value + silu(conv_out)` (`qwen4exp.cpp:1876`), and `gated_delta_net` maps value head `v` to key head **`v % 16`** (not `v / 2`).
 - **Terry Proof or Bluff (`9.0.0`):** verified **`status: "ok"`** before and after. Evidence: [`phase-qwen4-three-host-organ.json`](experiments/evidence/phase-qwen4-three-host-organ.json).
+- **Operation "Oh Shit" (`SIGKILL` chaos & recovery, verified live, [`phase-qwen4-chaos-recovery.json`](experiments/evidence/phase-qwen4-chaos-recovery.json)):** Killed Chuck mid-flight → loud `BrokenPipeError` (`silent_fallback: false`) → restart recovered **`EXACT_MATCH: True`** (all 4 tokens + all 4 full `248,320`-element score digests).
+- **3-user concurrent shared-weight `Qwen4` verified live (`qwen4_pipe_worker.cpp`, [`phase-qwen4-multi-user.json`](experiments/evidence/phase-qwen4-multi-user.json)):**
+  - `SLOT 0:` *"The capital of France is Paris. The capital of France is not"* (**`FRANCE_BYTE_EXACT_MATCH: True`** — zero SSM/KV/PLE bleed!)
+  - `SLOT 1:` *"The capital of Japan is... A. Tokyo B. Seoul"*
+  - `SLOT 2:` *"The capital of Germany is Berlin."*
+  - **Total resident RAM for 3 concurrent users:** **`7.27 GiB`** (`4.9 MiB` Terry · `2.46 GiB` Penelope · `4.80 GiB` Chuck) · **`86.76 s` total** · PoB **`ok -> ok`**.
 
 ---
 
