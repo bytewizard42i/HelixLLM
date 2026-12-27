@@ -1,0 +1,20 @@
+{
+  "milestone": "QWEN4_SPARKLE_SANDYBRIDGE_VAULT_PARITY",
+  "model": "qwen4:latest",
+  "shard": "qwen4-ngram.bin (13.113 GiB, 39% of model)",
+  "hosts": [
+    "sparkle (i7-2600 Sandy Bridge, no AVX2)",
+    "terry (i5-1135G7, AVX2)"
+  ],
+  "contexts_tested": 15,
+  "byte_exact_mismatches": 0,
+  "peak_rss_mib": {
+    "terry": 12.38,
+    "sparkle": 16.12
+  },
+  "median_rtt_plus_lookup_ms": {
+    "terry": 8.74,
+    "sparkle": 8.6
+  },
+  "note": "Chuck (192.168.1.101) was asleep during full 4-host failover run; run_qwen4_redundant_vault.py is ready for next wake."
+}
