@@ -1,0 +1,36 @@
+{
+  "milestone": "QWEN4_CHAOS_RECOVERY",
+  "model": "qwen4:latest",
+  "baseline_text": "The capital of France is Paris. The capital",
+  "baseline_tokens": [
+    11751,
+    13,
+    561,
+    6511
+  ],
+  "baseline_digests": [
+    "68b1ce7216c1d5476e6355b3ca24f0521e87247226002e84a93b5e92b0acb2a2",
+    "35e657bc6097ef31d4eff0eaf7778c04f1cc561e2e0f565f6cf79fc1326eba27",
+    "f6aca496c5c95a9bd476bfa58af0a35ad4e7778cbbda6de24eaa92f00c3ec01c",
+    "38a70c4f09dcc2b4ff3a14a2c113b9ae6b8eb3a151b91b1a7f2865dc46fb75bd"
+  ],
+  "chaos_failure": "BrokenPipeError: [Errno 32] Broken pipe",
+  "silent_fallback": false,
+  "recovered_text": "The capital of France is Paris. The capital",
+  "recovered_exact_match": true,
+  "terry_proof_before": {
+    "status": "ok",
+    "jobsProcessing": 0,
+    "jobsPending": 0,
+    "jobCapacity": 1,
+    "timestamp": "2026-12-27 00:25:09.006250066 +00:00:00"
+  },
+  "terry_proof_after": {
+    "status": "ok",
+    "jobsProcessing": 0,
+    "jobsPending": 0,
+    "jobCapacity": 1,
+    "timestamp": "2026-12-27 00:27:17.972451967 +00:00:00"
+  },
+  "elapsed_seconds": 128.07
+}
