@@ -208,6 +208,7 @@ python3 -B scripts/full_testwired_showcase.py                                  #
 | --- | --- |
 | [**One Perfect Organ (POC MVP goal & theory)**](docs/ONE_PERFECT_ORGAN.md) | [**Brave New World II (founding thesis)**](docs/BRAVE_NEW_WORLD_II.md) · [Model size ladder](docs/MODEL_SIZE_LADDER.md) · [Breakthrough ideas](docs/BREAKTHROUGH_IDEAS.md) |
 | [Meet Ember](docs/EMBER_V_1.md) | [Qwen4 Organ architecture](docs/QWEN4_ORGAN_ARCHITECTURE.md) · [Mauricio onboarding](docs/MAURICIO_ONBOARDING.md) · [Model comparison](docs/COMPUTE.md) · [Terry hosting plan](docs/TERRY_COMPUTE_PLAN.md) |
+| [Stackable Raspberry Pi Organ](docs/RASPBERRY_PI_ORGAN.md) | Hardware proposal for local inference, accelerator options and a one-board trial |
 | [Scientific report](docs/SCIENTIFIC_REPORT.md) | [Lab instructions](experiments/qwen/README.md) · [Compute first](docs/COMPUTE_FIRST.md) |
 | [Architecture decisions (ADR-001..014)](docs/ARCHITECTURE_DECISIONS.md) | [TestWired plan](docs/TESTWIRED_PLAN.md) · [Indexer feasibility](docs/INDEXER_FEASIBILITY.md) |
 | [Pre-Organ archive](docs/archive/pre-organ-era/README.md) | Older HelixCTW-era planning, 12-node proposal, RWA screen, gateway & memory docs |
