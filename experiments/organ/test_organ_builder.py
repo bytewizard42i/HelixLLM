@@ -55,6 +55,53 @@ class OrganBuilderTest(unittest.TestCase):
         self.assertNotIn("sparkle", hosts)  # Sandy Bridge excluded from Haswell AVX2 role.
         self.assertIn("sparkle", topo["dedicated_observers"])
 
+    def test_exact_fallback_places_7_5_3_on_8_and_7(self):
+        profiles = [
+            {"node_id": "a", "safe_shard_budget_mib": 8, "eligible_roles": ["haswell-shard-worker"]},
+            {"node_id": "b", "safe_shard_budget_mib": 7, "eligible_roles": ["haswell-shard-worker"]},
+        ]
+        shards = [
+            {"file": "s0.bin", "layers": [0, 1], "mib": 7},
+            {"file": "s1.bin", "layers": [1, 2], "mib": 5},
+            {"file": "s2.bin", "layers": [2, 3], "mib": 3},
+        ]
+        topo = organ_builder.assign_shards(profiles, shards)
+        self.assertTrue(topo["all_shards_placed"])
+        used = {"a": 0, "b": 0}
+        for item in topo["assignments"]:
+            used[item["host"]] += item["mib"]
+        self.assertLessEqual(used["a"], 8)
+        self.assertLessEqual(used["b"], 7)
+
+    def test_fractional_demand_uses_conservative_rounding(self):
+        profiles = [
+            {"node_id": "a", "safe_shard_budget_mib": 1, "eligible_roles": ["haswell-shard-worker"]},
+        ]
+        shards = [{"file": "s0.bin", "layers": [0, 1], "mib": 1.9}]
+        topo = organ_builder.assign_shards(profiles, shards)
+        self.assertFalse(topo["all_shards_placed"])
+
+    def test_pairwise_and_bidirectional_clustering(self):
+        chain = [
+            {"node_id": "a", "peer_rtt_ms": {"b": 2.0, "c": 50.0}},
+            {"node_id": "b", "peer_rtt_ms": {"a": 2.0, "c": 2.0}},
+            {"node_id": "c", "peer_rtt_ms": {"b": 2.0, "a": 50.0}},
+        ]
+        self.assertEqual(organ_builder.cluster_organs(chain, max_rtt_ms=10.0, pairwise=True), [["a", "b"], ["c"]])
+        asym = [
+            {"node_id": "a", "peer_rtt_ms": {"b": 2.0}},
+            {"node_id": "b", "peer_rtt_ms": {"a": 50.0}},
+        ]
+        self.assertEqual(organ_builder.cluster_organs(asym, max_rtt_ms=10.0, require_bidirectional=True), [["a"], ["b"]])
+
+    def test_require_disk_rejects_zero_free_disk(self):
+        profiles = [
+            {"node_id": "a", "safe_shard_budget_mib": 8000, "free_disk_gib": 0, "eligible_roles": ["haswell-shard-worker"]},
+        ]
+        shards = [{"file": "s0.bin", "layers": [0, 1], "mib": 1000}]
+        self.assertFalse(organ_builder.assign_shards(profiles, shards, require_disk=True)["all_shards_placed"])
+        self.assertTrue(organ_builder.assign_shards(profiles, shards, require_disk=False)["all_shards_placed"])
+
 
 if __name__ == "__main__":
     unittest.main()
